@@ -4,11 +4,11 @@ import hu.oandras.ksvg.css.CSSLength
 import hu.oandras.ksvg.dom.core.PathDefinition
 
 internal sealed interface CSSClipPath {
-    data class UrlClip(
+    value class UrlClip(
         @JvmField val iri: String
     ) : CSSClipPath
 
-    data class ShapeClip(
+    value class ShapeClip(
         @JvmField val shape: BasicShape,
         @JvmField val refBox: GeometryBox
     ) : CSSClipPath
@@ -23,7 +23,7 @@ internal enum class GeometryBox {
 }
 
 internal sealed interface BasicShape {
-    data class Circle(
+    value class Circle(
         @JvmField
         val r: ClipRadius,
         @JvmField
@@ -32,7 +32,7 @@ internal sealed interface BasicShape {
         val cy: ClipPosition
     ) : BasicShape
 
-    data class Ellipse(
+    value class Ellipse(
         @JvmField
         val rx: ClipRadius,
         @JvmField
@@ -43,7 +43,7 @@ internal sealed interface BasicShape {
         val cy: ClipPosition,
     ) : BasicShape
 
-    data class Inset(
+    value class Inset(
         @JvmField
         val top: CSSLength,
         @JvmField
@@ -58,7 +58,7 @@ internal sealed interface BasicShape {
         val roundY: CSSLength?,
     ) : BasicShape
 
-    data class Rect(
+    value class Rect(
         @JvmField
         val top: CSSLength,
         @JvmField
@@ -73,7 +73,7 @@ internal sealed interface BasicShape {
         val roundY: CSSLength?,
     ) : BasicShape
 
-    data class Xywh(
+    value class Xywh(
         @JvmField
         val x: CSSLength,
         @JvmField
@@ -88,7 +88,7 @@ internal sealed interface BasicShape {
         val roundY: CSSLength?,
     ) : BasicShape
 
-    data class Polygon(
+    value class Polygon(
         @JvmField
         val points: List<CSSLength>,
         @JvmField
@@ -96,7 +96,7 @@ internal sealed interface BasicShape {
         val fillRule: Int
     ) : BasicShape
 
-    data class Path(
+    value class Path(
         @JvmField
         val path: PathDefinition,
         @JvmField
@@ -107,16 +107,16 @@ internal sealed interface BasicShape {
 
 /** Radius of a `circle()` / `ellipse()`: explicit length or a side keyword. */
 internal sealed interface ClipRadius {
-    data class Len(@JvmField val v: CSSLength) : ClipRadius
+    value class Len(@JvmField val v: CSSLength) : ClipRadius
     object ClosestSide : ClipRadius
     object FarthestSide : ClipRadius
 }
 
 internal sealed interface ClipPosition {
-    data class Len(@JvmField val v: CSSLength) : ClipPosition
+    value class Len(@JvmField val v: CSSLength) : ClipPosition
 
     /** Keyword with an explicit offset, e.g., `right 10px` in 3-4 value positions. */
-    data class Offset(
+    value class Offset(
         @JvmField
         val anchor: ClipPosition,
         @JvmField

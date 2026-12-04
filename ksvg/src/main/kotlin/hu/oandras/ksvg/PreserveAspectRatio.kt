@@ -26,9 +26,8 @@ import hu.oandras.ksvg.utils.equalsWindow
  *
  * In order for scaling to happen, the SVG document must have a viewBox attribute set.
  */
-@ConsistentCopyVisibility
 @Suppress("EnumEntryName")
-public data class PreserveAspectRatio internal constructor(
+public value class PreserveAspectRatio internal constructor(
     /**
      * Returns the alignment value of this instance.
      * @return the alignment

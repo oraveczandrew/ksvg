@@ -22,12 +22,12 @@ import kotlin.math.hypot
 
 private const val SQRT2 = 1.414213562373095
 
-internal data class CSSLength(
+internal value class CSSLength(
     @JvmField
     val value: Float,
     @JvmField
     internal val unit: CssUnit
-) : Cloneable {
+) {
 
     constructor(value: Float): this(
         value = value,

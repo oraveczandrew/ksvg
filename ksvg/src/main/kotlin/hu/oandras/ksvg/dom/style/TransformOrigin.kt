@@ -27,7 +27,7 @@ import hu.oandras.ksvg.utils.splitBy
  * Percentages resolve against the `transform-box` reference box at build
  * time; the `z` component is 2D-ignored (parsed but dropped).
  */
-internal data class TransformOrigin(
+internal value class TransformOrigin(
     @JvmField
     val x: CSSLength,
     @JvmField

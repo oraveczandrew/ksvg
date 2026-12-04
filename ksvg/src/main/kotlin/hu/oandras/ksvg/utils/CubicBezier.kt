@@ -18,7 +18,7 @@ package hu.oandras.ksvg.utils
 
 import kotlin.math.abs
 
-internal data class CubicBezier(
+internal value class CubicBezier(
     @JvmField
     val x1: Float,
     @JvmField

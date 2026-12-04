@@ -43,7 +43,7 @@ internal sealed interface EnableBackground {
      * @param width subregion width in user space, NaN when `new` has no bounds
      * @param height subregion height in user space, NaN when `new` has no bounds
      */
-    data class New(
+    value class New(
         @JvmField
         val x: Float,
         @JvmField

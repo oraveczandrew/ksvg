@@ -49,7 +49,7 @@ public open class ExternalFileResolver {
      *   base for relative `@import`s nested inside [css].
      * @property css the stylesheet text.
      */
-    public data class ResolvedStylesheet(
+    public value class ResolvedStylesheet(
         @JvmField
         public val url: String,
         @JvmField

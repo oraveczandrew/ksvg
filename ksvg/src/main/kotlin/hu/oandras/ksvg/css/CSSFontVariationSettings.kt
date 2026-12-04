@@ -25,8 +25,7 @@ import java.util.*
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.contract
 
-@ConsistentCopyVisibility
-internal data class CSSFontVariationSettings private constructor(
+internal value class CSSFontVariationSettings private constructor(
     @JvmField
     val weight: Float,
     @JvmField
