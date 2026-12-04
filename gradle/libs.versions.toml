@@ -1,6 +1,6 @@
 [versions]
 agp = "9.4.1"
-kotlin = "2.4.20"
+kotlin = "2.5.0"
 dokka = "2.2.0"
 ksp = "2.3.12"
 compileSdk = "37"

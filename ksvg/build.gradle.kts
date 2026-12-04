@@ -85,6 +85,8 @@ android.apply {
             "-Xjspecify-annotations=strict",
             "-Xjsr305=strict",
             "-XXLanguage:+WhenGuards",
+            "-Xcompanion-blocks-and-extensions",
+            "-Xfull-value-classes",
             "-Xreturn-value-checker=check",
         )
     }
