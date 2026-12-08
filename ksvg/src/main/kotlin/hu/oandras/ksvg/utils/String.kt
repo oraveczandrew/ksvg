@@ -198,7 +198,7 @@ internal fun isValidInt(s: String): Boolean {
 }
 
 /**
- * Splits on separator runs without [Regex]: single pass, no [trim], empty
+ * Splits on separator runs without [Regex]: single pass, no `trim`, empty
  * tokens never emitted. Replacement for
  * `trim().split(Regex(...)).filter { it.isNotEmpty() }`, which paid for a
  * trim copy, a regex match, and a second filtered list.

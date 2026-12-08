@@ -28,7 +28,7 @@ import hu.oandras.ksvg.render.Renderer
  * still reject a graph while building the effect chain) and always falls back
  * to the software backend created here.
  *
- * The API-level routing ([forApi]) is a pure function of the SDK level so it
+ * The API-level routing (`forApi`) is a pure function of the SDK level so it
  * stays host-unit-testable, and the chosen factory travels into [Renderer] as
  * a constructor parameter, so device tests can inject [FilterBackendFactoryImpl31]
  * on any API 31+ device (the Impl31 path would otherwise only run on API 31-32
