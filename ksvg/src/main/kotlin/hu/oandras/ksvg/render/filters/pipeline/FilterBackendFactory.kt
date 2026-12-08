@@ -38,11 +38,10 @@ internal interface FilterBackendFactory {
     fun createSoftware(renderer: Renderer): SoftwareFilterBackend
     fun createGpuOrNull(renderer: Renderer): FilterBackend?
 
-    companion object {
+    companion {
 
         @SuppressLint("UseRequiresApi")
         @TargetApi(Build.VERSION_CODES.TIRAMISU)
-        @JvmStatic
         fun forApi(sdkInt: Int = Build.VERSION.SDK_INT): FilterBackendFactory =
             when {
                 sdkInt >= Build.VERSION_CODES.TIRAMISU -> FilterBackendFactoryImpl33

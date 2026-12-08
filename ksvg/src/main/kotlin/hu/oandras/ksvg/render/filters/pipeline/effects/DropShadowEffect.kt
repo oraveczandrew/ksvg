@@ -28,9 +28,9 @@ import hu.oandras.ksvg.render.FeDropShadowRenderNode
 import hu.oandras.ksvg.render.RenderContext
 import hu.oandras.ksvg.render.filters.filterPrimitiveLengthX
 import hu.oandras.ksvg.render.filters.filterPrimitiveLengthY
-import hu.oandras.ksvg.render.filters.pipeline.GpuFilterBackend.Companion.IDENTITY_EFFECT
-import hu.oandras.ksvg.render.filters.pipeline.GpuFilterBackend.Companion.SOURCE_ALPHA_EFFECT
-import hu.oandras.ksvg.render.filters.pipeline.GpuFilterBackend.Companion.skiaBlurRadiusForSigma
+import hu.oandras.ksvg.render.filters.pipeline.GpuFilterBackend.IDENTITY_EFFECT
+import hu.oandras.ksvg.render.filters.pipeline.GpuFilterBackend.SOURCE_ALPHA_EFFECT
+import hu.oandras.ksvg.render.filters.pipeline.GpuFilterBackend.skiaBlurRadiusForSigma
 
 /**
  * Assembles the drop-shadow framework-effect stack (source alpha, blur,

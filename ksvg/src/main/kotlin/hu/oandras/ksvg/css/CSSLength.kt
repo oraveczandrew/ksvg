@@ -127,16 +127,11 @@ internal value class CSSLength(
         return "$value$unit"
     }
 
-    companion object {
-        @JvmField
+    companion {
         val ZERO: CSSLength = CSSLength(0f)
-        @JvmField
         val ONE: CSSLength = CSSLength(1f)
-        @JvmField
         val PERCENT_0: CSSLength = CSSLength(0f, CssUnit.percent)
-        @JvmField
         val PERCENT_50: CSSLength = CSSLength(50f, CssUnit.percent)
-        @JvmField
         val PERCENT_100: CSSLength = CSSLength(100f, CssUnit.percent)
 
         /**
@@ -145,7 +140,6 @@ internal value class CSSLength(
          * instance otherwise. Safe because [CSSLength] is immutable and never
          * compared by identity.
          */
-        @JvmStatic
         fun of(value: Float, unit: CssUnit): CSSLength {
             if (unit == CssUnit.px) {
                 when (value) {

@@ -61,9 +61,8 @@ internal enum class PseudoClassIdentifiers {
     user_invalid, nth_col, nth_last_col,
     UNSUPPORTED;
 
-    companion object {
+    companion {
         @JvmSynthetic
-        @JvmField
         internal val cache: Map<String, PseudoClassIdentifiers> = ArrayMap<String, PseudoClassIdentifiers>(entries.size - 1).apply {
             for (attr in PseudoClassIdentifiers.entries) {
                 if (attr != UNSUPPORTED) {
@@ -73,7 +72,6 @@ internal enum class PseudoClassIdentifiers {
             }
         }
 
-        @JvmStatic
         fun fromString(str: String?): PseudoClassIdentifiers {
             // CSS pseudo-classes are ASCII case-insensitive.
             return cache[str?.lowercase(Locale.US)] ?: UNSUPPORTED

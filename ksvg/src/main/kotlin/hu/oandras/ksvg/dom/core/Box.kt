@@ -148,20 +148,16 @@ public class Box(
         return result
     }
 
-    internal companion object {
-        @JvmStatic
-        fun fromLimits(minX: Float, minY: Float, maxX: Float, maxY: Float): Box {
+    companion {
+        internal fun fromLimits(minX: Float, minY: Float, maxX: Float, maxY: Float): Box {
             return Box(minX, minY, maxX - minX, maxY - minY)
         }
 
         @Suppress("ObjectPropertyName")
-        @JvmField
         internal val _1X1 = Box(0f, 0f, 1f, 1f)
 
-        @JvmField
         internal val EMPTY = Box(0f, 0f, 0f, 0f)
 
-        @JvmField
         internal val UNRESOLVED = Box(-1f, -1f, -1f, -1f)
     }
 }

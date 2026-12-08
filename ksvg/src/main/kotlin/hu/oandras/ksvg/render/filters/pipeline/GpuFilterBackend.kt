@@ -590,7 +590,7 @@ internal open class GpuFilterBackend internal constructor(
         return RenderEffect.createChainEffect(this, input)
     }
 
-    companion object {
+    companion {
         private val chainDeclineWarned = AtomicBoolean(false)
 
         /**
@@ -606,10 +606,8 @@ internal open class GpuFilterBackend internal constructor(
          * if the blur changes.
          */
         @JvmSynthetic
-        @JvmField
         internal val SKIA_BLUR_RESPONSE_SIGMA: FloatArray = floatArrayOf(1.05f, 1.55f, 1.75f, 2.80f, 3.75f, 3.95f)
         @JvmSynthetic
-        @JvmField
         internal val SKIA_BLUR_RESPONSE_RADIUS: FloatArray = floatArrayOf(1.0f, 1.833f, 2.25f, 4.0f, 5.657f, 6.0f)
 
         /**
@@ -636,10 +634,8 @@ internal open class GpuFilterBackend internal constructor(
         }
 
 
-        @JvmField
         internal val IDENTITY_EFFECT: RenderEffect = RenderEffect.createOffsetEffect(0f, 0f)
 
-        @JvmField
         internal val SOURCE_ALPHA_EFFECT: RenderEffect = RenderEffect.createColorFilterEffect(ALPHA_MATRIX_COLOR_FILTER)
     }
 }

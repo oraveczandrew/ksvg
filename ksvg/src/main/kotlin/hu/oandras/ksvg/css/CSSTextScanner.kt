@@ -735,8 +735,7 @@ internal class CSSTextScanner(input: String) : TextScanner(
         return sb.toString()
     }
 
-    companion object {
-        @JvmField
+    companion {
         val PATTERN_BLOCK_COMMENTS: Pattern = "(?s)/\\*.*?\\*/".toPattern()
     }
 }

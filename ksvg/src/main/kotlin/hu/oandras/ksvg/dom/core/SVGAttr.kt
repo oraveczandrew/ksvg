@@ -208,8 +208,7 @@ internal enum class SVGAttr {
     visibility,
     UNSUPPORTED;
 
-    companion object {
-        @JvmStatic
+    companion {
         fun fromString(str: String?): SVGAttr = when (str) {
             "id",
             "xml:id" -> id

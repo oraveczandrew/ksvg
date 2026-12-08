@@ -27,7 +27,7 @@ internal class TextDecoration(@JvmField val mask: Int) {
     fun hasOverline(): Boolean = (mask and OVERLINE) != 0
     fun hasLineThrough(): Boolean = (mask and LINE_THROUGH) != 0
 
-    companion object {
+    companion {
         const val NONE = 0
         const val UNDERLINE = 1
         const val OVERLINE = 2
@@ -35,19 +35,14 @@ internal class TextDecoration(@JvmField val mask: Int) {
         const val BLINK = 8
 
         @JvmSynthetic
-        @JvmField
         internal val None: TextDecoration = TextDecoration(NONE)
         @JvmSynthetic
-        @JvmField
         internal val Underline: TextDecoration = TextDecoration(UNDERLINE)
         @JvmSynthetic
-        @JvmField
         internal val Overline: TextDecoration = TextDecoration(OVERLINE)
         @JvmSynthetic
-        @JvmField
         internal val LineThrough: TextDecoration = TextDecoration(LINE_THROUGH)
         @JvmSynthetic
-        @JvmField
         internal val Blink: TextDecoration = TextDecoration(BLINK)
     }
 

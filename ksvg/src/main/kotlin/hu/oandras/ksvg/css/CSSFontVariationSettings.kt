@@ -175,7 +175,7 @@ internal value class CSSFontVariationSettings private constructor(
         append(format.get()!!.format(value.toDouble()))
     }
 
-    companion object {
+    companion {
 
         private const val NORMAL = "normal"
 
@@ -187,7 +187,6 @@ internal value class CSSFontVariationSettings private constructor(
         const val VARIATION_ITALIC_VALUE_ON: Float = 1f
         const val VARIATION_OBLIQUE_VALUE_ON: Float = -14f // -14 degrees
 
-        @JvmField
         val EMPTY = CSSFontVariationSettings()
 
         private val format = ThreadLocal.withInitial {
