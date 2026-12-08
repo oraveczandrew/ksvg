@@ -45,13 +45,13 @@ private const val TAG = "Renderer"
  * render state (shader cache), so that different elements referencing the same gradient don't
  * share mutable geometry/color buffers.
  */
-internal sealed class ResolvedPaint {
+internal sealed interface ResolvedPaint {
     // A paint reference whose href could not be resolved to a gradient or solid-color element.
-    object Missing : ResolvedPaint()
+    object Missing : ResolvedPaint
 
-    data class Solid(@JvmField val ref: SolidColor) : ResolvedPaint()
+    value class Solid(@JvmField val ref: SolidColor) : ResolvedPaint
 
-    class Linear(@JvmField val gradient: GradientLinear) : ResolvedPaint() {
+    class Linear(@JvmField val gradient: GradientLinear) : ResolvedPaint {
         @JvmField
         var colors: IntArray = IntArray(0)
         @JvmField
@@ -122,7 +122,7 @@ internal sealed class ResolvedPaint {
         }
     }
 
-    class Radial(@JvmField val gradient: GradientRadial) : ResolvedPaint() {
+    class Radial(@JvmField val gradient: GradientRadial) : ResolvedPaint {
         @JvmField
         var colors: GradientColorArray? = null
         @JvmField
