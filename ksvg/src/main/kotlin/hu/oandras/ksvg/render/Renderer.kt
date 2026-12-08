@@ -110,7 +110,6 @@ import hu.oandras.ksvg.utils.forEachElement
 import hu.oandras.ksvg.utils.takeIfNonZeroOrElse
 import hu.oandras.ksvg.utils.toDegrees
 import hu.oandras.ksvg.utils.withAlpha
-import java.util.Stack
 import kotlin.jvm.JvmField
 import kotlin.jvm.JvmSynthetic
 import kotlin.math.atan2
@@ -185,14 +184,14 @@ internal class Renderer internal constructor(
 
     @JvmSynthetic
     @JvmField
-    internal val stateStack: Stack<SavedRendererState> = Stack() // Keeps track of render state as we render
+    internal val stateStack: ArrayDeque<SavedRendererState> = ArrayDeque() // Keeps track of render state as we render
 
     // Keep track of element stack while rendering.
-    private val parentStack: Stack<Container> =
-        Stack() // The 'render parent' for elements like Symbol cf. file parent
+    private val parentStack: ArrayDeque<Container> =
+        ArrayDeque() // The 'render parent' for elements like Symbol cf. file parent
 
-    private val matrixStack: Stack<Matrix> =
-        Stack() // Keeps track of current transform as we descend into element tree
+    private val matrixStack: ArrayDeque<Matrix> =
+        ArrayDeque() // Keeps track of current transform as we descend into element tree
 
     private var ruleMatchContext: RuleMatchContext? = null
 
@@ -724,7 +723,7 @@ internal class Renderer internal constructor(
         r: (Canvas, RendererState) -> Unit,
     ) {
         val newState = statePush(canvas, saveCanvas = saveCanvas, applyFrom = node.renderState, host = node)
-        val oldState = stateStack.peek().state
+        val oldState = stateStack.last().state
         if (newState.contextStroke == null) newState.contextStroke = oldState.contextStroke
         if (newState.contextFill == null) newState.contextFill = oldState.contextFill
         reapplyDynamicPaints(newState)
@@ -1130,7 +1129,7 @@ internal class Renderer internal constructor(
         // Convert the corners of the child boundingBox to world space
         matrixPool.withPooledObject { m ->
             // Get the inverse of the child transform
-            if (matrixStack.peek()!!.invert(m)) {
+            if (matrixStack.last().invert(m)) {
                 val pts = tempFloatArrayForPts
 
                 pts[0] = boundingBox.minX
@@ -1165,7 +1164,7 @@ internal class Renderer internal constructor(
                     i += 2
                 }
                 // Update the parent bounding box with the transformed boundingBox
-                val parent = parentStack.peek() as Element
+                val parent = parentStack.last() as Element
                 val currentParentBox = parent.boundingBox
                 parent.boundingBox = if (currentParentBox == null) {
                     val fMinX = floor(minX)

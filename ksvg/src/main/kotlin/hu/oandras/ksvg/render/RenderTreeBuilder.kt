@@ -165,6 +165,7 @@ import hu.oandras.ksvg.utils.red
 import hu.oandras.ksvg.utils.takeIfNonZeroOrElse
 import hu.oandras.ksvg.utils.textXMLSpaceTransform
 import java.util.*
+import kotlin.collections.ArrayDeque
 import kotlin.math.PI
 import kotlin.math.hypot
 import kotlin.math.max
@@ -192,8 +193,8 @@ internal class RenderTreeBuilder(
         get() = logger
 
     private var state: RendererState = RendererState()
-    private val stateStack: Stack<RendererState> = Stack()
-    private val parentStack: Stack<Container> = Stack()
+    private val stateStack: ArrayDeque<RendererState> = ArrayDeque()
+    private val parentStack: ArrayDeque<Container> = ArrayDeque()
 
     private val maskNodeCache = ArrayMap<Mask, MaskRenderNode>()
     private val markerNodeCache = ArrayMap<Marker, MarkerRenderNode>()
@@ -2529,7 +2530,7 @@ internal class RenderTreeBuilder(
             }
         }
 
-        val parent = parentStack.peek() as? Element ?: return
+        val parent = parentStack.last() as? Element ?: return
         val parentBoundingBox = parent.boundingBox
         parent.boundingBox = parentBoundingBox?.union(boundingBox) ?: boundingBox
     }
