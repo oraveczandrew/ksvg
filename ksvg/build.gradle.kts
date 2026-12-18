@@ -39,6 +39,7 @@ jacoco {
 android.apply {
     namespace = "hu.oandras.ksvg"
     compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdkMinor = libs.versions.compileSdkMinor.get().toInt()
     ndkVersion = libs.versions.ndk.get()
     buildToolsVersion = libs.versions.buildTools.get()
 

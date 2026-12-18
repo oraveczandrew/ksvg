@@ -23,6 +23,7 @@ plugins {
 android {
     namespace = "hu.oandras.ksvg.showcase"
     compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdkMinor = libs.versions.compileSdkMinor.get().toInt()
     ndkVersion = libs.versions.ndk.get()
     buildToolsVersion = libs.versions.buildTools.get()
 

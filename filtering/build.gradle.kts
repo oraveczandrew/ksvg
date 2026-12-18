@@ -40,6 +40,7 @@ kotlin {
 android {
     namespace = "hu.oandras.filtering"
     compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdkMinor = libs.versions.compileSdkMinor.get().toInt()
     ndkVersion = libs.versions.ndk.get()
     buildToolsVersion = libs.versions.buildTools.get()
 
