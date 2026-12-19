@@ -837,11 +837,20 @@
          </artifact>
       </component>
       <component group="org.codehaus.woodstox" name="stax2-api" version="4.3.0">
+         <artifact name="stax2-api-4.3.0-sources.jar">
+            <pgp value="28118C070CB22A0175A2E8D43D12CA2AC19F3181"/>
+         </artifact>
          <artifact name="stax2-api-4.3.0.jar">
             <pgp value="28118C070CB22A0175A2E8D43D12CA2AC19F3181"/>
          </artifact>
       </component>
       <component group="org.conscrypt" name="conscrypt-openjdk-uber" version="2.8.0">
+         <artifact name="conscrypt-openjdk-uber-2.8.0-javadoc.jar">
+            <pgp value="3EC80CAD1A3D50AFBBEFC136C2B98E64C61147AC"/>
+         </artifact>
+         <artifact name="conscrypt-openjdk-uber-2.8.0-sources.jar">
+            <pgp value="3EC80CAD1A3D50AFBBEFC136C2B98E64C61147AC"/>
+         </artifact>
          <artifact name="conscrypt-openjdk-uber-2.8.0.jar">
             <pgp value="3EC80CAD1A3D50AFBBEFC136C2B98E64C61147AC"/>
          </artifact>
