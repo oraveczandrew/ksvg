@@ -44,8 +44,8 @@ public class KSVGSvgResource(private val svg: SVG) : Resource<SVG> {
         // The parsed document holds no pooled memory; nothing to release.
     }
 
-    private companion object {
-        const val FALLBACK_DIMENSION_PX: Float = 192f
-        const val BYTES_PER_PIXEL: Long = 4L
+    companion {
+        private const val FALLBACK_DIMENSION_PX: Float = 192f
+        private const val BYTES_PER_PIXEL: Long = 4L
     }
 }

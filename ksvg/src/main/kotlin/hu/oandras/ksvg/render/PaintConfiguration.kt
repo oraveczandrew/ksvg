@@ -270,7 +270,7 @@ internal class PaintConfiguration {
         antiAlias = src.antiAlias
     }
 
-    companion object {
+    companion {
         // Must mirror a freshly constructed Android Paint so the first sync is a no-op.
         const val DEFAULT_COLOR: Int = 0xFF000000.toInt()
         const val DEFAULT_TEXT_SIZE: Float = 16f

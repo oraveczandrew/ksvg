@@ -31,6 +31,12 @@ android {
     }
 
     targetProjectPath = ":showcase"
+
+    kotlin.apply {
+        compilerOptions.freeCompilerArgs = listOf(
+            "-Xcompanion-blocks-and-extensions",
+        )
+    }
 }
 
 dependencies {

@@ -85,7 +85,7 @@ class ConvolveParitySvgTest {
         assertEquals(1f / 25f, parsed, 0f)
     }
 
-    companion object {
+    companion {
         private const val URI = "data:image/png;base64,AAA"
     }
 }

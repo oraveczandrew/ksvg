@@ -77,9 +77,8 @@ class VerificationRenderTest(
         )
     }
 
-    companion object {
+    companion {
 
-        @JvmStatic
         @Parameters(name = "{0}")
         fun data(): List<Array<Any>> {
             val root = File(VERIFICATION_ROOT_PATH)

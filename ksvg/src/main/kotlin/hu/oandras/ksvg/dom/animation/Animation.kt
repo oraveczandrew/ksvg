@@ -86,7 +86,7 @@ internal sealed class Animation(
         return durMs > 0L
     }
 
-    companion object {
+    companion {
         const val REPEAT_INDEFINITE = -1f
     }
 

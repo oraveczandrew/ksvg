@@ -100,7 +100,7 @@ class MaskStripPhaseProbeTest {
         }
     }
 
-    companion object {
+    companion {
         private const val SIZE = 256
         private val TIMES = longArrayOf(0L, 1500L)
         private val VARIANTS = arrayOf("fill", "flat", "line")

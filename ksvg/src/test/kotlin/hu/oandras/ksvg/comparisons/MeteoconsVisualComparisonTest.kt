@@ -75,7 +75,7 @@ class MeteoconsVisualComparisonTest(
         }
     }
 
-    companion object {
+    companion {
 
         private val bitmapComparator = BitmapComparator(
             targetWidth = METEOCONS_TARGET_SIZE,
@@ -103,7 +103,6 @@ class MeteoconsVisualComparisonTest(
         private val goldenRootPath: File
             get() = File(METEOCONS_GOLDEN_ROOT_PATH)
 
-        @JvmStatic
         @Parameters(name = "{0}")
         fun data(): List<Array<Any>> {
             val root = File(METEOCONS_ROOT_PATH)

@@ -38,7 +38,7 @@ internal enum class CSSBlendMode {
     luminosity,
     UNSUPPORTED;
 
-    companion object {
+    companion {
         fun fromString(str: String?): CSSBlendMode = when {
             str.equals("normal", ignoreCase = true) -> normal
             str.equals("multiply", ignoreCase = true) -> multiply

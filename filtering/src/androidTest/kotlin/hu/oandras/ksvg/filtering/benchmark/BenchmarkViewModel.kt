@@ -63,7 +63,7 @@ internal class BenchmarkViewModel : ViewModel() {
         }
     }
 
-    companion object {
+    companion {
         /** Runtime ABI of this process (e.g., arm64-v8a, armeabi-v7a, x86_64, x86). */
         private val runtimeAbi: String = Build.SUPPORTED_ABIS.firstOrNull() ?: "unknown"
 

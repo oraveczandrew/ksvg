@@ -462,7 +462,7 @@ internal class CSSParser internal constructor(
     }
 
 
-    companion object {
+    companion {
         private const val TAG = "CSSParser"
 
         internal const val MAX_CSS_IMPORT_DEPTH: Int = 8

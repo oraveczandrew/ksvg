@@ -26,7 +26,7 @@ internal enum class LengthAdjust {
     spacing,
     spacingAndGlyphs;
 
-    companion object {
+    companion {
         fun parseOrNull(value: String): LengthAdjust? {
             return when {
                 value.equals("spacing", ignoreCase = true) -> spacing

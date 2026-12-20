@@ -122,8 +122,7 @@ class GpuDisplacementCorpusParityTest(
         )
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             // Full corpus (5 cases).

@@ -38,10 +38,9 @@ class CreateLibraryGoldenPngs(
     override val parseAnimations: Boolean
         get() = true
 
-    companion object {
+    companion {
         private var cleaned = false
 
-        @JvmStatic
         @BeforeClass
         fun check() {
             if (!cleaned) {
@@ -50,7 +49,6 @@ class CreateLibraryGoldenPngs(
             }
         }
 
-        @JvmStatic
         @Parameters(name = "{0}")
         fun data(): List<Array<Any>> {
             val root = File(VISUAL_ROOT_PATH)

@@ -86,8 +86,7 @@ class TextDisplayListCacheTest(
         assertFalse("underline decoration must change the rendered output", plain.sameAs(underlined))
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         @Parameters(name = "{0}")
         fun data(): Collection<Array<Any>> = listOf(
             arrayOf("""<svg xmlns="http://www.w3.org/2000/svg" width="100" height="40"><text x="10" y="20" font-size="20" fill="black">Hello</text></svg>"""),

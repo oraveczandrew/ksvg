@@ -37,7 +37,7 @@ import hu.oandras.ksvg.dom.shapes.RectShape
 import hu.oandras.ksvg.dom.shapes.Shape
 import hu.oandras.ksvg.dom.style.Style
 import hu.oandras.ksvg.dom.text.TextPath
-import hu.oandras.ksvg.render.PaintConfiguration.Companion.DEFAULT_TEXT_SIZE
+import hu.oandras.ksvg.render.PaintConfiguration.DEFAULT_TEXT_SIZE
 import hu.oandras.ksvg.render.pool.BitmapPool
 import hu.oandras.ksvg.render.pool.PoolOwner
 import hu.oandras.ksvg.utils.anyElement
@@ -352,7 +352,7 @@ internal class RenderScene private constructor(
         return with(ctx) { makeViewportInContext(spec.x, spec.y, spec.width, spec.height) }
     }
 
-    internal companion object {
+    companion {
         fun build(
             document: SVGImpl,
             dPI: Float,

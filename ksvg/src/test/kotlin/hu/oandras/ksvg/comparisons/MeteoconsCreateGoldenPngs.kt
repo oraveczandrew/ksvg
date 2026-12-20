@@ -35,10 +35,9 @@ class MeteoconsCreateGoldenPngs(
     override val targetSize: Int
         get() = METEOCONS_TARGET_SIZE
 
-    companion object {
+    companion {
         private var cleaned = false
 
-        @JvmStatic
         @BeforeClass
         fun check() {
             assumeHasRsvgConvert()
@@ -48,7 +47,6 @@ class MeteoconsCreateGoldenPngs(
             }
         }
 
-        @JvmStatic
         @Parameters(name = "{0}")
         fun data(): List<Array<Any>> {
             val root = File(METEOCONS_ROOT_PATH)

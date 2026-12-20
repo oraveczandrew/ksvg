@@ -20,7 +20,7 @@ import android.os.Build
 import androidx.test.platform.app.InstrumentationRegistry
 import hu.oandras.ksvg.filtering.MorphologyValidationCorpus
 import hu.oandras.ksvg.filtering.parity.MorphologyParitySvg
-import hu.oandras.ksvg.filters.GpuMorphologyCorpusParityTest.Companion.CURATED
+import hu.oandras.ksvg.filters.GpuMorphologyCorpusParityTest.CURATED
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -74,7 +74,7 @@ class GpuMorphologyCorpusParityTest(
         )
     }
 
-    companion object {
+    companion {
         private val CURATED = setOf(
             "erode 1x1 16x16",
             "dilate 1x1 16x16",
@@ -88,7 +88,6 @@ class GpuMorphologyCorpusParityTest(
             "dilate 1x1 tail 33 x 1",
         )
 
-        @JvmStatic
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             val args = InstrumentationRegistry.getArguments()

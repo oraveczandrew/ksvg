@@ -135,7 +135,7 @@ class AndroidFiltersVisualComparisonTest(
         }
     }
 
-    companion object {
+    companion {
 
         private val assetManager: AssetManager = InstrumentationRegistry.getInstrumentation().context.assets
 
@@ -156,7 +156,6 @@ class AndroidFiltersVisualComparisonTest(
             /* config = */ Bitmap.Config.ARGB_8888
         )
 
-        @JvmStatic
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any>> {
             val belowApi29 = android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q

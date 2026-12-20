@@ -87,8 +87,7 @@ class GpuConvolveCorpusParityTest(
         )
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             // Small corpus (9 cases): the PR gate runs all of them;

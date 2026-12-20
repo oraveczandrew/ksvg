@@ -26,13 +26,15 @@ import androidx.annotation.IntDef
  */
 @Retention(AnnotationRetention.SOURCE)
 @IntDef(
-    ColorInterpolation.AUTO,
-    ColorInterpolation.SRGB,
-    ColorInterpolation.LINEAR_RGB,
-    ColorInterpolation.UNSPECIFIED,
+    value = [
+        ColorInterpolation.AUTO,
+        ColorInterpolation.SRGB,
+        ColorInterpolation.LINEAR_RGB,
+        ColorInterpolation.UNSPECIFIED,
+    ]
 )
 internal annotation class ColorInterpolation {
-    public companion object {
+    companion object {
         internal const val UNSPECIFIED: Int = -1
 
         internal const val AUTO: Int = 0

@@ -194,7 +194,7 @@ class ViewsTestActivity : AppCompatActivity() {
         }
     }
 
-    companion object {
+    companion {
         const val EXTRA_CATEGORY: String = "category"
         const val EXTRA_SCROLL_TO: String = "scroll_to"
         const val EXTRA_HIGHLIGHTS: String = "highlights"

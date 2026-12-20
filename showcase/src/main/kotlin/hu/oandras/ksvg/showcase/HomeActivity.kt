@@ -55,7 +55,7 @@ class HomeActivity : AppCompatActivity() {
         }, ContextCompat.getMainExecutor(this))
     }
 
-    companion object {
+    companion {
         private const val TAG = "BaselineProfile"
 
         private fun describe(code: Int): String = when (code) {

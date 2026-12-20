@@ -73,7 +73,7 @@ class GpuComponentTransferCorpusParityTest(
         )
     }
 
-    companion object {
+    companion {
         private val CURATED = setOf(
             "full 32 x 8",
             "full 33 x 9",
@@ -85,7 +85,6 @@ class GpuComponentTransferCorpusParityTest(
             "tail 1 x 1",
         )
 
-        @JvmStatic
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             val args = InstrumentationRegistry.getArguments()

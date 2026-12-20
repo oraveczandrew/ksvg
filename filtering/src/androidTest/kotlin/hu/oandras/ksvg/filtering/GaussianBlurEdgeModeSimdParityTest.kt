@@ -40,9 +40,8 @@ class GaussianBlurEdgeModeSimdParityTest(
     private val backend: Int,
     private val edgeMode: Int,
 ) {
-    companion object {
+    companion {
 
-        @JvmStatic
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             return buildList {

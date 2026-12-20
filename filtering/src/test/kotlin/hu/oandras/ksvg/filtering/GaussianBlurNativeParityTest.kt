@@ -43,9 +43,8 @@ class GaussianBlurNativeParityTest(
     private val case: GaussianBlurValidationCorpus.Case,
     private val backend: Int,
 ) {
-    companion object {
+    companion {
 
-        @JvmStatic
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             return buildList {

@@ -90,7 +90,7 @@ internal class MarkerVector(
         }
     }
 
-    companion object {
+    companion {
         // Summed unit-vector magnitude below which two directions count as
         // opposite (about 0.06° from exact reversal). Exact float equality
         // essentially never fires after hypot normalization.

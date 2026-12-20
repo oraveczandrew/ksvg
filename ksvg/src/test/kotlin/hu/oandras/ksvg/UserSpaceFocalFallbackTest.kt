@@ -99,7 +99,7 @@ class UserSpaceFocalFallbackTest {
         )
     }
 
-    companion object {
+    companion {
         private val bitmapComparator = BitmapComparator(
             targetWidth = VISUAL_TARGET_SIZE,
             targetHeight = VISUAL_TARGET_SIZE,

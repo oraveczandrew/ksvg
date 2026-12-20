@@ -45,8 +45,8 @@ public class KSVGDrawableResource(private val drawable: KSVGDrawable) : Drawable
         drawable.trimMemory()
     }
 
-    private companion object {
-        const val FALLBACK_DIMENSION_PX: Int = 192
-        const val BYTES_PER_PIXEL: Long = 4L
+    companion {
+        private const val FALLBACK_DIMENSION_PX: Int = 192
+        private const val BYTES_PER_PIXEL: Long = 4L
     }
 }

@@ -115,7 +115,7 @@ class AiVisualDiffTest(private val svgFile: File) {
         writeLosslessPngTo(File(outDir, svgFile.name.replace(".svg", ".out.png")), libBitmap)
     }
 
-    companion object {
+    companion {
         private const val VERIFICATION_ROOT_PATH = "test-data/visual"
         private const val VERIFICATION_RSVG_GOLDEN_ROOT_PATH = "test-data/visual-golden"
         private const val AI_HELPER_OUT_PATH = "test-data/ai-helper"
@@ -133,7 +133,6 @@ class AiVisualDiffTest(private val svgFile: File) {
 
         private var cleaned = false
 
-        @JvmStatic
         @BeforeClass
         fun setup() {
             if (cleaned) return
@@ -146,7 +145,6 @@ class AiVisualDiffTest(private val svgFile: File) {
             cleaned = true
         }
 
-        @JvmStatic
         @Parameters(name = "{0}")
         fun data(): List<Array<Any>> {
             val root = File(VERIFICATION_ROOT_PATH)

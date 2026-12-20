@@ -143,7 +143,7 @@ public class SimpleAssetResolver(
         return Uri.parse(path).scheme.isNullOrEmpty()
     }
 
-    internal companion object {
+    companion {
         private const val TAG = "SimpleAssetResolver"
 
         private val FONT_SUFFIXES: Array<String> = arrayOf("ttf", "otf", "ttc")

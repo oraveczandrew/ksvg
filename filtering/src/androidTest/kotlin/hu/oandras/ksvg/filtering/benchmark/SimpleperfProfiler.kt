@@ -302,13 +302,11 @@ class SimpleperfProfiler(private val appContext: Context) {
         )
     }
 
-    private companion object {
-        @JvmField
-        val countRow = Regex("^\\s*([0-9][0-9,]*)\\s+(\\S+)")
-        @JvmField
-        val totalTimeRow = Regex("([0-9.]+)")
+    companion {
+        private val countRow = Regex("^\\s*([0-9][0-9,]*)\\s+(\\S+)")
+        private val totalTimeRow = Regex("([0-9.]+)")
 
-        const val PROFILE_PRIORITY = -20
+        private const val PROFILE_PRIORITY = -20
     }
 }
 

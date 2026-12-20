@@ -142,7 +142,7 @@ class FontVariationSettingsTest {
         )
     }
 
-    companion object {
+    companion {
         //-----------------------------------------------------------------------------------------------
         private fun sortVariations(variations: String): String {
             return variations.split(",").sorted().joinToString(",")

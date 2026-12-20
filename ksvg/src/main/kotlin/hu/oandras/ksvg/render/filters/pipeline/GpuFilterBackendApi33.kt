@@ -951,36 +951,35 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
             canvas.drawRenderNode(gpuNode)
         }
     }
-
-    companion object {
-        @JvmSynthetic
-        internal fun FeBlendMode.toBlendMode(): BlendMode? = when (this) {
-            FeBlendMode.normal -> BlendMode.SRC_OVER
-            FeBlendMode.multiply -> BlendMode.MULTIPLY
-            FeBlendMode.screen -> BlendMode.SCREEN
-            FeBlendMode.overlay -> BlendMode.OVERLAY
-            FeBlendMode.darken -> BlendMode.DARKEN
-            FeBlendMode.lighten -> BlendMode.LIGHTEN
-            FeBlendMode.`color-dodge` -> BlendMode.COLOR_DODGE
-            FeBlendMode.`color-burn` -> BlendMode.COLOR_BURN
-            FeBlendMode.`hard-light` -> BlendMode.HARD_LIGHT
-            FeBlendMode.`soft-light` -> BlendMode.SOFT_LIGHT
-            FeBlendMode.difference -> BlendMode.DIFFERENCE
-            FeBlendMode.exclusion -> BlendMode.EXCLUSION
-            FeBlendMode.hue -> BlendMode.HUE
-            FeBlendMode.saturation -> BlendMode.SATURATION
-            FeBlendMode.color -> BlendMode.COLOR
-            FeBlendMode.luminosity -> BlendMode.LUMINOSITY
-        }
-
-        @JvmSynthetic
-        internal fun FeCompositeOperator.toBlendMode(): BlendMode? = when (this) {
-            FeCompositeOperator.over -> BlendMode.SRC_OVER
-            FeCompositeOperator.`in` -> BlendMode.SRC_IN
-            FeCompositeOperator.out -> BlendMode.SRC_OUT
-            FeCompositeOperator.atop -> BlendMode.SRC_ATOP
-            FeCompositeOperator.xor -> BlendMode.XOR
-            FeCompositeOperator.arithmetic -> null
-        }
-    }
 }
+
+@JvmSynthetic
+internal fun FeBlendMode.toBlendMode(): BlendMode? = when (this) {
+    FeBlendMode.normal -> BlendMode.SRC_OVER
+    FeBlendMode.multiply -> BlendMode.MULTIPLY
+    FeBlendMode.screen -> BlendMode.SCREEN
+    FeBlendMode.overlay -> BlendMode.OVERLAY
+    FeBlendMode.darken -> BlendMode.DARKEN
+    FeBlendMode.lighten -> BlendMode.LIGHTEN
+    FeBlendMode.`color-dodge` -> BlendMode.COLOR_DODGE
+    FeBlendMode.`color-burn` -> BlendMode.COLOR_BURN
+    FeBlendMode.`hard-light` -> BlendMode.HARD_LIGHT
+    FeBlendMode.`soft-light` -> BlendMode.SOFT_LIGHT
+    FeBlendMode.difference -> BlendMode.DIFFERENCE
+    FeBlendMode.exclusion -> BlendMode.EXCLUSION
+    FeBlendMode.hue -> BlendMode.HUE
+    FeBlendMode.saturation -> BlendMode.SATURATION
+    FeBlendMode.color -> BlendMode.COLOR
+    FeBlendMode.luminosity -> BlendMode.LUMINOSITY
+}
+
+@JvmSynthetic
+internal fun FeCompositeOperator.toBlendMode(): BlendMode? = when (this) {
+    FeCompositeOperator.over -> BlendMode.SRC_OVER
+    FeCompositeOperator.`in` -> BlendMode.SRC_IN
+    FeCompositeOperator.out -> BlendMode.SRC_OUT
+    FeCompositeOperator.atop -> BlendMode.SRC_ATOP
+    FeCompositeOperator.xor -> BlendMode.XOR
+    FeCompositeOperator.arithmetic -> null
+}
+

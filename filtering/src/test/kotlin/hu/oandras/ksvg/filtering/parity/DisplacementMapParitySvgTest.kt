@@ -72,7 +72,7 @@ class DisplacementMapParitySvgTest {
         assertTrue(svg.contains("filter=\"url(#f)\""))
     }
 
-    companion object {
+    companion {
         private const val URI = "data:image/png;base64,AAA"
     }
 }

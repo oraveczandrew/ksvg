@@ -52,16 +52,16 @@ class IntelMacOSProfiler : HostProfiler {
     private external fun nativeGetFixedCount(): Int
     private external fun nativeGetThreadCounters(): LongArray?
 
-    companion object {
-        init {
-            try {
-                System.loadLibrary("ksvgfilters")
-            } catch (_: Throwable) {
-            }
+    companion {
+        private val nativeLibraryLoaded: Boolean = try {
+            System.loadLibrary("ksvgfilters")
+            true
+        } catch (_: Throwable) {
+            false
         }
 
         val isSupported: Boolean
-            get() = try {
+            get() = nativeLibraryLoaded && try {
                 val os = System.getProperty("os.name")?.lowercase() ?: ""
                 val arch = System.getProperty("os.arch")?.lowercase() ?: ""
                 os.contains("mac") && (arch == "x86_64" || arch == "amd64") &&

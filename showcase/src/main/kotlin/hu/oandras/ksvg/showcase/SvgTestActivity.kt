@@ -98,7 +98,7 @@ class SvgTestActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
-    companion object {
+    companion {
         const val EXTRA_SVG_ASSET: String = "svg_asset"
         const val EXTRA_SVG_SOFTWARE_RENDERING: String = "svg_software_rendering"
         const val EXTRA_SVG_OVERLAY: String = "svg_overlay"

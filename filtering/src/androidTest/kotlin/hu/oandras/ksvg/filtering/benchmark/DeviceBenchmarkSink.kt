@@ -172,28 +172,28 @@ class DeviceBenchmarkSink(
         return if (case.width * case.height <= 512 * 512) ITERATIONS_512 else ITERATIONS_2048
     }
 
-    private companion object {
+    companion {
 
-        const val WARMUP_ITERATIONS = 10
+        private const val WARMUP_ITERATIONS = 10
 
-        const val MEASUREMENT_BATCHES = 5
+        private const val MEASUREMENT_BATCHES = 5
 
-        const val ITERATIONS_512 = 10
+        private const val ITERATIONS_512 = 10
 
-        const val ITERATIONS_2048 = 3
+        private const val ITERATIONS_2048 = 3
 
         /**
          * Warmup-calibrated target batch duration (ms): short kernels (sub-ms at 512²) get
          * more iterations per batch so the batch-average-CV classifier averages out
          * per-iteration timer/GC noise instead of flagging the cell UNSTABLE.
          */
-        const val TARGET_BATCH_MILLIS = 100L
+        private const val TARGET_BATCH_MILLIS = 100L
 
         /**
          * Upper cap on calibration, so very fast kernels cannot stretch one batch beyond
          * the target duration.
          */
-        const val MAX_ITERATIONS_PER_BATCH = 200
+        private const val MAX_ITERATIONS_PER_BATCH = 200
 
         private val SANITIZE_NAME_REGEX = Regex("[^A-Za-z0-9_.-]")
     }

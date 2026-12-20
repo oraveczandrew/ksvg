@@ -127,7 +127,7 @@ internal class StringDictionary(
         return true
     }
 
-    companion object {
+    companion {
 
         fun hashCode(charArray: CharArray, offset: Int, length: Int): Int {
             var h = 0

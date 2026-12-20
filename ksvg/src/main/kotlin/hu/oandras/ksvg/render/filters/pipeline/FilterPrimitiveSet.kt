@@ -29,7 +29,7 @@ internal value class FilterPrimitiveSet internal constructor(@JvmField internal 
     internal operator fun plus(other: FilterPrimitiveSet): FilterPrimitiveSet =
             FilterPrimitiveSet(bits or other.bits)
 
-    internal companion object {
+    companion {
 
         internal const val FLAG_COLOR_MATRIX: Int = 1 shl 0
         internal const val FLAG_GAUSSIAN_BLUR: Int = 1 shl 1

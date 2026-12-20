@@ -24,7 +24,7 @@ import hu.oandras.ksvg.dom.core.Container
 import hu.oandras.ksvg.dom.core.ContainerImpl
 import hu.oandras.ksvg.dom.core.SVGAttr
 import hu.oandras.ksvg.dom.core.SvgObject
-import hu.oandras.ksvg.parser.SVGParserImpl.Companion.XLINK_NAMESPACE
+import hu.oandras.ksvg.parser.SVGParserImpl.XLINK_NAMESPACE
 import hu.oandras.ksvg.parser.parseTransform
 import org.xml.sax.Attributes
 

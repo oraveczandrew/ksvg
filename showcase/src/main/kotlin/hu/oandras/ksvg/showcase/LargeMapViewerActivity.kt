@@ -145,7 +145,7 @@ class LargeMapViewerActivity : AppCompatActivity() {
         return File(File(cacheDir, "large_svg"), "$hash.svg")
     }
 
-    companion object {
+    companion {
         const val DEFAULT_MAP_URL: String =
             "https://upload.wikimedia.org/wikipedia/commons/1/1e/Hungary-geographic_map-en.svg"
 

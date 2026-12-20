@@ -44,7 +44,7 @@ internal value class IntegerParserResult(@JvmField val packed: Long) {
 
     inline fun isInvalid(): Boolean = endPos == -1
 
-    companion object {
+    companion {
         /** Failure sentinel: end position -1, value meaningless. */
         val INVALID = IntegerParserResult(0, -1)
     }

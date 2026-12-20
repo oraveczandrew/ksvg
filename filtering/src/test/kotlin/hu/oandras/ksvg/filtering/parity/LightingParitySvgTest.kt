@@ -101,7 +101,7 @@ class LightingParitySvgTest {
         assertTrue(svg.contains("color-interpolation-filters=\"linearRGB\""))
     }
 
-    companion object {
+    companion {
         private const val URI = "data:image/png;base64,AAA"
     }
 }

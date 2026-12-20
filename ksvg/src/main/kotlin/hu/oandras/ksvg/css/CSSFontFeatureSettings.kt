@@ -26,6 +26,7 @@ import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.contract
 import kotlin.jvm.JvmSynthetic
 
+@Suppress("SpellCheckingInspection")
 @ConsistentCopyVisibility
 internal data class CSSFontFeatureSettings internal constructor(
     @JvmField
@@ -518,8 +519,7 @@ internal data class CSSFontFeatureSettings internal constructor(
         sb.append(if (value) VALUE_ON else VALUE_OFF)
     }
 
-    @Suppress("SpellCheckingInspection")
-    companion object {
+    companion {
 
         private const val FEATURE_RLIG = "rlig"
         private const val FEATURE_LOCL = "locl"
@@ -527,11 +527,9 @@ internal data class CSSFontFeatureSettings internal constructor(
         private const val FEATURE_MARK = "mark"
         private const val FEATURE_MKMK = "mkmk"
 
-        @JvmField
         val EMPTY = CSSFontFeatureSettings()
 
         // TODO FIXME also enable "vert" for vertical runs in complex scripts
-        @JvmField
         val FONT_FEATURE_SETTINGS_NORMAL: CSSFontFeatureSettings =
             CSSFontFeatureSettings(
                 rlig = true,
@@ -544,7 +542,6 @@ internal data class CSSFontFeatureSettings internal constructor(
                 mkmk = true
             )
 
-        @JvmField
         val ERROR: CSSFontFeatureSettings = CSSFontFeatureSettings()
 
         const val FONT_VARIANT_NORMAL: String = "normal"
@@ -563,7 +560,6 @@ internal data class CSSFontFeatureSettings internal constructor(
         const val FEATURE_KERN: String = "kern"
 
         // For font-variant-ligatures
-        @JvmField
         val LIGATURES_NORMAL: CSSFontFeatureSettings =
             CSSFontFeatureSettings(
                 liga = true,
@@ -574,7 +570,6 @@ internal data class CSSFontFeatureSettings internal constructor(
             )
 
         @JvmSynthetic
-        @JvmField
         internal val LIGATURES_ALL_OFF: CSSFontFeatureSettings =
             CSSFontFeatureSettings(
                 liga = false,
@@ -616,7 +611,6 @@ internal data class CSSFontFeatureSettings internal constructor(
 
         // For font-variant-position
 
-        @JvmField
         val POSITION_ALL_OFF: CSSFontFeatureSettings =
             CSSFontFeatureSettings(
                 subs = false,
@@ -630,7 +624,6 @@ internal data class CSSFontFeatureSettings internal constructor(
         private const val FEATURE_SUPS = "sups"
 
         // For font-variant-caps
-        @JvmField
         val CAPS_ALL_OFF: CSSFontFeatureSettings =
             CSSFontFeatureSettings(
                 smcp = false,
@@ -641,7 +634,6 @@ internal data class CSSFontFeatureSettings internal constructor(
                 titl = false
             )
 
-        @JvmField
         val CAPS_SMALL_CAPS: CSSFontFeatureSettings =
             CSSFontFeatureSettings(
                 smcp = true,
@@ -677,7 +669,6 @@ internal data class CSSFontFeatureSettings internal constructor(
         private const val FEATURE_TITL = "titl"
 
         // For font-variant-numeric
-        @JvmField
         val NUMERIC_ALL_OFF: CSSFontFeatureSettings =
             CSSFontFeatureSettings(
                 lnum = false,
@@ -717,7 +708,6 @@ internal data class CSSFontFeatureSettings internal constructor(
         const val FEATURE_ZERO: String = "zero"
 
         // For font-variant-east-asian
-        @JvmField
         val EAST_ASIAN_ALL_OFF: CSSFontFeatureSettings =
             CSSFontFeatureSettings(
                 jp78 = false,

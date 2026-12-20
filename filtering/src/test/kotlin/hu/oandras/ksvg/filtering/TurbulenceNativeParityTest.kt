@@ -43,7 +43,7 @@ class TurbulenceNativeParityTest(
     private val backend: Int,
 ) {
 
-    companion object {
+    companion {
 
         private fun generators(seed: Int): Array<SvgPathNoise> {
             // Mirror RenderTreeBuilder's construction order exactly: the four
@@ -56,7 +56,6 @@ class TurbulenceNativeParityTest(
             return gens
         }
 
-        @JvmStatic
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             // Force every SIMD backend this host actually advertises.

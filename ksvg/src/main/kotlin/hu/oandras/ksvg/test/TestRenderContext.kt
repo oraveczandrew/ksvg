@@ -63,8 +63,8 @@ internal class TestRenderContext : RenderContext {
         throw UnsupportedOperationException("TestRenderContext cannot render nodes")
     }
 
-    private companion object {
-        fun <T> simplePool(create: () -> T): Pool<T> = object : Pool<T>() {
+    companion {
+        private fun <T> simplePool(create: () -> T): Pool<T> = object : Pool<T>() {
             override fun createInstance(): T = create()
             override fun resetInstance(item: T) {}
         }

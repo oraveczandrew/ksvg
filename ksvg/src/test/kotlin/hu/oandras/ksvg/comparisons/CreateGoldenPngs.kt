@@ -35,10 +35,9 @@ class CreateGoldenPngs(
     override val targetSize: Int
         get() = VISUAL_TARGET_SIZE
 
-    companion object {
+    companion {
         private var cleaned = false
 
-        @JvmStatic
         @BeforeClass
         fun check() {
             assumeHasRsvgConvert()
@@ -48,7 +47,6 @@ class CreateGoldenPngs(
             }
         }
 
-        @JvmStatic
         @Parameters(name = "{0}")
         fun data(): List<Array<Any>> {
             val root = File(VISUAL_ROOT_PATH)

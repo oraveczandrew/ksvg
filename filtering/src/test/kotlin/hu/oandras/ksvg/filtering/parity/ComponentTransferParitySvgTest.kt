@@ -95,7 +95,7 @@ class ComponentTransferParitySvgTest {
         assertTrue(svg.contains("<feComponentTransfer color-interpolation-filters=\"sRGB\">"))
     }
 
-    companion object {
+    companion {
         private const val URI = "data:image/png;base64,AAA"
     }
 }

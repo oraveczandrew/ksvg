@@ -39,9 +39,8 @@ class ColorMatrixNativeParityTest(
     private val case: ColorMatrixValidationCorpus.Case,
     private val backend: Int,
 ) {
-    companion object {
+    companion {
 
-        @JvmStatic
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             val backends = getBackendsFor(ColorMatrixNative.nativeBackend())

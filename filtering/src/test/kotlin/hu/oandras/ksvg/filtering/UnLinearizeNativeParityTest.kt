@@ -36,9 +36,8 @@ class UnLinearizeNativeParityTest(
     private val case: UnLinearizeValidationCorpus.Case,
     private val backend: Int,
 ) {
-    companion object {
+    companion {
 
-        @JvmStatic
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             val backends = getBackendsFor(UnLinearizeNative.nativeBackend())

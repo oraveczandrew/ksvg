@@ -23,7 +23,7 @@ internal enum class MaskType {
     luminance,
     alpha;
 
-    companion object {
+    companion {
         fun fromString(str: String?): MaskType? = when {
             str.equals("luminance", ignoreCase = true) -> luminance
             str.equals("alpha", ignoreCase = true) -> alpha

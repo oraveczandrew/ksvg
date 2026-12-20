@@ -290,7 +290,7 @@ class MockPaint: ShadowPaint() {
         return f.joinToString("|")
     }
 
-    companion object {
+    companion {
         private const val ALPHA = "alpha"
         private const val COLOR = "color"
         private const val FLAGS = "flags"

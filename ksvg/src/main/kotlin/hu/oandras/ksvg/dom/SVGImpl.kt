@@ -800,7 +800,7 @@ internal class SVGImpl internal constructor(
         }
     }
 
-    internal companion object {
+    companion {
 
         /**
          * Read and parse an SVG from the given `InputStream`.

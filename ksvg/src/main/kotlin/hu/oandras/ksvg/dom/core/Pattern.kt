@@ -22,7 +22,7 @@ import hu.oandras.ksvg.KSVGParseException
 import hu.oandras.ksvg.PreserveAspectRatio
 import hu.oandras.ksvg.css.CSSLength
 import hu.oandras.ksvg.dom.SVGImpl
-import hu.oandras.ksvg.parser.SVGParserImpl.Companion.XLINK_NAMESPACE
+import hu.oandras.ksvg.parser.SVGParserImpl.XLINK_NAMESPACE
 import hu.oandras.ksvg.parser.parseLength
 import hu.oandras.ksvg.parser.parseNonNegativeLength
 import hu.oandras.ksvg.parser.parseTransform

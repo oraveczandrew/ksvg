@@ -155,16 +155,15 @@ class HarnessValidationRawTest {
         val cv: Double,
     )
 
-    private companion object {
+    companion {
         /** Result suite: `benchmarks/<SUITE>/` on the device; see [clearSuiteResults]. */
-        const val SUITE = "harnessValidation"
+        private const val SUITE = "harnessValidation"
 
         @BeforeClass
-        @JvmStatic
         fun setup() {
             clearSuiteResults(SUITE)
         }
 
-        const val RAW_RUNS = 50
+        private const val RAW_RUNS = 50
     }
 }

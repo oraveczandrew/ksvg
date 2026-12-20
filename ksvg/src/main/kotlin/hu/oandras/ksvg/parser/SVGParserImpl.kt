@@ -1845,7 +1845,7 @@ internal class SVGParserImpl(
         this.currentElement = obj
     }
 
-    companion object {
+    companion {
         private const val TAG = "SVGParser"
 
         private const val SVG_NAMESPACE = "http://www.w3.org/2000/svg"

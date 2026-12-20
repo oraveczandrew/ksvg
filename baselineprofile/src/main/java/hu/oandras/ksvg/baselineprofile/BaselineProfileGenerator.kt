@@ -84,7 +84,7 @@ class BaselineProfileGenerator {
         }
     }
 
-    companion object {
+    companion {
         private const val PACKAGE = "hu.oandras.ksvg.showcase"
     }
 }

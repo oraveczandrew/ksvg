@@ -30,9 +30,9 @@ import hu.oandras.ksvg.render.ComponentTransferFunctions
 import hu.oandras.ksvg.render.FeColorMatrixRenderNode
 import hu.oandras.ksvg.render.FeComponentTransferRenderNode
 import hu.oandras.ksvg.render.RenderContext
-import hu.oandras.ksvg.render.Renderer.Companion.LUMINANCE_TO_ALPHA_BLUE
-import hu.oandras.ksvg.render.Renderer.Companion.LUMINANCE_TO_ALPHA_GREEN
-import hu.oandras.ksvg.render.Renderer.Companion.LUMINANCE_TO_ALPHA_RED
+import hu.oandras.ksvg.render.Renderer.LUMINANCE_TO_ALPHA_BLUE
+import hu.oandras.ksvg.render.Renderer.LUMINANCE_TO_ALPHA_GREEN
+import hu.oandras.ksvg.render.Renderer.LUMINANCE_TO_ALPHA_RED
 import hu.oandras.ksvg.render.pool.withPooledObject
 import hu.oandras.ksvg.utils.clamp
 import hu.oandras.ksvg.utils.clamp255

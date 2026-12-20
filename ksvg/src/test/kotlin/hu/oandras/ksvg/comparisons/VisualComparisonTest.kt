@@ -150,7 +150,7 @@ class VisualComparisonTest(
         }
     }
 
-    companion object {
+    companion {
 
         private val bitmapComparator = BitmapComparator(
             targetWidth = VISUAL_TARGET_SIZE,
@@ -180,7 +180,6 @@ class VisualComparisonTest(
 
         private var setupDone = false
 
-        @JvmStatic
         @BeforeClass
         fun setup() {
             if (setupDone) return
@@ -194,7 +193,6 @@ class VisualComparisonTest(
             }
         }
 
-        @JvmStatic
         @Parameters(name = "{0}")
         fun data(): List<Array<Any>> {
             val root = File(VISUAL_ROOT_PATH)

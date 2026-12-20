@@ -19,7 +19,7 @@ package hu.oandras.ksvg.filtering.benchmark
 import android.content.Context
 import android.os.Build
 import android.os.PowerManager
-import hu.oandras.ksvg.filtering.benchmark.ThermalStateMonitor.Companion.THROTTLE_RATIO
+import hu.oandras.ksvg.filtering.benchmark.ThermalStateMonitor.THROTTLE_RATIO
 
 /**
  * Thermal state source for the benchmark harness.
@@ -81,7 +81,7 @@ internal class ThermalStateMonitor private constructor(
         return best
     }
 
-    companion object {
+    companion {
         /** Slowdown ratio of the probe that flags throttling on API < 29. */
         private const val THROTTLE_RATIO = 1.10
 

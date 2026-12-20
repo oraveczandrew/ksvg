@@ -85,7 +85,7 @@ internal enum class SVGTag {
     view,
     UNSUPPORTED;
 
-    companion object {
+    companion {
         fun fromString(str: String?): SVGTag = when (str) {
             "a" -> a
             "animate" -> animate

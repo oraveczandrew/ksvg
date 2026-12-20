@@ -83,7 +83,7 @@ class RenderAllActivity : AppCompatActivity() {
         runOnUiThread { status.text = "DONE ($ok/${files.size})" }
     }
 
-    companion object {
+    companion {
         private const val TAG = "RenderAll"
         private const val RENDER_PX = 512
     }

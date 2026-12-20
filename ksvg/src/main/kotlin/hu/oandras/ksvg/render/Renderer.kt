@@ -3098,7 +3098,7 @@ internal class Renderer internal constructor(
         paint.setBlendModeCompat(mixBlendMode.toBlendModeCompat())
     }
 
-    companion object {
+    companion {
         private const val TAG = "Renderer"
 
         // The feColorMatrix luminance-to-alpha coefficient. Used for <mask>s.

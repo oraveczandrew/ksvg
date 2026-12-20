@@ -22,7 +22,7 @@ import java.io.File
 
 class KernelPerformanceBenchmark {
 
-    companion object {
+    companion {
 
         private fun resolveTmpDir(): File {
             val candidates = listOf(File("../tmp"), File("tmp"))
@@ -30,7 +30,6 @@ class KernelPerformanceBenchmark {
         }
 
         @BeforeClass
-        @JvmStatic
         fun setup() {
             assertNativeBackendAvailable()
             KernelBenchmarkRunner.clear()

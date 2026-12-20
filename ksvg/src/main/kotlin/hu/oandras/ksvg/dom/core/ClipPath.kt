@@ -76,7 +76,7 @@ internal class ClipPath(
         }
     }
 
-    companion object {
+    companion {
         const val NODE_NAME: String = "clipPath"
     }
 }

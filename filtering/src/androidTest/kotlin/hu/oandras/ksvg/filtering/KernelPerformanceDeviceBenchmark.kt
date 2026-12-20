@@ -48,12 +48,11 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class KernelPerformanceDeviceBenchmark {
 
-    private companion object {
+    companion {
         /** Result suite: `benchmarks/<SUITE>/` on the device; see [clearSuiteResults]. */
-        const val SUITE = "kernelBenchmark"
+        private const val SUITE = "kernelBenchmark"
 
         @BeforeClass
-        @JvmStatic
         fun setup() {
             assertNativeBackendAvailable()
             clearSuiteResults(SUITE)

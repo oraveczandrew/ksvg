@@ -410,7 +410,7 @@ class MockCanvas {
         return if (m.find()) m.group(1) else "NO $propName"
     }
 
-    companion object {
+    companion {
         /**
          * Save flags
          */

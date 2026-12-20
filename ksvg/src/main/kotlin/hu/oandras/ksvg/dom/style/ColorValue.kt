@@ -45,12 +45,9 @@ internal class ColorValue private constructor(
         return value
     }
 
-    companion object {
-        @JvmField
+    companion {
         val WHITE: ColorValue = ColorValue(COLOR_WHITE)
-        @JvmField
         val BLACK: ColorValue = ColorValue(COLOR_BLACK) // Black singleton - a common default value.
-        @JvmField
         val TRANSPARENT: ColorValue = ColorValue(COLOR_TRANSPARENT) // Transparent
 
         fun of(@ColorInt value: Int): ColorValue {

@@ -305,7 +305,7 @@ internal class RenderOptionsImpl internal constructor(
         return result
     }
 
-    internal companion object {
+    companion {
         /**
          * Create a new `RenderOptions` instance.
          * @return new instance of this class.

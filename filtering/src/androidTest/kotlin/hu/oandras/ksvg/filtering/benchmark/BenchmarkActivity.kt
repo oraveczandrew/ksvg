@@ -195,7 +195,7 @@ internal class BenchmarkActivity : ComponentActivity() {
         keyguardManager.requestDismissKeyguard(this, null)
     }
 
-    companion object {
+    companion {
 
         private const val TAG = "BenchmarkActivity"
 

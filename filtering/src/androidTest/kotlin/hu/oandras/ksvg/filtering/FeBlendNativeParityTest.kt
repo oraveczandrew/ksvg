@@ -41,9 +41,8 @@ class FeBlendNativeParityTest(
     private val case: FeBlendValidationCorpus.Case,
     private val backend: Int,
 ) {
-    companion object {
+    companion {
 
-        @JvmStatic
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             val backends = getBackendsFor(FeBlendNative.nativeBackend())

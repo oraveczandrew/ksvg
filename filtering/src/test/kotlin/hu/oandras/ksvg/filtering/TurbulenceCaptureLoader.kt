@@ -91,7 +91,7 @@ internal class TurbulenceCaptureLoader private constructor(
     fun gradientValue(channel: Int, i: Int, j: Int): Double =
         gradient[((channel * 514) + i) * 2 + j]
 
-    companion object {
+    companion {
         private const val MAGIC = "KSVGTURB"
         private const val LATTICE_SIZE = 514
         private const val B_SIZE = 256

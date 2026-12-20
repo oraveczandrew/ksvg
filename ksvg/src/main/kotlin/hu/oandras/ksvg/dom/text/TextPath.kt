@@ -22,7 +22,7 @@ import hu.oandras.ksvg.dom.SVGImpl
 import hu.oandras.ksvg.dom.core.Conditional
 import hu.oandras.ksvg.dom.core.Container
 import hu.oandras.ksvg.dom.core.SVGAttr
-import hu.oandras.ksvg.parser.SVGParserImpl.Companion.XLINK_NAMESPACE
+import hu.oandras.ksvg.parser.SVGParserImpl.XLINK_NAMESPACE
 import hu.oandras.ksvg.parser.parseLength
 import org.xml.sax.Attributes
 

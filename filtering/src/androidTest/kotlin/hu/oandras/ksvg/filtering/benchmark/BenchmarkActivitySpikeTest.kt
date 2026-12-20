@@ -123,7 +123,7 @@ class BenchmarkActivitySpikeTest {
             "resumed=${BenchmarkActivity.resumeObserved} focused=${BenchmarkActivity.isWindowFocused}"
     }
 
-    companion object {
+    companion {
         private const val FOCUS_SAMPLE_COUNT = 30
         private const val FOCUS_SAMPLE_INTERVAL_MS = 100L
         private const val LAUNCH_ATTEMPTS = 3

@@ -124,31 +124,7 @@ class GpuEndpointParityTest(
         )
     }
 
-    companion object {
-        private class EndpointCase(
-            val file: String,
-            val width: Int,
-            val height: Int,
-            val maxAbsTol: Int = GPU_PARITY_MAX_ABS,
-            val maxOutlierRatio: Double = GPU_PARITY_MAX_OUTLIER_RATIO,
-            val premultiplyReference: Boolean = false,
-            val translucentQuantK: Int = 0,
-            val fallback: Boolean = false,
-            val goldenAsset: String? = null,
-            val matchRadius: Int = 0,
-            /**
-             * Filter element ids expected to draw in this file
-             * (per-filter map). Must match the `<filter id="...">`s
-             * referenced by rendered elements in `assets/endpoint/$file`.
-             */
-            val chainFilters: List<String> = emptyList(),
-            /**
-             * Per-filter minimum draw counts (shared filter
-             * nodes must draw once per use — guards the per-element slot
-             * fix against cache regressions).
-             */
-            val chainMinUses: Map<String, Int> = emptyMap(),
-        )
+    companion {
 
         // NOTE: gates are first-run placeholders (strict); calibrated
         // per file from measured stats.
@@ -301,7 +277,6 @@ class GpuEndpointParityTest(
             return ENDPOINT_CASES[fileName] ?: error("unknown endpoint file $fileName")
         }
 
-        @JvmStatic
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             val nameFilter: String? = InstrumentationRegistry.getArguments()
@@ -333,3 +308,28 @@ class GpuEndpointParityTest(
         }
     }
 }
+
+    private class EndpointCase(
+        val file: String,
+        val width: Int,
+        val height: Int,
+        val maxAbsTol: Int = GPU_PARITY_MAX_ABS,
+        val maxOutlierRatio: Double = GPU_PARITY_MAX_OUTLIER_RATIO,
+        val premultiplyReference: Boolean = false,
+        val translucentQuantK: Int = 0,
+        val fallback: Boolean = false,
+        val goldenAsset: String? = null,
+        val matchRadius: Int = 0,
+        /**
+         * Filter element ids expected to draw in this file
+         * (per-filter map). Must match the `<filter id="...">`s
+         * referenced by rendered elements in `assets/endpoint/$file`.
+         */
+        val chainFilters: List<String> = emptyList(),
+        /**
+         * Per-filter minimum draw counts (shared filter
+         * nodes must draw once per use — guards the per-element slot
+         * fix against cache regressions).
+         */
+        val chainMinUses: Map<String, Int> = emptyMap(),
+    )

@@ -84,8 +84,7 @@ class GpuGaussianBlurCorpusParityTest(
         )
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             // Small corpus: the PR gate runs all of them except the two

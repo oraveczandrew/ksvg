@@ -40,9 +40,8 @@ class LightingNativeParityTest(
     private val case: LightingValidationCorpus.Case,
     private val backend: Int,
 ) {
-    companion object {
+    companion {
 
-        @JvmStatic
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             val backends = getBackendsFor(LightingNative.nativeBackend())

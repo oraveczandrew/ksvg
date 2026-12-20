@@ -23,7 +23,7 @@ internal enum class TextPathSide {
     left,
     right;
 
-    companion object {
+    companion {
         fun parseOrNull(value: String): TextPathSide? {
             if (value.equals("left", ignoreCase = true)) return left
             if (value.equals("right", ignoreCase = true)) return right
@@ -41,7 +41,7 @@ internal enum class TextPathSpacing {
     auto,
     exact;
 
-    companion object {
+    companion {
         fun parseOrNull(value: String): TextPathSpacing? {
             if (value.equals("auto", ignoreCase = true)) return auto
             if (value.equals("exact", ignoreCase = true)) return exact
@@ -59,7 +59,7 @@ internal enum class TextPathMethod {
     align,
     stretch;
 
-    companion object {
+    companion {
         fun parseOrNull(value: String): TextPathMethod? {
             if (value.equals("align", ignoreCase = true)) return align
             if (value.equals("stretch", ignoreCase = true)) return stretch

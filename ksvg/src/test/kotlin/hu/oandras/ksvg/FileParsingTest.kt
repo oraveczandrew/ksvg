@@ -106,14 +106,13 @@ class FileParsingTest {
         assertIs<PolyLineShape>(linienChild0)
     }
 
-    companion object {
+    companion {
 
         @Suppress("SameParameterValue")
         private fun openFile(fileName: String): InputStream {
-            return this::class.java.getResourceAsStream(fileName)!!
+            return FileParsingTest::class.java.getResourceAsStream(fileName)!!
         }
 
-        @JvmStatic
         @BeforeClass
         fun warmUp() {
             val _ = SVGImpl.getFromInputStream(

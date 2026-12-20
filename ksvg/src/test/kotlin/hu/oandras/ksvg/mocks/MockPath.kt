@@ -380,7 +380,7 @@ class MockPath: ShadowLegacyPath() {
         sb.append(num(values[5]))
     }
 
-    companion object {
+    companion {
         private fun num(f: Float): String {
             return if (f == f.toLong().toFloat()) {
                 String.format("%d", f.toLong())

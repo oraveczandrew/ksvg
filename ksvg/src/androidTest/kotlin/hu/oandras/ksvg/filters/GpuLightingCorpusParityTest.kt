@@ -85,7 +85,7 @@ class GpuLightingCorpusParityTest(
         )
     }
 
-    companion object {
+    companion {
         private val CURATED = setOf(
             "distant diffuse 16x16",
             "distant diffuse linear 16x16",
@@ -96,7 +96,6 @@ class GpuLightingCorpusParityTest(
             "point diffuse 24x16",
         )
 
-        @JvmStatic
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             val args = InstrumentationRegistry.getArguments()

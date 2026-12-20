@@ -128,10 +128,10 @@ class TurbulencePhaseProbeTest {
         return result
     }
 
-    private companion object {
-        const val RAND_M = 2147483647
-        const val RAND_A = 16807
-        const val RAND_Q = 127773
-        const val RAND_R = 2836
+    companion {
+        private const val RAND_M = 2147483647
+        private const val RAND_A = 16807
+        private const val RAND_Q = 127773
+        private const val RAND_R = 2836
     }
 }

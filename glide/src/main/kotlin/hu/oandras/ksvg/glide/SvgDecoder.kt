@@ -41,7 +41,7 @@ public class SvgDecoder(
     private val loggerContext: LoggerContext = AndroidLoggerContext,
 ) : ResourceDecoder<InputStream, Bitmap> {
 
-    internal companion object {
+    companion {
         private const val TAG = "SvgDecoder"
 
         /**

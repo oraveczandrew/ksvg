@@ -22,6 +22,26 @@ private const val DEFAULT_SIMPLEPERF_EVENTS = "cpu-cycles,instructions"
 
 private const val DEFAULT_SIMPLEPERF_DURATION_MS = 2000L
 
+    private fun String.kernelsArgToSet(): Set<String> {
+        return split("+", ",")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .toSet()
+    }
+
+    /**
+     * Config-name filters use `+` as the only separator: the cell display names contain
+     * commas ("Lighting (diffuse, distant, linear)"), and AGP coerces a comma-separated
+     * instrumentation value down to its first element when it is forwarded through
+     * `-Pandroid.testInstrumentationRunnerArguments.*`.
+     */
+    private fun String.configsArgToSet(): Set<String> {
+        return split("+")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .toSet()
+    }
+
 @ConsistentCopyVisibility
 public data class BenchmarkArguments private constructor(
     @JvmField
@@ -41,27 +61,7 @@ public data class BenchmarkArguments private constructor(
     @JvmField
     val simplePerfPinCore: Int?,
 ) {
-    public companion object {
-
-        private fun String.kernelsArgToSet(): Set<String> {
-            return split("+", ",")
-                .map { it.trim() }
-                .filter { it.isNotEmpty() }
-                .toSet()
-        }
-
-        /**
-         * Config-name filters use `+` as the only separator: the cell display names contain
-         * commas ("Lighting (diffuse, distant, linear)"), and AGP coerces a comma-separated
-         * instrumentation value down to its first element when it is forwarded through
-         * `-Pandroid.testInstrumentationRunnerArguments.*`.
-         */
-        private fun String.configsArgToSet(): Set<String> {
-            return split("+")
-                .map { it.trim() }
-                .filter { it.isNotEmpty() }
-                .toSet()
-        }
+    companion {
 
         public fun fromInstrumentationRegistry(): BenchmarkArguments {
             val args = InstrumentationRegistry.getArguments()

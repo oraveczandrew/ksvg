@@ -1622,7 +1622,7 @@ internal class Style internal constructor(
         }
     }
 
-    companion object {
+    companion {
         const val FONT_WEIGHT_MIN: Float = 1f
         const val FONT_WEIGHT_NORMAL: Float = 400f
         const val FONT_WEIGHT_BOLD: Float = 700f
@@ -1745,7 +1745,6 @@ internal class Style internal constructor(
             return if (value.isNaN()) 0 else value.hashCode()
         }
         @JvmSynthetic
-        @JvmField
         internal val DEFAULT_STYLE: Style = run {
             val def = Builder()
             def.reset(Style())

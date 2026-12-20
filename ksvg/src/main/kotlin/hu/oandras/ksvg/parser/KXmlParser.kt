@@ -1457,7 +1457,7 @@ internal class KXmlParser : XmlPullParser {
         skipSubTree = false
     }
 
-    companion object {
+    companion {
         private const val UNEXPECTED_EOF: String = "Unexpected EOF"
         private const val ILLEGAL_TYPE: String = "Wrong event type"
         private const val LEGACY: Int = 999

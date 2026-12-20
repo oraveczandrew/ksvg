@@ -120,8 +120,7 @@ class GpuTurbulenceCorpusParityTest(
         )
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             // Full corpus (11 cases, all golden-backed).

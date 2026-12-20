@@ -17,6 +17,7 @@
 
 package hu.oandras.ksvg.dom.core
 
+@Suppress("SpellCheckingInspection")
 internal class PathDefinition(
     initialCommands: Int = 8,
     initialCoords: Int = 16
@@ -242,8 +243,7 @@ internal class PathDefinition(
         }
     }
 
-    @Suppress("SpellCheckingInspection")
-    companion object {
+    companion {
         private const val MOVETO: Byte = 0
         private const val LINETO: Byte = 1
         private const val CUBICTO: Byte = 2

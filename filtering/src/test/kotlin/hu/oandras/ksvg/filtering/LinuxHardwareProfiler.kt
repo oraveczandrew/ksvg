@@ -55,16 +55,16 @@ class LinuxHardwareProfiler : HostProfiler {
     private external fun nativeStart(handle: Long)
     private external fun nativeStop(handle: Long): LongArray?
 
-    companion object {
-        init {
-            try {
-                System.loadLibrary("ksvgfilters")
-            } catch (_: Throwable) {
-            }
+    companion {
+        private val nativeLibraryLoaded: Boolean = try {
+            System.loadLibrary("ksvgfilters")
+            true
+        } catch (_: Throwable) {
+            false
         }
 
         val isSupported: Boolean
-            get() = try {
+            get() = nativeLibraryLoaded && try {
                 val os = System.getProperty("os.name")?.lowercase() ?: ""
                 os.contains("linux") && LinuxHardwareProfiler().handle != 0L
             } catch (_: Throwable) {

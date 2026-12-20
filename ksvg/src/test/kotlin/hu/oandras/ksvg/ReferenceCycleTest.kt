@@ -57,12 +57,12 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ReferenceCycleTest {
 
-    private companion object {
+    companion {
         // A healthy render of these 200x200 SVGs takes ~10-20 ms, so this is
         // ~1000x headroom. `@Before` warm-up keeps the one-time Robolectric
         // native-runtime load (~3.7 s) out of the timed window, so a slow CI
         // machine cannot flake the budget.
-        const val HANG_BUDGET_MS = 15_000L
+        private const val HANG_BUDGET_MS = 15_000L
     }
 
     @Before

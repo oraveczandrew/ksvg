@@ -95,8 +95,7 @@ class GpuArithmeticCompositeCorpusParityTest(
         }
     }
 
-    companion object {
-        @JvmStatic
+    companion {
         @Parameterized.Parameters(name = "{0}")
         fun data(): List<Array<Any?>> {
             // Small corpus (10 cases): the PR gate runs all of them.
