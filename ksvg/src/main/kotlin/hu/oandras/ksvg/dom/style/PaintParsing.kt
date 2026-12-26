@@ -75,8 +75,6 @@ internal fun parsePaintSpecifier(text: String, start: Int, end: Int): SvgPaint {
     }
 }
 
-internal fun parseColorSpecifier(value: String): SvgColor = parseColorSpecifier(value, 0, value.length)
-
 internal fun parseColorSpecifier(text: String, start: Int, end: Int): SvgColor {
     return when {
         text.equalsWindow(start, end, NONE, ignoreCase = true) -> ColorValue.TRANSPARENT

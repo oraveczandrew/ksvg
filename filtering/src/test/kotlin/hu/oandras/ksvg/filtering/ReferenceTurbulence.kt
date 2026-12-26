@@ -52,6 +52,7 @@ internal object ReferenceTurbulence {
     }
 
     /** Per-octave intermediate state, mirroring librsvg's captured per-octave data. */
+    @Suppress("unused")
     internal class OctaveTrace(
         @JvmField
         val vecX: Double,

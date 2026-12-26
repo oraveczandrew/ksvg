@@ -146,18 +146,18 @@ class RawFieldCompareProbe {
 
                 val ov = oPx[cy * 256 + cx]
                 val gv = gPx[cy * 256 + cx]
-                val or_ = ov.red
+                val origRed = ov.red
                 val og = ov.green
                 val ob = ov.blue
                 val gr = gv.red
                 val gg2 = gv.green
                 val gb = gv.blue
 
-                outVsRaw += abs(or_ - rr) + abs(og - gg) + abs(ob - bb)
-                outVsComp += abs(or_ - cri) + abs(og - cgi) + abs(ob - cbi)
+                outVsRaw += abs(origRed - rr) + abs(og - gg) + abs(ob - bb)
+                outVsComp += abs(origRed - cri) + abs(og - cgi) + abs(ob - cbi)
                 gVsRaw += abs(gr - rr) + abs(gg2 - gg) + abs(gb - bb)
                 gVsComp += abs(gr - cri) + abs(gg2 - cgi) + abs(gb - cbi)
-                gVsOut += abs(gr - or_) + abs(gg2 - og) + abs(gb - ob)
+                gVsOut += abs(gr - origRed) + abs(gg2 - og) + abs(gb - ob)
 
                 // implied effective alpha from golden: golden = (aeff/255)*raw + (1-aeff/255)*255
                 val den = (rr - 255).toDouble()
@@ -179,8 +179,8 @@ class RawFieldCompareProbe {
         println("golden vs out      = ${(gVsOut / (nPix * 3)).toString().take(12)}")
         if (nAlpha > 0) {
             val mean = alphaSum / nAlpha
-            val var_ = (alphaSum2 / nAlpha) - mean * mean
-            println("implied-alpha(golden): n=$nAlpha min=${alphaMin.toString().take(6)} max=${alphaMax.toString().take(6)} mean=${mean.toString().take(6)} std=${sqrt(var_).toString().take(6)}")
+            val variance = (alphaSum2 / nAlpha) - mean * mean
+            println("implied-alpha(golden): n=$nAlpha min=${alphaMin.toString().take(6)} max=${alphaMax.toString().take(6)} mean=${mean.toString().take(6)} std=${sqrt(variance).toString().take(6)}")
         }
     }
 

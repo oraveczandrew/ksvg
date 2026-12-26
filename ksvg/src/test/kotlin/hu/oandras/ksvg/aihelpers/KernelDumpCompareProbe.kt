@@ -117,14 +117,14 @@ class KernelDumpCompareProbe {
 
                 val dv = px[y * w + x]
                 val dra = dv.alpha
-                val dr_ = dv.red
+                val dr = dv.red
                 val dg = dv.green
                 val db = dv.blue
 
-                total += abs(dr_ - rr) + abs(dg - gg) + abs(db - bb)
+                total += abs(dr - rr) + abs(dg - gg) + abs(db - bb)
                 n++
                 if (abs(dra - aa) <= 1) exactAlpha++ else nAlphaDiff++
-                if (abs(dr_ - rr) > 2 || abs(dg - gg) > 2 || abs(db - bb) > 2) nRgbDiff++
+                if (abs(dr - rr) > 2 || abs(dg - gg) > 2 || abs(db - bb) > 2) nRgbDiff++
             }
         }
         println("n=$n  mean|rgb-diff|/ch=${(total.toDouble() / n / 3).toString().take(8)}")

@@ -52,6 +52,7 @@ class MaskAnimationTest {
     private fun redPixels(out: Bitmap): Int =
         countPixels(out) { color -> color.red > 200 && color.green < 100 && color.blue < 100 }
 
+    @Suppress("SameParameterValue")
     private fun isRed(b: Bitmap, x: Int, y: Int): Boolean {
         val c = b.getPixel(x, y)
         return c.red > 200 && c.green < 100 && c.blue < 100

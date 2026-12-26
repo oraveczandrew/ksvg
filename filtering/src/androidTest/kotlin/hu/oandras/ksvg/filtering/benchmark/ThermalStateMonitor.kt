@@ -45,7 +45,7 @@ internal class ThermalStateMonitor private constructor(
         val pm = powerManager ?: return PowerManager.THERMAL_STATUS_NONE
         return try {
             pm.currentThermalStatus
-        } catch (t: Throwable) {
+        } catch (_: Throwable) {
             PowerManager.THERMAL_STATUS_NONE
         }
     }

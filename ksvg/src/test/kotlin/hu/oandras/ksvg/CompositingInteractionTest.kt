@@ -47,26 +47,31 @@ class CompositingInteractionTest {
         return renderWithLibrary(svg, createBitmap(200, 200, Bitmap.Config.ARGB_8888), softwareFiltering)
     }
 
+    @Suppress("SameParameterValue")
     private fun isRed(b: Bitmap, x: Int, y: Int): Boolean {
         val c = b.getPixel(x, y)
         return c.alpha > 200 && c.red > 200 && c.green < 100 && c.blue < 100
     }
 
+    @Suppress("SameParameterValue")
     private fun isBlue(b: Bitmap, x: Int, y: Int): Boolean {
         val c = b.getPixel(x, y)
         return c.alpha > 200 && c.red < 100 && c.green < 100 && c.blue > 200
     }
 
+    @Suppress("SameParameterValue")
     private fun isWhite(b: Bitmap, x: Int, y: Int): Boolean {
         val c = b.getPixel(x, y)
         return c.alpha > 200 && c.red > 200 && c.green > 200 && c.blue > 200
     }
 
+    @Suppress("SameParameterValue")
     private fun isTransparent(b: Bitmap, x: Int, y: Int): Boolean {
         return b.getPixel(x, y).alpha < 50
     }
 
     /** Half red over white: opacity honored (opaque red would have green < 100). */
+    @Suppress("SameParameterValue")
     private fun isPink(b: Bitmap, x: Int, y: Int): Boolean {
         val c = b.getPixel(x, y)
         return c.alpha > 200 && c.red > 200 && c.green in 100..180 && c.blue in 100..180

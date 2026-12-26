@@ -50,6 +50,7 @@ class D8D9FilterSpecTest {
         return renderWithLibrary(svg, createBitmap(100, 100))
 }
 
+    @Suppress("SameParameterValue")
     private fun alpha(bitmap: Bitmap, x: Int, y: Int): Int =
         bitmap.getPixel(x, y).alpha
 

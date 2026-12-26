@@ -62,6 +62,7 @@ class LargeMapViewerActivity : AppCompatActivity() {
         }
     }
 
+    @Suppress("SameParameterValue")
     private fun loadSvg(url: String) {
         statusView.text = getString(R.string.map_loading)
         progress.visibility = View.VISIBLE

@@ -32,6 +32,7 @@ import kotlin.random.Random
  */
 class GaussianBlurEdgeModeNativeTest {
 
+    @Suppress("SameParameterValue")
     private fun runForced(pixels: IntArray, width: Int, height: Int, edgeMode: Int): IntArray {
         assertNativeBackendAvailable()
         val out = pixels.copyOf()

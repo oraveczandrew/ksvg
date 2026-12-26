@@ -1257,6 +1257,7 @@ public object KotlinKernels {
      * primitive's seed (see `RenderTreeBuilder` in `:ksvg`). Bit-exact reference
      * for `turbulence_core.h` / `TurbulenceNative.apply`.
      */
+    @Suppress("UNUSED_PARAMETER")
     public fun turbulence(
         pixels: IntArray,
         width: Int,

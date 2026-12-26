@@ -100,13 +100,6 @@ internal object CpuTopology {
         }
     }
 
-    /**
-     * The performance-core candidate: the CPU with the highest `cpuinfo_max_freq`.
-     * Returns null if the topology could not be read at all.
-     */
-    fun findBiggestCore(topology: List<CpuCoreInfo> = discoverTopology()): CpuCoreInfo? =
-        topology.maxByOrNull { it.maxFreqKhz }
-
     /** All CPUs grouped by package then descending max frequency (human-readable log). */
     fun summarize(topology: List<CpuCoreInfo>): String =
         topology.joinToString(";") { it.toString() }

@@ -147,10 +147,3 @@ internal inline fun <T> List<T>?.anyElement(predicate: (T) -> Boolean): Boolean 
     }
     return false
 }
-
-internal fun FloatArray?.contentEquals(other: FloatArray?): Boolean {
-    if (this === other) return true
-    if (this == null || other == null || size != other.size) return false
-    for (i in indices) if (this[i] != other[i]) return false
-    return true
-}

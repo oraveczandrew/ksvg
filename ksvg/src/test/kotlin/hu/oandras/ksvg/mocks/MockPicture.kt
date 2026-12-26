@@ -46,10 +46,6 @@ class MockPicture : ShadowPicture() {
     val operations: List<String>
         get() = canvas!!.asShadow().getOperations()
 
-    fun clearOperations() {
-        canvas!!.asShadow().clearOperations()
-    }
-
     @Implementation
     override fun beginRecording(width: Int, height: Int): Canvas {
         this.width = width
@@ -59,6 +55,11 @@ class MockPicture : ShadowPicture() {
         }
         this.recording = true
         return canvas
+    }
+
+    @Suppress("unused")
+    fun clearOperations() {
+        canvas!!.asShadow().clearOperations()
     }
 
     @Implementation

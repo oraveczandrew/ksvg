@@ -86,6 +86,7 @@ class TurbulencePhaseProbeTest {
         }
     }
 
+    @Suppress("SameParameterValue")
     private fun alphaMatch(
         gPx: IntArray,
         generators: Array<SvgPathNoise>,
@@ -115,6 +116,7 @@ class TurbulencePhaseProbeTest {
         return match
     }
 
+    @Suppress("SameParameterValue")
     private fun setupSeed(seedIn: Int): Int {
         var seed = seedIn
         if (seed <= 0) seed = -(seed % (RAND_M - 1)) + 1

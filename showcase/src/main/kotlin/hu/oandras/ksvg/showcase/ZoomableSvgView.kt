@@ -93,6 +93,7 @@ class ZoomableSvgView @JvmOverloads constructor(
         invalidate()
     }
 
+    @Suppress("unused")
     fun resetZoom() {
         fitted = false
         requestLayout()

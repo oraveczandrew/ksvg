@@ -565,6 +565,7 @@ class GpuChainParityTest {
         """.trimIndent()
     }
 
+    @Suppress("SameParameterValue")
     private fun chainSvgWithImage(width: Int, height: Int, primitives: String): String {
         val pixels = UnLinearizeValidationCorpus.fixedSeedRandom(width * height)
         val uri = imageSource(opaqueInput(pixels), width, height)

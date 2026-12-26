@@ -69,6 +69,7 @@ class StitchProbe {
         }
     }
 
+    @Suppress("SameParameterValue")
     private fun probe(
         gPx: IntArray,
         gens: Array<SvgPathNoise>,

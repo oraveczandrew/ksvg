@@ -149,10 +149,6 @@ public class Box(
     }
 
     companion {
-        internal fun fromLimits(minX: Float, minY: Float, maxX: Float, maxY: Float): Box {
-            return Box(minX, minY, maxX - minX, maxY - minY)
-        }
-
         @Suppress("ObjectPropertyName")
         internal val _1X1 = Box(0f, 0f, 1f, 1f)
 

@@ -69,6 +69,7 @@ internal fun assertArrayEquals(
     }
 }
 
+@Suppress("unused")
 fun assertInRange(
     expectedLow: Int,
     expectedHigh: Int,

@@ -188,6 +188,7 @@ internal fun Paint.setWordSpacingCompat(value: Float) {
     paintCompat.setWordSpacing(this, value)
 }
 
+@Suppress("unused")
 internal fun Paint.getWordSpacingCompat(): Float {
     return paintCompat.getWordSpacing(this)
 }

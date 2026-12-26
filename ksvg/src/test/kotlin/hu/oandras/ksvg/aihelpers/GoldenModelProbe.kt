@@ -132,9 +132,8 @@ class GoldenModelProbe {
         // re-eval model2 residual
         var m2e = 0.0
         var m4e = 0.0
-        val Amean = s1 / pts.size
         // also sqrt-mean for A
-        val aMean = Amean
+        val aMean = s1 / pts.size
         for (p in pts) {
             val ac = p.aa / 255.0
             val comp = (p.rr * ac + 255 * (1 - ac))
@@ -197,7 +196,7 @@ class GoldenModelProbe {
         }
 
         // Candidate: golden = raw*ac2 + white*(1-ac2) where ac2 = f(ac). Test a few re-encodings per pixel.
-        fun evalAlphaModel(name: String, f: (Double) -> (Double), p: Px): Double {
+        fun evalAlphaModel(f: (Double) -> (Double), p: Px): Double {
             val ac = p.aa / 255.0
             val a2 = f(ac).coerceIn(0.0, 1.0)
             val m = p.rr * a2 + 255 * (1 - a2)
@@ -205,7 +204,7 @@ class GoldenModelProbe {
         }
         fun report(name: String, f: (Double) -> (Double)) {
             var e = 0.0
-            for (p in pts) e += evalAlphaModel(name, f, p)
+            for (p in pts) e += evalAlphaModel(f, p)
             println("AltModel $name err=${(e / pts.size / 1.0).toString().take(6)}")
         }
         // model uses only alpha channel (no raw) => report separate

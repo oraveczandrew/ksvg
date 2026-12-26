@@ -128,6 +128,7 @@ public object NoopLoggerContext : LoggerContext {
     public override fun isLoggable(tag: String, level: Int): Boolean = false
 }
 
+@Suppress("unused")
 internal inline fun LoggerContext.logV(tag: String, message: () -> String) {
     if (isLoggable(tag, LoggerContext.VERBOSE)) log(LoggerContext.VERBOSE, tag, message())
 }

@@ -47,6 +47,7 @@ import java.nio.ByteOrder
  * Record order is y outer, x middle, color channel inner:
  * index = ((y - y0) * width + (x - x0)) * 4 + channel.
  */
+@Suppress("unused")
 internal class TurbulenceCaptureLoader private constructor(
     @JvmField
     val canvasWidth: Int,
@@ -254,6 +255,7 @@ internal class TurbulenceRecord(
     val octaves: Array<Octave>,
 ) {
     /** Per-octave captured kernel state, mirroring librsvg's `turbulence()` loop. */
+    @Suppress("unused")
     class Octave(
         @JvmField
         val vecX: Double,

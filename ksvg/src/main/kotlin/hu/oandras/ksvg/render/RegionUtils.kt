@@ -37,14 +37,14 @@ internal fun calculateRegion(region: Region, originalObjBBox: Box, outRect: Rect
         w = region.width?.floatValueXInContext() ?: (1.2f * originalObjBBox.width)
         h = region.height?.floatValueYInContext() ?: (1.2f * originalObjBBox.height)
     } else {
-        val _x = region.x?.floatValueInContext(1f) ?: -0.1f
-        val _y = region.y?.floatValueInContext(1f) ?: -0.1f
-        val _w = region.width?.floatValueInContext(1f) ?: 1.2f
-        val _h = region.height?.floatValueInContext(1f) ?: 1.2f
-        x = originalObjBBox.minX + _x * originalObjBBox.width
-        y = originalObjBBox.minY + _y * originalObjBBox.height
-        w = _w * originalObjBBox.width
-        h = _h * originalObjBBox.height
+        val fx = region.x?.floatValueInContext(1f) ?: -0.1f
+        val fy = region.y?.floatValueInContext(1f) ?: -0.1f
+        val fw = region.width?.floatValueInContext(1f) ?: 1.2f
+        val fh = region.height?.floatValueInContext(1f) ?: 1.2f
+        x = originalObjBBox.minX + fx * originalObjBBox.width
+        y = originalObjBBox.minY + fy * originalObjBBox.height
+        w = fw * originalObjBBox.width
+        h = fh * originalObjBBox.height
     }
 
     outRect.set(x, y, x + w, y + h)

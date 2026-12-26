@@ -180,13 +180,6 @@ internal fun FeColorMatrixRenderNode.getOrCreatePaint(): Paint {
     return cached
 }
 
-/** Clears both derived caches; call it if [FeColorMatrixRenderNode.values]
- * ever becomes animatable (currently nothing mutates it post-build). */
-internal fun FeColorMatrixRenderNode.invalidateColorMatrixCache() {
-    paint = null
-    linearMatrix = null
-}
-
 /** saturate matrix with the SVG 1.1 luminance weights — identical to what
  * android.graphics.ColorMatrix.setSaturation computes, spelled out so the
  * kernel path shares it. */
