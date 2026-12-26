@@ -36,15 +36,15 @@ See the full [SVG feature support matrix](docs/SVG-SUPPORT.md).
 
 ```kotlin
 dependencies {
-    implementation("hu.oandras.ksvg:ksvg:1.0.0-beta03")
+    implementation("hu.oandras.ksvg:ksvg:1.0.0-beta04")
     // Optional Glide integration:
-    implementation("hu.oandras.ksvg:glide:1.0.0-beta03")
+    implementation("hu.oandras.ksvg:glide:1.0.0-beta04")
     // Optional Jetpack Compose integration:
-    implementation("hu.oandras.ksvg:compose:1.0.0-beta03")
+    implementation("hu.oandras.ksvg:compose:1.0.0-beta04")
 }
 ```
 
-Requires Kotlin 2.4+ on the consumer side (the library ships 2.4 metadata).
+Requires Kotlin 2.5+ on the consumer side (the library ships 2.5 metadata).
 
 ## Basic Usage
 

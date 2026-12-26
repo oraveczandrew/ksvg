@@ -83,6 +83,7 @@ jobs:
           :ksvg:publishReleasePublicationToMavenLocal
           :filtering:publishReleasePublicationToMavenLocal
           :glide:publishReleasePublicationToMavenLocal
+          :compose:publishReleasePublicationToMavenLocal
           :showcase:assembleRelease
           "-Dmaven.repo.local=$GITHUB_WORKSPACE/dist/repo"
 
