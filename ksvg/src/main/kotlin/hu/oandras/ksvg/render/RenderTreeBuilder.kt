@@ -2432,7 +2432,7 @@ internal class RenderTreeBuilder(
         // (inherit/unset/initial/revert) so lower-priority concrete values lose to them.
         // Most documents carry no stylesheet rules at all: skip the match list
         // entirely instead of allocating an empty ArrayList per element.
-        // Otherwise the per-element list is the shared scratch (non-reentrant use
+        // Otherwise, the per-element list is the shared scratch (non-reentrant use
         // only, like tempAncestors: filled, consumed and cleared here before any
         // child build that could reenter this function).
         val matchingRules: List<Style> = if (effectiveRules.isEmpty()) {

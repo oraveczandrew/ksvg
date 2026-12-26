@@ -55,7 +55,7 @@ internal class SvgAdapter(
         /**
          * Pauses/resumes the animation ticker without tearing down render
          * state. Unlike `stop()`, `setVisible` keeps the pooled scene, so the
-         * resume draw stays cheap — used to silence the per-frame
+         * resumed draw stays cheap — used to silence the per-frame
          * invalidations of attached cells while the list scrolls (Perfetto:
          * fling-time first-draw builds blew the frame budget next to the
          * animation storm). No-op for static drawables or stopped animations.

@@ -186,7 +186,7 @@ internal fun parseFontFamily(text: String, start: Int, end: Int): List<String>? 
                 fonts.add(quoted.substring(qs, qe))
             }
         } else {
-            // Blank-but-present tokens (`"Arial, ,serif"`) are skipped like the
+            // Blank-but-present tokens (an empty entry between commas) are skipped like the
             // old trim-then-isNotEmpty check; only a missing token breaks. The
             // shared empty string allocates nothing.
             val item = scan.consumeNextToken(',', true) { t, s, e ->

@@ -59,7 +59,7 @@ import kotlin.math.abs
  * preserve that order.
  *
  * Each pass returns `float4` (not `half4`): the horizontal intermediate is
- * re-divided by the vertical pass, and an fp16 round-trip there could flip
+ * re-divided by the vertical pass, and a 16-bit float round-trip there could flip
  * close winner races. The final pass keeps the same precision so both passes
  * share one shader.
  *

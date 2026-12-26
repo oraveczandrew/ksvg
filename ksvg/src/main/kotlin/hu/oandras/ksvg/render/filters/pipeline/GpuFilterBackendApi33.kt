@@ -159,7 +159,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
         // Track per-result user-space subregions so a primitive that omits x/y/width/height and
         // references a prior result defaults to that result's subregion (instead of the whole
         // filter region), matching the software backend. `lastResultRegion` starts as the filter
-        // region (the first primitive's SourceGraphic default). Region value
+        // region (the first primitive's `SourceGraphic` default). Region value
         // RectFs come from the scratch-free list (recycled from the previous
         // build at the top of this function), so a chain build allocates none.
         val lastResultRegion = scratchLastRegion.also { it.set(filterRegion) }
@@ -555,7 +555,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                             var mergeEffect: RenderEffect? = null
                             primitive.mergeNodes.forEachElement { inputName ->
                                 // A null node must reach `resolveEffect` as
-                                // null (previous result, or SourceGraphic when
+                                // null (previous result, or `SourceGraphic` when
                                 // the merge is first) — stringifying it to
                                 // "SourceGraphic" here misroutes every null
                                 // node of a non-first merge to the source.
@@ -729,7 +729,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
         boundResults: MutableScatterSet<String>,
     ): Boolean {
         val bound = generative || when (input) {
-            null if first -> false // SourceGraphic: no raw form
+            null if first -> false // `SourceGraphic`: no raw form
             "SourceGraphic", "SourceAlpha" -> false
             null, previousResult -> {
                 val prev: RuntimeShader? = lastRawShader
@@ -750,7 +750,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                     false
                 }
             }
-        } // SourceGraphic: no raw form
+        } // `SourceGraphic`: no raw form
         if (resultName != null) {
             resultShaders[resultName] = shader
             if (bound) boundResults += resultName

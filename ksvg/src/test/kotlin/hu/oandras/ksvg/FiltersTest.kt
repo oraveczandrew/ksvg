@@ -389,7 +389,7 @@ class FiltersTest {
         svg.renderToCanvas(canvas)
 
         val pixel = bm.getPixel(50, 50)
-        // SourceGraphic (Red) merged with Blue layer on top.
+        // `SourceGraphic` (Red) merged with Blue layer on top.
         // Result should be blue if it's opaque.
         assertEquals(Color.BLUE, pixel)
     }

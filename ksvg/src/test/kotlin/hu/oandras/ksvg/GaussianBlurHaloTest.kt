@@ -29,7 +29,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The SW blur must keep chroma in the halo.
+ * The SW blur must keep the color channels in the halo.
  *
  * Blurring uniform red over transparency must fade ALPHA while red stays
  * 255 (straight storage, rsvg reference) — i.e., the blur kernel contract is
@@ -64,7 +64,7 @@ class GaussianBlurHaloTest {
     fun haloKeepsChroma() {
         val out = renderBlur()
         // (44,128): 6px outside the rect edge — mid-halo, must be
-        // translucent with full red chroma.
+        // translucent with full red intensity.
         val p = out.getPixel(44, 128)
         assertTrue(
             "halo pixel must be translucent (alpha=${p.alpha})",

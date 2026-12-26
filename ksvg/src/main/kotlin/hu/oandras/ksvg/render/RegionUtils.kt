@@ -67,7 +67,7 @@ internal fun calculatePrimitiveRegion(
     // Per the SVG Filter Effects spec, a primitive that omits x/y/width/height and whose
     // input is a referenced node's result defaults its subregion to the union of the
     // referenced node(s)' subregions (falling back to the filter region only for standard
-    // inputs such as SourceGraphic/SourceAlpha or when there is no referenced subregion).
+    // inputs such as `SourceGraphic`/`SourceAlpha` or when there is no referenced subregion).
     // Callers precompute that union (it also feeds their result-region bookkeeping);
     // this function deliberately takes the resolved rect, not a resolver callback.
 
@@ -119,7 +119,7 @@ internal fun calculatePrimitiveRegion(
 /**
  * Fills [out] with the union of the referenced input node(s)' subregions in user space, which
  * is what a primitive that omits x/y/width/height defaults its subregion to (per the SVG
- * Filter Effects spec). Standard inputs (no `in`, SourceGraphic, SourceAlpha) span the full
+ * Filter Effects spec). Standard inputs (no `in`, `SourceGraphic`, `SourceAlpha`) span the full
  * filter region; a non-first primitive with `in == null` means the previous primitive's result
  * and inherits its subregion; named inputs use their recorded subregion.
  *

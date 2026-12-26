@@ -232,7 +232,7 @@ public object KotlinKernels {
                 val bottom = y + radiusY
                 for (x in firstX until lastX) {
                     // Phase 2 (columns): per-channel min over the in-bounds
-                    // vertical segment of phase-1 results.
+                    // vertical segment of phase 1 results.
                     var a = 255
                     var r = rInit
                     var g = gInit
@@ -281,7 +281,7 @@ public object KotlinKernels {
                 val bottom = minOf(height - 1, y + radiusY)
                 for (x in clipLeft until clipRight) {
                     // Phase 2 (columns): per-channel max over the clamped
-                    // vertical segment of phase-1 results.
+                    // vertical segment of phase 1 results.
                     var a = 0
                     var r = 0
                     var g = 0
@@ -1202,7 +1202,7 @@ public object KotlinKernels {
 
     /**
      * feDisplacementMap kernel. [xChannel]/[yChannel]: 0=R, 1=G, 2=B, 3=A.
-     * Maps SourceGraphic pixels to SourceMap offsets.
+     * Maps `SourceGraphic` pixels to `SourceMap` offsets.
      */
     public fun displacementMap(
         src: IntArray,

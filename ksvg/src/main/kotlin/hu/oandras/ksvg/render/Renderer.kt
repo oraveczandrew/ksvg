@@ -3199,7 +3199,7 @@ internal class Renderer internal constructor(
     companion {
         private const val TAG = "Renderer"
 
-        // The feColorMatrix luminance-to-alpha coefficient. Used for <mask>s.
+        // The feColorMatrix luminance-to-alpha coefficient. Used for `<mask>` elements.
         // Note we are using the CSS/SVG2 version of the coefficients here, rather than the older SVG1.1 coefficients.
         const val LUMINANCE_TO_ALPHA_RED: Float = 0.2127f
         const val LUMINANCE_TO_ALPHA_GREEN: Float = 0.7151f

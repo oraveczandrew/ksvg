@@ -2,7 +2,7 @@
 # Root cause: actions/setup-java `cache: gradle` saves a NEW ~400-600 MiB blob
 # on every dependency-hash change and never deletes the old ones; over weeks
 # this buries the SDK (~1.9 GB) and emulator (~0.8 GB) caches.
-# This job keeps the newest 2 gradle blobs per arch (+ wrapper dists) and the
+# This job keeps the newest 2 Gradle blobs per arch (+ wrapper dists) and the
 # pinned SDK/emulator keys, deleting everything older. Safe to re-run manually.
 name: Cleanup caches
 

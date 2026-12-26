@@ -101,8 +101,8 @@ Per-primitive execution model (software path, `applyFilterToBitmap`):
 
 Per the SVG Filter Effects spec, a primitive that omits `x`/`y`/`width`/`height`
 defaults its subregion to the **union of its referenced inputs' subregions**
-(falling back to the full filter region for standard inputs like SourceGraphic /
-SourceAlpha). Non-first primitives with `in == null` mean "previous result" and
+(falling back to the full filter region for standard inputs like `SourceGraphic` /
+`SourceAlpha`). Non-first primitives with `in == null` mean "previous result" and
 inherit its subregion; `feMerge` never inherits.
 
 This is centralized in `RegionUtils.resolvePrimitiveInputRegion` (shared by the

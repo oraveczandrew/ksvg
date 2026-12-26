@@ -185,7 +185,7 @@ class GpuEndpointParityTest(
                 // Fallback-blit fringe (deterministic ~1.1k px — the
                 // software result composited onto the HW canvas differs at
                 // the blob edge; blob geometry + rsvg agree, decline proven
-                // by log). SW now keeps straight chroma at a≈0 where
+                // by log). SW now keeps straight color at a≈0 where
                 // premult stores zero, so the
                 // alpha-scaled bound (K=510) budgets it like turbulence:
                 // invisible low-alpha residue passes, opaque divergence

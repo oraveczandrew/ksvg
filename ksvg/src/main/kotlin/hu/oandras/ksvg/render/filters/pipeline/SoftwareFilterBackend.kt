@@ -408,7 +408,7 @@ internal class SoftwareFilterBackend internal constructor(
                 // The user-space subregion of the previous primitive's result. `in` == null on a
                 // subsequent primitive means "the result of the previous primitive" (per spec), so
                 // the default subregion inherits this. It starts as the filter region to represent
-                // SourceGraphic (the first primitive's default input).
+                // `SourceGraphic` (the first primitive's default input).
                 val lastResultRegion = renderContext.rectFPool.pull()
                 lastResultRegion.set(filterRegion)
                 val primitiveUnitsAreUser = filter.primitiveUnitsAreUser != false
@@ -436,7 +436,7 @@ internal class SoftwareFilterBackend internal constructor(
                         var hasInputRegion = false
                         when (primitiveNode) {
                             is FeMergeRenderNode -> primitiveNode.mergeNodes.forEachElement { inputId ->
-                                // Standard inputs (no `in`, SourceGraphic, SourceAlpha) span the whole
+                                // Standard inputs (no `in`, `SourceGraphic`, `SourceAlpha`) span the whole
                                 // filter region, so they contribute the filter region to the union.
                                 val r = if (inputId == null || inputId == "SourceGraphic" || inputId == "SourceAlpha") {
                                     filterRegion
@@ -453,7 +453,7 @@ internal class SoftwareFilterBackend internal constructor(
                                 // `in` == null on a non-first primitive means "the result of the
                                 // previous primitive", so the default subregion inherits the previous
                                 // primitive's subregion (lastResultRegion, initialized to the filter
-                                // region for the first primitive / SourceGraphic). A named result uses
+                                // region for the first primitive / `SourceGraphic`). A named result uses
                                 // its recorded subregion. Other standard-input names are never
                                 // registered results, so `getResultRegion` returns null and the
                                 // default falls back to the filter region (spec-correct).

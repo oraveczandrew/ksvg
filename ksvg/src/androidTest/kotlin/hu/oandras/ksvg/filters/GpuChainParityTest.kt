@@ -74,9 +74,9 @@ class GpuChainParityTest {
     @Test
     fun turbulenceMapBlend() {
         // Generative turbulence map displaces the source, the product
-        // blends with SourceGraphic — a computed branch consumed by blend.
+        // blends with `SourceGraphic` — a computed branch consumed by blend.
         // Since `0711e303` linear-light blend needs its in2 as a bound raw
-        // shader and SourceGraphic has no raw form, this chain DELIBERATELY
+        // shader and `SourceGraphic` has no raw form, this chain DELIBERATELY
         // declines (see the in2 gate in `GpuFilterBackendApi33`): fallback
         // routing + SW==HW parity is the assertion. Pixel gates from the
         // all-GPU era are kept as documentation of the displaced-edge class
@@ -300,7 +300,7 @@ class GpuChainParityTest {
     @Test
     fun diffuseMerge() {
         // Turbulence height-map → diffuse lighting, merged over
-        // SourceGraphic — two-branch merge of a computed result.
+        // `SourceGraphic` — two-branch merge of a computed result.
         // Strict placeholder gates, calibrated after the first run.
         checkParity(
             name = "chainC12",
@@ -420,7 +420,7 @@ class GpuChainParityTest {
 
     @Test
     fun rasterImageComposite() {
-        // Raster feImage (data-URI PNG) composited over SourceGraphic
+        // Raster feImage (data-URI PNG) composited over `SourceGraphic`
         // (decoded bitmap as chain input). Opaque pixels (premult ==
         // straight, exact). Strict gates first, calibrated from measurement.
         checkParity(
@@ -439,7 +439,7 @@ class GpuChainParityTest {
     @Test
     fun feMergeNullInputs() {
         // feMergeNode without `in` defaults to the previous primitive's
-        // result (SourceGraphic only when feMerge is first). Both null nodes
+        // result (`SourceGraphic` only when feMerge is first). Both null nodes
         // must resolve to the flood here (blue over red); the GPU33 call site
         // used to stringify every null to "SourceGraphic" (red). rsvg 2.63.2
         // agrees (blue).
@@ -463,7 +463,7 @@ class GpuChainParityTest {
         // cannot represent, so the chain must decline and both sides render SW
         // bit-exactly. SW correctness (fill without stroke) is pinned by
         // FillStrokePaintTest (host); this pins the routing. The stroked rect
-        // makes FillPaint differ from SourceGraphic, so the decline is
+        // makes FillPaint differ from `SourceGraphic`, so the decline is
         // load-bearing (an unstroked rect would pass vacuously).
         checkFallback(
             name = "chainFillPaintDecline",
