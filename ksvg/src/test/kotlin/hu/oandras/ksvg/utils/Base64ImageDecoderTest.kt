@@ -27,6 +27,7 @@ import org.robolectric.annotation.Config
 @Config(manifest = Config.NONE)
 class Base64ImageDecoderTest {
 
+    @Suppress("HttpUrlsUsage")
     @Test
     fun testNonDataUrl() {
         assertNull(checkForImageDataURL("http://example.com/image.png"))

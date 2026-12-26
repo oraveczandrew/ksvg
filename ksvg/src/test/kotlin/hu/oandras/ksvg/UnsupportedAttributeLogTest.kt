@@ -113,6 +113,7 @@ class UnsupportedAttributeLogTest {
         assertTrue(logger.messages.toString(), logger.messages.isEmpty())
     }
 
+    @Suppress("HttpUrlsUsage")
     @Test
     fun testNamespacePrefixStrippedFromReportedName() {
         val svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" " +

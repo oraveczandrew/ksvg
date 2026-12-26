@@ -57,8 +57,8 @@ internal fun parseFont(builder: Style.Builder, value: String) {
     // with no token substring. Both loop exits consume exactly one token (the
     // size candidate) and record its window for `parseFontSize` below.
     val scan = TextScanner(value)
-    var sizeStart = 0
-    var sizeEnd = 0
+    var sizeStart: Int
+    var sizeEnd: Int
     while (true) {
         val tokenStart = scan.getPosition()
         val isSize = scan.consumeNextToken('/', false) { text, s, e ->

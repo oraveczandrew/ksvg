@@ -65,6 +65,7 @@ class AttributesMapTest {
         assertEquals(null, attrs?.get("id"))
     }
 
+    @Suppress("HttpUrlsUsage")
     @Test
     fun skipsForeignNamespaceAttributes() {
         val el = elementById(

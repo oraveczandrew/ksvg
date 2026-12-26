@@ -52,6 +52,7 @@ internal class ViewsTestActivityBinding(
     val bottomNavigation: BottomNavigationView
 )
 
+@Suppress("DuplicatedCode")
 internal fun Context.viewsTestActivityLayout(): ViewsTestActivityBinding {
     val recyclerView = RecyclerView(this).apply {
         id = R.id.recyclerView

@@ -200,7 +200,7 @@ internal fun checkGenericFont(
     // Build-time cache for synthesized system faces: at most 4 families × 4 styles.
     // Key allocation per lookup is acceptable (build path, never the render hot path).
     val normalized = fontName.lowercase(Locale.US)
-    val key = normalized + '|' + typefaceStyle
+    val key = "$normalized|$typefaceStyle"
     genericTypefaceCache.get(key)?.let { return it }
     val typeface = when (normalized) {
         "serif" -> Typeface.create(Typeface.SERIF, typefaceStyle)
