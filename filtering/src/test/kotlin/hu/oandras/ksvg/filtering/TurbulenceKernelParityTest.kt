@@ -116,7 +116,7 @@ class TurbulenceKernelParityTest {
                 result.baseFreqMismatch++
             }
 
-            // librsvg rule (wrap doubled from previous) — this is librsvg's own behaviour,
+            // librsvg rule (wrap doubled from previous) — this is librsvg's own behavior,
             // so it must reproduce the capture exactly.
             val lrsvgTraces = ReferenceTurbulence.octaveLoop(
                 px0, py0, curtlx0, curtly0, periodX, periodY,

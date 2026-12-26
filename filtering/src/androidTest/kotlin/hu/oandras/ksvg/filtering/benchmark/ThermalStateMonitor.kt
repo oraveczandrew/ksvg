@@ -19,7 +19,6 @@ package hu.oandras.ksvg.filtering.benchmark
 import android.content.Context
 import android.os.Build
 import android.os.PowerManager
-import hu.oandras.ksvg.filtering.benchmark.ThermalStateMonitor.THROTTLE_RATIO
 
 /**
  * Thermal state source for the benchmark harness.

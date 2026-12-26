@@ -20,9 +20,9 @@ import android.content.Context
 import android.os.Process
 import android.os.SystemClock
 import java.io.File
-import java.lang.Process as JProcess
-import java.util.Locale
+import java.util.*
 import java.util.concurrent.TimeUnit
+import java.lang.Process as JProcess
 
 /**
  * In-process `simpleperf` wrapper for per-kernel benchmark profiling.
@@ -286,7 +286,7 @@ class SimpleperfProfiler(private val appContext: Context) {
         file.writeText(
             buildString {
                 append("profile,event,count,windowMs,iterations\n")
-                for ((event, count) in counts) {
+                for ([event, count] in counts) {
                     append(name)
                     append(',')
                     append(event)
@@ -338,7 +338,7 @@ data class SimpleperfProfile(
                 String.format(Locale.US, "== Simpleperf: %s (window=%dms iterations=%d) ==",
                     name, windowMs, iterations)
             )
-            for ((event, count) in counts) {
+            for ([event, count] in counts) {
                 appendLine(String.format(Locale.US, "  %-16s %14d", event, count))
             }
             ipc?.let { appendLine(String.format(Locale.US, "  %-16s %14.3f", "ipc", it)) }

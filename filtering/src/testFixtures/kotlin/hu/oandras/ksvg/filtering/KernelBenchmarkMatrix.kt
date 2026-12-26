@@ -199,9 +199,9 @@ public object KernelBenchmarkMatrix {
     )
 
     public val feBlendConfigs: List<FeBlendBenchmarkConfig> = listOf(
-        FeBlendBenchmarkConfig("FeBlend (multiply, linear)", mode = 1, useLinear = true),
-        FeBlendBenchmarkConfig("FeBlend (multiply, non-linear)", mode = 1, useLinear = false),
-        FeBlendBenchmarkConfig("FeBlend (hue, linear)", mode = 12, useLinear = true),
+        FeBlendBenchmarkConfig("FeBlend (multiply, linear)", mode = FeBlendMode.MULTIPLY, useLinear = true),
+        FeBlendBenchmarkConfig("FeBlend (multiply, non-linear)", mode = FeBlendMode.MULTIPLY, useLinear = false),
+        FeBlendBenchmarkConfig("FeBlend (hue, linear)", mode = FeBlendMode.HUE, useLinear = true),
     )
 
     public val colorMatrixConfigs: List<ColorMatrixBenchmarkConfig> = listOf(
@@ -348,7 +348,7 @@ public object KernelBenchmarkMatrix {
         configs: Set<String>? = null
     ): List<BenchmarkCase> {
         val families: List<Pair<String, BenchmarkConfig>> = buildList {
-            for ((kernel, name) in singleCaseKernels) {
+            for ([kernel, name] in singleCaseKernels) {
                 add(kernel to SingleVariantBenchmarkConfig(name))
             }
             for (config in morphologyConfigs) {

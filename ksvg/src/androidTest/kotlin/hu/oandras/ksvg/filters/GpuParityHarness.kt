@@ -133,7 +133,7 @@ internal fun assertChainBackend(
             hits.all { it.second == expected },
         )
     }
-    for ((id, minUses) in expectedMinUses) {
+    for ([id, minUses] in expectedMinUses) {
         val uses = events.count { it.first == id && it.second == expected }
         assertTrue(
             "$name: filter '$id' drew $uses time(s), expected at least $minUses " +

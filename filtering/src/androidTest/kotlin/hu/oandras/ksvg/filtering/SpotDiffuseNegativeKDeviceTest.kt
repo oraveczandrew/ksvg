@@ -33,10 +33,10 @@ import org.junit.Test
  * byte-exactly, and must contain lit pixels (an all-dark result would mean
  * a pre-clamp regression).
  */
-public class SpotDiffuseNegativeKDeviceTest {
+class SpotDiffuseNegativeKDeviceTest {
 
     @Test
-    public fun negativeKMatchesKotlinAndLightsBackFaces() {
+    fun negativeKMatchesKotlinAndLightsBackFaces() {
         assertNativeBackendAvailable()
 
         val width = 12
@@ -52,22 +52,70 @@ public class SpotDiffuseNegativeKDeviceTest {
 
         val ref = IntArray(width * height)
         KotlinKernels.lighting(
-            input, ref, width, height,
-            0, 0, width, height,
-            2f, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1f, 1f,
-            2, false, -1f, 1f,
-            255, 255, 255, params, false, true,
+            pix = input,
+            out = ref,
+            width = width,
+            height = height,
+            clipLeft = 0,
+            clipTop = 0,
+            clipRight = width,
+            clipBottom = height,
+            surfaceScaleNormalized = 2f,
+            invCanvasScaleX = 1.0,
+            invCanvasScaleY = 1.0,
+            userLeft = 0.0,
+            userTop = 0.0,
+            originX = 0.0,
+            originY = 0.0,
+            unitSizeX = 1.0,
+            unitSizeY = 1.0,
+            canvasScaleX = 1f,
+            canvasScaleY = 1f,
+            lightType = 2,
+            specular = false,
+            k = -1f,
+            exponent = 1f,
+            lightR = 255,
+            lightG = 255,
+            lightB = 255,
+            params = params,
+            premultipliedOutput = false,
+            useLinear = true,
         )
 
         for (backend in getBackendsFor(LightingNative.nativeBackend())) {
             val out = IntArray(width * height)
             LightingNative.applyForced(
-                input, out, width, height,
-                0, 0, width, height,
-                2f, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1f, 1f,
-                2, false, -1f, 1f,
-                255, 255, 255, params, false, true,
-                backend,
+                pix = input,
+                out = out,
+                width = width,
+                height = height,
+                clipLeft = 0,
+                clipTop = 0,
+                clipRight = width,
+                clipBottom = height,
+                surfaceScaleNormalized = 2f,
+                invCanvasScaleX = 1.0,
+                invCanvasScaleY = 1.0,
+                userLeft = 0.0,
+                userTop = 0.0,
+                originX = 0.0,
+                originY = 0.0,
+                unitSizeX = 1.0,
+                unitSizeY = 1.0,
+                canvasScaleX = 1f,
+                canvasScaleY = 1f,
+                lightType = 2,
+                specular = false,
+                k = -1f,
+                exponent = 1f,
+                lightR = 255,
+                lightG = 255,
+                lightB = 255,
+                params = params,
+                premultipliedOutput = false,
+                useLinear = true,
+                simdBackend = backend,
             )
 
             assertColorArrayEquals(

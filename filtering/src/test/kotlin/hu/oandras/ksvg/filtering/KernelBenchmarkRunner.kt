@@ -17,7 +17,7 @@
 package hu.oandras.ksvg.filtering
 
 import java.io.File
-import java.util.Locale
+import java.util.*
 
 /**
  * Legacy raw performance benchmark runner for filter kernels. Used only by the
@@ -146,7 +146,7 @@ object KernelBenchmarkRunner {
         // the ISA superset convention: kernels alphabetical, sizes ascending,
         // backends kotlin -> scalar -> sse2 -> ... -> neon64.
         val ordered = results.sortedWith(
-            compareBy<Result>(
+            compareBy(
                 { it.kernel },
                 { it.width * it.height },
                 { backendRank(it.backend) },

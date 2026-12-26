@@ -53,7 +53,7 @@ public object UnLinearizeValidationCorpus {
         (alpha shl 24) or (red shl 16) or (green shl 8) or blue
 
     /**
-     * Guarantees every 8-bit value 0..255 appears in each colour channel AND in
+     * Guarantees every 8-bit value 0..255 appears in each color channel AND in
      * alpha (`i` has A=`i`, R=`i`, G=(`i`+85)&255, B=(`i`*137)&255). Exhaustive LUT domain.
      */
     public fun exhaustiveLut(size: Int): IntArray {

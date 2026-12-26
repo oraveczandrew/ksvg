@@ -601,7 +601,7 @@ class P1AuditReproTest {
                 """<use $first $second width="40" height="40"/></svg>""",
             Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888)
         )
-        for ((first, second) in listOf(
+        for ([first, second] in listOf(
             """href="#a"""" to """xlink:href="#b"""",
             """xlink:href="#b"""" to """href="#a""""
         )) {

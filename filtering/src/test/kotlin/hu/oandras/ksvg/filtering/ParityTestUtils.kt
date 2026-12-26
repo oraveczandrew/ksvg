@@ -37,7 +37,7 @@ internal fun argb(a: Int, r: Int, g: Int, b: Int): Int =
         (a shl 24) or (r shl 16) or (g shl 8) or b
 
 /**
- * ARGB input guaranteed to exercise every 8-bit value (0..255) in each colour
+ * ARGB input guaranteed to exercise every 8-bit value (0..255) in each color
  * channel: pixel `i` has A=i, R=i, G=(i+85)&0xFF, B=(i*137)&0xFF. 85 and 137 are
  * coprime with 256, so G and B are permutations of 0..255 exactly like R and A.
  * This means any single-byte LUT gather bug (e.g., a table that only addresses

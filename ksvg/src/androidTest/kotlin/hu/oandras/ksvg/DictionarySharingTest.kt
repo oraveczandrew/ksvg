@@ -49,7 +49,7 @@ class DictionarySharingTest {
         while (stack.isNotEmpty()) {
             val obj = stack.removeLast()
             (obj as? ElementBase)?.attributes?.let { map ->
-                for ((_, v) in map) {
+                for ([_, v] in map) {
                     if (v in table) {
                         val first = byContent[v]
                         if (first == null) {

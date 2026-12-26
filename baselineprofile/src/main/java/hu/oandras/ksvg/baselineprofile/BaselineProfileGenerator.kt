@@ -53,7 +53,7 @@ class BaselineProfileGenerator {
         }
         startActivityAndWait(intent)
         // RenderAllActivity shows "compiling... i/N", then "DONE (ok/N)".
-        val done = java.util.regex.Pattern.compile(".*DONE.*")
+        val done = Pattern.compile(".*DONE.*")
         device.wait(Until.hasObject(By.text(done)), 600_000)
         device.pressBack()
     }

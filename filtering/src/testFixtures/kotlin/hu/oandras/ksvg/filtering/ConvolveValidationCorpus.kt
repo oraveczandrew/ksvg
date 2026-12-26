@@ -112,7 +112,7 @@ public object ConvolveValidationCorpus {
 
         // These two force the AArch64 NEON assembly specializations in
         // applyNeonInterior (only reachable via the NEON64 backend on a real
-        // ARM64 device): preserveAlpha=true, anchor at centre, edgeMode=0.
+        // ARM64 device): preserveAlpha=true, anchor at center, edgeMode=0.
         //
         // 3x3 -> ksvgConvolve3x3NeonAsm (interior SIMD, edges handled by the
         //       applyNeon3x3AsmWithEdges wrapper).

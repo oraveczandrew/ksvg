@@ -17,7 +17,7 @@
 package hu.oandras.ksvg.filtering
 
 import org.junit.Test
-import java.util.Random
+import java.util.*
 
 /**
  * Differential coverage for the handwritten spot-diffuse-linear vector loops
@@ -71,37 +71,111 @@ class SpotDiffuseLinearFuzzTest {
                     val size = w * h
                     val pix = IntArray(size) { rnd.nextInt() }
                     for (linear in booleanArrayOf(false, true)) {
-                    val ref = IntArray(size)
-                    val out = IntArray(size)
-                    val outScalar = IntArray(size)
-                    val outSrgb = IntArray(size)
-                    KotlinKernels.lighting(
-                        pix, ref, w, h, 0, 0, w, h, 1f,
-                        1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1f, 1f,
-                        2, false, k, 1f,
-                        lrgb[0], lrgb[1], lrgb[2], params, false, linear,
-                    )
-                    LightingNative.applyForced(
-                        pix, out, w, h, 0, 0, w, h, 1f,
-                        1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1f, 1f,
-                        2, false, k, 1f,
-                        lrgb[0], lrgb[1], lrgb[2], params, false, linear,
-                        backend,
-                    )
-                    LightingNative.applyForced(
-                        pix, outScalar, w, h, 0, 0, w, h, 1f,
-                        1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1f, 1f,
-                        2, false, k, 1f,
-                        lrgb[0], lrgb[1], lrgb[2], params, false, linear,
-                        SIMD_SCALAR,
-                    )
-                    assertColorArrayEquals("scalar-vs-kotlin case $caseNo (w=$w k=$k rgb=${lrgb.toList()} linear=$linear)", ref, outScalar)
-                    // Raw FE 9.10: D = kd*N.L*L + final clamp01, so k<0 lights
-                    // back-faces on every backend (rsvg oracle: 378/384 px lit).
-                    // No skip: all backends implement the raw formula now.
-                    assertColorArrayEquals("$name-vs-scalar case $caseNo (w=$w k=$k rgb=${lrgb.toList()} linear=$linear)", outScalar, out)
-                    assertColorArrayEquals("$name fuzz case $caseNo (w=$w k=$k rgb=${lrgb.toList()} linear=$linear)", ref, out)
-                    caseNo++
+                        val ref = IntArray(size)
+                        val out = IntArray(size)
+                        val outScalar = IntArray(size)
+                        KotlinKernels.lighting(
+                            pix = pix,
+                            out = ref,
+                            width = w,
+                            height = h,
+                            clipLeft = 0,
+                            clipTop = 0,
+                            clipRight = w,
+                            clipBottom = h,
+                            surfaceScaleNormalized = 1f,
+                            invCanvasScaleX = 1.0,
+                            invCanvasScaleY = 1.0,
+                            userLeft = 0.0,
+                            userTop = 0.0,
+                            originX = 0.0,
+                            originY = 0.0,
+                            unitSizeX = 1.0,
+                            unitSizeY = 1.0,
+                            canvasScaleX = 1f,
+                            canvasScaleY = 1f,
+                            lightType = 2,
+                            specular = false,
+                            k = k,
+                            exponent = 1f,
+                            lightR = lrgb[0],
+                            lightG = lrgb[1],
+                            lightB = lrgb[2],
+                            params = params,
+                            premultipliedOutput = false,
+                            useLinear = linear,
+                        )
+                        LightingNative.applyForced(
+                            pix = pix,
+                            out = out,
+                            width = w,
+                            height = h,
+                            clipLeft = 0,
+                            clipTop = 0,
+                            clipRight = w,
+                            clipBottom = h,
+                            surfaceScaleNormalized = 1f,
+                            invCanvasScaleX = 1.0,
+                            invCanvasScaleY = 1.0,
+                            userLeft = 0.0,
+                            userTop = 0.0,
+                            originX = 0.0,
+                            originY = 0.0,
+                            unitSizeX = 1.0,
+                            unitSizeY = 1.0,
+                            canvasScaleX = 1f,
+                            canvasScaleY = 1f,
+                            lightType = 2,
+                            specular = false,
+                            k = k,
+                            exponent = 1f,
+                            lightR = lrgb[0],
+                            lightG = lrgb[1],
+                            lightB = lrgb[2],
+                            params = params,
+                            premultipliedOutput = false,
+                            useLinear = linear,
+                            simdBackend = backend,
+                        )
+                        LightingNative.applyForced(
+                            pix = pix,
+                            out = outScalar,
+                            width = w,
+                            height = h,
+                            clipLeft = 0,
+                            clipTop = 0,
+                            clipRight = w,
+                            clipBottom = h,
+                            surfaceScaleNormalized = 1f,
+                            invCanvasScaleX = 1.0,
+                            invCanvasScaleY = 1.0,
+                            userLeft = 0.0,
+                            userTop = 0.0,
+                            originX = 0.0,
+                            originY = 0.0,
+                            unitSizeX = 1.0,
+                            unitSizeY = 1.0,
+                            canvasScaleX = 1f,
+                            canvasScaleY = 1f,
+                            lightType = 2,
+                            specular = false,
+                            k = k,
+                            exponent = 1f,
+                            lightR = lrgb[0],
+                            lightG = lrgb[1],
+                            lightB = lrgb[2],
+                            params = params,
+                            premultipliedOutput = false,
+                            useLinear = linear,
+                            simdBackend = SIMD_SCALAR,
+                        )
+                        assertColorArrayEquals("scalar-vs-kotlin case $caseNo (w=$w k=$k rgb=${lrgb.toList()} linear=$linear)", ref, outScalar)
+                        // Raw FE 9.10: D = kd*N.L*L + final clamp01, so k<0 lights
+                        // back-faces on every backend (rsvg oracle: 378/384 px lit).
+                        // No skip: all backends implement the raw formula now.
+                        assertColorArrayEquals("$name-vs-scalar case $caseNo (w=$w k=$k rgb=${lrgb.toList()} linear=$linear)", outScalar, out)
+                        assertColorArrayEquals("$name fuzz case $caseNo (w=$w k=$k rgb=${lrgb.toList()} linear=$linear)", ref, out)
+                        caseNo++
                     }
                 }
             }
