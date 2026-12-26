@@ -212,35 +212,6 @@ private const val TURBULENCE_SHADER: String = """
         """
 
 /**
- * Builds the turbulence step of an Impl33 chain: the configured
- * [RuntimeShader] (kept by the caller for downstream `resultShaders`
- * lookups) plus the [RenderEffect] wrapping it under [inputUniformName].
- *
- * Turbulence is generative: the returned effect stands alone (wired under
- * `in_source`, never chained onto the primitive input). The caller
- * registers the shader for downstream `in2` references (displacement).
- *
- * @param node the turbulence render node (seed-built lattice generators)
- * @param primitiveScaleX primitiveScaleY one primitive unit in user units
- * (matches the CPU FilterGeneration math)
- * @param filterRegion the filter region in user space
- * @param canvasScaleX canvasScaleY the canvas scale in device pixels per
- * user unit
- * @param padX padY the device-space padding of the filter region top-left
- * @param unlinearize true for terminal turbulence under linearRGB
- * (linear->sRGB transfer, the CPU unLinearizeBitmap equivalent)
- * @param primitiveUnitsAreUser false when primitive units are
- * objectBoundingBox (origin at the bounding box instead of 0,0)
- * @param boundingBox the filtered element bounding box (only read when
- * primitive units are objectBoundingBox)
- * @param primitiveRegion the primitive subregion in buffer space (already
- * remapped from user space by the caller)
- * @param clipLeft clipTop the primitive clip left/top in device px from the
- * filter-region left/top (CPU `clipLeft`/`clipTop`: the stitch wrap origin;
- * exact for full-region clips, best-effort mirrored formula otherwise)
- * @param inputUniformName the shader-input uniform name (`in_source`)
- */
-/**
  * Builds the turbulence step of an Impl33 chain, deriving the clip origin
  * and remapping the region host-side. The caller registers the returned
  * shader (generative — the effect is NOT chained onto the input).
@@ -311,6 +282,35 @@ internal fun createTurbulenceShaderEffect(
     )
 }
 
+/**
+ * Builds the turbulence step of an Impl33 chain: the configured
+ * [RuntimeShader] (kept by the caller for downstream `resultShaders`
+ * lookups) plus the [RenderEffect] wrapping it under [inputUniformName].
+ *
+ * Turbulence is generative: the returned effect stands alone (wired under
+ * `in_source`, never chained onto the primitive input). The caller
+ * registers the shader for downstream `in2` references (displacement).
+ *
+ * @param node the turbulence render node (seed-built lattice generators)
+ * @param primitiveScaleX primitiveScaleY one primitive unit in user units
+ * (matches the CPU FilterGeneration math)
+ * @param filterRegion the filter region in user space
+ * @param canvasScaleX canvasScaleY the canvas scale in device pixels per
+ * user unit
+ * @param padX padY the device-space padding of the filter region top-left
+ * @param unlinearize true for terminal turbulence under linearRGB
+ * (linear->sRGB transfer, the CPU unLinearizeBitmap equivalent)
+ * @param primitiveUnitsAreUser false when primitive units are
+ * objectBoundingBox (origin at the bounding box instead of 0,0)
+ * @param boundingBox the filtered element bounding box (only read when
+ * primitive units are objectBoundingBox)
+ * @param primitiveRegion the primitive subregion in buffer space (already
+ * remapped from user space by the caller)
+ * @param clipLeft clipTop the primitive clip left/top in device px from the
+ * filter-region left/top (CPU `clipLeft`/`clipTop`: the stitch wrap origin;
+ * exact for full-region clips, best-effort mirrored formula otherwise)
+ * @param inputUniformName the shader-input uniform name (`in_source`)
+ */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 internal fun createTurbulenceShaderEffect(
     node: FeTurbulenceRenderNode,
