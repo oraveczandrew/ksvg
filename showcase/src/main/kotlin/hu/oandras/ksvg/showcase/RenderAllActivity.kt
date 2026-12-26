@@ -24,6 +24,7 @@ import android.view.Gravity
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.graphics.createBitmap
 import hu.oandras.ksvg.SVG
 import java.util.concurrent.Executors
 
@@ -67,7 +68,7 @@ class RenderAllActivity : AppCompatActivity() {
         files.forEachIndexed { index, path ->
             try {
                 val svg = SVG.getFromAsset(assets, path, parseAnimations = true)
-                val bitmap = Bitmap.createBitmap(RENDER_PX, RENDER_PX, Bitmap.Config.ARGB_8888)
+                val bitmap = createBitmap(RENDER_PX, RENDER_PX, Bitmap.Config.ARGB_8888)
                 try {
                     svg.renderToCanvas(Canvas(bitmap))
                 } finally {

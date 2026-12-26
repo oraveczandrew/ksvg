@@ -16,6 +16,7 @@
 
 package hu.oandras.ksvg.showcase
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Matrix
@@ -25,6 +26,7 @@ import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
+import androidx.core.graphics.withMatrix
 import kotlin.math.max
 import kotlin.math.min
 
@@ -146,6 +148,7 @@ class ZoomableSvgView @JvmOverloads constructor(
         drawMatrix.setValues(matrixValues)
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         var handled = scaleDetector.onTouchEvent(event)
         handled = gestureDetector.onTouchEvent(event) || handled
@@ -156,10 +159,9 @@ class ZoomableSvgView @JvmOverloads constructor(
         super.onDraw(canvas)
         val d = drawable ?: return
         if (!fitted) fitCenter()
-        val save = canvas.save()
-        canvas.concat(drawMatrix)
-        d.setBounds(0, 0, max(d.intrinsicWidth, 1), max(d.intrinsicHeight, 1))
-        d.draw(canvas)
-        canvas.restoreToCount(save)
+        canvas.withMatrix(drawMatrix) {
+            d.setBounds(0, 0, max(d.intrinsicWidth, 1), max(d.intrinsicHeight, 1))
+            d.draw(canvas)
+        }
     }
 }
