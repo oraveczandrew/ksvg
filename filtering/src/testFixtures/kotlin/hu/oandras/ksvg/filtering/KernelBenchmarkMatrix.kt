@@ -374,8 +374,8 @@ public object KernelBenchmarkMatrix {
             }
         }
         val all: List<BenchmarkCase> = buildList {
-            for ((kernel, config) in families) {
-                for ((w, h) in sizes) {
+            for ([kernel, config] in families) {
+                for ([w, h] in sizes) {
                     add(BenchmarkCase(kernel, config, backendFlags(kernel), w, h, numBuffers(kernel)))
                 }
             }

@@ -97,7 +97,7 @@ internal class AnimateDashArray(
                 SVGAttr.values -> {
                     val keyframes = parseDashArrayKeyframes(value)
                     if (keyframes.isNotEmpty()) {
-                        val (s, normalized) = normalizeDashArrays(keyframes)
+                        val [s, normalized] = normalizeDashArrays(keyframes)
                         stride = s
                         values = normalized
                     }

@@ -14,11 +14,12 @@
  *    limitations under the License.
  */
 package hu.oandras.ksvg
+
 import hu.oandras.ksvg.logger.LoggerContext
 
 /**
  * [LoggerContext] test fake that records every logged message (all levels
- * loggable). Wrap it with [wrapAsUnsupportedFeatureScope] to assert
+ * loggable). Wrap it with [hu.oandras.ksvg.logger.wrapAsUnsupportedFeatureScope] to assert
  * per-parse warning dedup.
  */
 class RecordingLoggerContext : LoggerContext {

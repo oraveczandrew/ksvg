@@ -218,7 +218,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                             } else {
                                 mapPrimitiveToBufferSpace(primitiveRegion, filterRegion, sx, sy, totalPadX, totalPadY)
 
-                                val (shader, offsetEffect) = createOffsetShaderEffect(
+                                val [shader, offsetEffect] = createOffsetShaderEffect(
                                     offsetX = dx,
                                     offsetY = dy,
                                     primitiveRegion = primitiveRegion,
@@ -311,7 +311,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                         is FeColorMatrixRenderNode -> {
                             mapPrimitiveToBufferSpace(primitiveRegion, filterRegion, sx, sy, totalPadX, totalPadY)
 
-                            val (shader, colorMatrixEffect) = createColorMatrixShaderEffect(
+                            val [shader, colorMatrixEffect] = createColorMatrixShaderEffect(
                                 node = primitive,
                                 primitiveRegion = primitiveRegion,
                                 inputUniformName = "uInput",
@@ -340,7 +340,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                                 }
                                 inputEffect
                             } else {
-                                val (shader, lightingEffect) = createDiffuseLightingShaderEffect(
+                                val [shader, lightingEffect] = createDiffuseLightingShaderEffect(
                                     node = primitive,
                                     filterRegion = filterRegion,
                                     canvasScaleX = sx,
@@ -377,7 +377,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                             } else {
                                 val terminalPremult =
                                     primitive === filterNode.primitives.lastOrNull()
-                                val (shader, lightingEffect) = createSpecularLightingShaderEffect(
+                                val [shader, lightingEffect] = createSpecularLightingShaderEffect(
                                     node = primitive,
                                     terminalPremult = terminalPremult,
                                     filterRegion = filterRegion,
@@ -397,7 +397,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                         is FeComponentTransferRenderNode -> {
                             mapPrimitiveToBufferSpace(primitiveRegion, filterRegion, sx, sy, totalPadX, totalPadY)
 
-                            val (shader, transferEffect) = createComponentTransferShaderEffect(
+                            val [shader, transferEffect] = createComponentTransferShaderEffect(
                                 primitive, primitiveRegion, "uInput",
                             )
                             lastRawBound = trackRawShaderBound(shader, resultName, input, previousResult, first, false, lastRawShader, lastRawBound, resultShaders, boundResults).also { lastRawShader = shader }
@@ -405,7 +405,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                         }
 
                         is FeConvolveMatrixRenderNode -> {
-                            val (shader, convolveEffect) = createConvolveMatrixShaderEffect(
+                            val [shader, convolveEffect] = createConvolveMatrixShaderEffect(
                                 node = primitive,
                                 filterRegion = filterRegion,
                                 scaleX = sx,
@@ -433,7 +433,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                                 val in2Shader = resolveRawInputShader(blend.in2, lastRawShader, lastRawBound, resultShaders, boundResults) ?: return null
                                 mapPrimitiveToBufferSpace(primitiveRegion, filterRegion, sx, sy, totalPadX, totalPadY)
 
-                                val (shader, blendEffect) = createLinearBlendShaderEffect(
+                                val [shader, blendEffect] = createLinearBlendShaderEffect(
                                     mode = primitive.mode.ordinal.toFloat(),
                                     in2Shader = in2Shader,
                                     primitiveRegion = primitiveRegion,
@@ -479,7 +479,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                                     val in2Shader = resolveRawInputShader(composite.in2, lastRawShader, lastRawBound, resultShaders, boundResults) ?: return null
                                     mapPrimitiveToBufferSpace(primitiveRegion, filterRegion, sx, sy, totalPadX, totalPadY)
 
-                                    val (shader, compositeEffect) = createCompositeShaderEffect(
+                                    val [shader, compositeEffect] = createCompositeShaderEffect(
                                         k1 = composite.k1,
                                         k2 = composite.k2,
                                         k3 = composite.k3,
@@ -506,7 +506,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                             // reuse its raw shader when bound, decline
                             // otherwise. Bound gate like composite in2.
                             val mapShader = resolveRawInputShader(primitive.sourceElement.in2, lastRawShader, lastRawBound, resultShaders, boundResults) ?: return null
-                            val (shader, displacementEffect) = createDisplacementMapShaderEffect(
+                            val [shader, displacementEffect] = createDisplacementMapShaderEffect(
                                 node = primitive,
                                 scaleX = scaleX,
                                 scaleY = scaleY,
@@ -522,7 +522,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                             // (CPU unLinearizeBitmap equivalent); anything else stays linear.
                             val unlinearize = primitive === filterNode.primitives.lastOrNull() &&
                                 filterNode.colorInterpolationFilters == ColorInterpolation.LINEAR_RGB
-                            val (shader, turbulenceEffect) = createTurbulenceShaderEffect(
+                            val [shader, turbulenceEffect] = createTurbulenceShaderEffect(
                                 node = primitive,
                                 primitiveRegion = primitiveRegion,
                                 filterRegion = filterRegion,
@@ -546,7 +546,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                             mapPrimitiveToBufferSpace(primitiveRegion, filterRegion, sx, sy, totalPadX, totalPadY)
 
                             val color = renderContext.resolveFloodColor(primitive, filterNode.renderState.style)
-                            val (shader, floodEffect) = createFloodShaderEffect(color, primitiveRegion, "uInput")
+                            val [shader, floodEffect] = createFloodShaderEffect(color, primitiveRegion, "uInput")
                             lastRawBound = trackRawShaderBound(shader, resultName, input, previousResult, first, true, lastRawShader, lastRawBound, resultShaders, boundResults).also { lastRawShader = shader }
                             floodEffect
                         }
@@ -578,7 +578,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                         }
 
                         is FeImageRenderNode -> {
-                            val (shader, imageEffect) = createImageShaderEffect(
+                            val [shader, imageEffect] = createImageShaderEffect(
                                 node = primitive,
                                 primitiveRegion = primitiveRegion,
                                 filterRegion = filterRegion,
@@ -596,7 +596,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
                             // Transform user-space tile region to device-pixel space relative to the deviceRegion
                             mapPrimitiveToBufferSpace(primitiveRegion, filterRegion, sx, sy, totalPadX, totalPadY)
 
-                            val (shader, tileEffect) = createTileShaderEffect(primitiveRegion, "uInput")
+                            val [shader, tileEffect] = createTileShaderEffect(primitiveRegion, "uInput")
                             lastRawBound = trackRawShaderBound(shader, resultName, input, previousResult, first, false, lastRawShader, lastRawBound, resultShaders, boundResults).also { lastRawShader = shader }
                             tileEffect.chainWith(inputEffect)
                         }

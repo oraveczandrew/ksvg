@@ -149,7 +149,7 @@ public object UnLinearizeValidationCorpus {
     @JvmField
     public val cases: List<Case> = buildList {
         // Exhaustive LUT over SIMD-aligned and odd-tail sizes, separate src/dst.
-        for ((w, h) in listOf(32 to 8, 16 to 16, 33 to 9, 65 to 33, 16 to 1)) {
+        for ([w, h] in listOf(32 to 8, 16 to 16, 33 to 9, 65 to 33, 16 to 1)) {
             add(Case("exhaustive ${w}x$h", w, h, inPlace = false, exhaustiveLut(w * h)))
         }
         // Channel-isolated full-domain, out of place.
@@ -162,11 +162,11 @@ public object UnLinearizeValidationCorpus {
         }
         add(Case("alternating 7x5", 7, 5, inPlace = false, alternating(7 * 5)))
         // Image shapes with odd widths.
-        for ((w, h) in shapes) {
+        for ([w, h] in shapes) {
             add(Case("shape ${w}x$h", w, h, inPlace = false, fixedSeedRandom(w * h)))
         }
         // In-place (src == dst) — the path the pipeline uses.
-        for ((w, h) in listOf(36 to 10, 13 to 3, 9 to 9, 3 to 5)) {
+        for ([w, h] in listOf(36 to 10, 13 to 3, 9 to 9, 3 to 5)) {
             add(Case("inPlace ${w}x$h", w, h, inPlace = true, fixedSeedRandom(w * h)))
         }
     }

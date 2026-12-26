@@ -272,7 +272,7 @@ internal fun createMorphologyShaderEffect(
         // final interior.
         val hTop = if (buildV) finalT - radiusWsY else finalT
         val hBottom = if (buildV) finalB + radiusWsY else finalB
-        val (hShader, hEffect) = createMorphologyPassShaderEffect(
+        val [hShader, hEffect] = createMorphologyPassShaderEffect(
             erode = erode,
             horizontal = true,
             radius = radiusX,
@@ -288,7 +288,7 @@ internal fun createMorphologyShaderEffect(
         tailEffect = hEffect
     }
     if (buildV) {
-        val (vShader, vEffect) = createMorphologyPassShaderEffect(
+        val [vShader, vEffect] = createMorphologyPassShaderEffect(
             erode = erode,
             horizontal = false,
             radius = radiusY,

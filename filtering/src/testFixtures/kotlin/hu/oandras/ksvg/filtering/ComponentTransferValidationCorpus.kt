@@ -106,7 +106,7 @@ public object ComponentTransferValidationCorpus {
     @JvmField
     public val cases: List<Case> = buildList {
         // Full clip region
-        for ((w, h) in listOf(32 to 8, 33 to 9, 16 to 1)) {
+        for ([w, h] in listOf(32 to 8, 33 to 9, 16 to 1)) {
             add(createCase("full $w x $h", w, h, 0, 0, w, h, 
                 alphaTable, redTable, greenTable, blueTable, 
                 UnLinearizeValidationCorpus.fixedSeedRandom(w * h)))

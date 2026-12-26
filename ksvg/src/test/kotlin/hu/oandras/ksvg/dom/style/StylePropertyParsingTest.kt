@@ -71,20 +71,20 @@ class StylePropertyParsingTest {
 
     @Test
     fun testWhiteSpaceWrapWarnsOncePerParse() {
-        val (ctx, delegate) = wrappedRecording()
+        val [ctx, delegate] = wrappedRecording()
         processWith("white-space", "pre-wrap", ctx)
         assertEquals(1, delegate.messages.size)
         processWith("white-space", "pre-line", ctx, isFromAttribute = true)
         assertEquals("second hit in the same parse stays silent", 1, delegate.messages.size)
         // A fresh parse (fresh wrapper) logs afresh.
-        val (ctx2, delegate2) = wrappedRecording()
+        val [ctx2, delegate2] = wrappedRecording()
         processWith("white-space", "pre-wrap", ctx2)
         assertEquals(1, delegate2.messages.size)
     }
 
     @Test
     fun testWhiteSpaceHarmlessSilent() {
-        val (ctx, delegate) = wrappedRecording()
+        val [ctx, delegate] = wrappedRecording()
         for (v in listOf("normal", "pre", "nowrap")) {
             processWith("white-space", v, ctx)
         }
@@ -93,7 +93,7 @@ class StylePropertyParsingTest {
 
     @Test
     fun testLineHeightWarnsOnce() {
-        val (ctx, delegate) = wrappedRecording()
+        val [ctx, delegate] = wrappedRecording()
         processWith("line-height", "24px", ctx)
         assertEquals(1, delegate.messages.size)
         processWith("line-height", "150%", ctx)
@@ -102,14 +102,14 @@ class StylePropertyParsingTest {
 
     @Test
     fun testLineHeightNormalSilent() {
-        val (ctx, delegate) = wrappedRecording()
+        val [ctx, delegate] = wrappedRecording()
         processWith("line-height", "normal", ctx)
         assertTrue(delegate.messages.isEmpty())
     }
 
     @Test
     fun testTextOverflowEllipsisWarnsOnce() {
-        val (ctx, delegate) = wrappedRecording()
+        val [ctx, delegate] = wrappedRecording()
         processWith("text-overflow", "ellipsis", ctx)
         assertEquals(1, delegate.messages.size)
         processWith("text-overflow", "ellipsis", ctx)
@@ -118,14 +118,14 @@ class StylePropertyParsingTest {
 
     @Test
     fun testTextOverflowClipSilent() {
-        val (ctx, delegate) = wrappedRecording()
+        val [ctx, delegate] = wrappedRecording()
         processWith("text-overflow", "clip", ctx)
         assertTrue(delegate.messages.isEmpty())
     }
 
     @Test
     fun testMixBlendModePlusWarnsOnce() {
-        val (ctx, delegate) = wrappedRecording()
+        val [ctx, delegate] = wrappedRecording()
         processWith("mix-blend-mode", "plus-darker", ctx)
         assertEquals(1, delegate.messages.size)
         processWith("mix-blend-mode", "plus-lighter", ctx)
@@ -134,7 +134,7 @@ class StylePropertyParsingTest {
 
     @Test
     fun testMixBlendModeKnownAndGarbageSilent() {
-        val (ctx, delegate) = wrappedRecording()
+        val [ctx, delegate] = wrappedRecording()
         processWith("mix-blend-mode", "multiply", ctx)
         processWith("mix-blend-mode", "banana", ctx)
         assertTrue(delegate.messages.isEmpty())
@@ -142,7 +142,7 @@ class StylePropertyParsingTest {
 
     @Test
     fun testClipPathRoundCornersWarnsOnce() {
-        val (ctx, delegate) = wrappedRecording()
+        val [ctx, delegate] = wrappedRecording()
         processWith("clip-path", "xywh(0 0 10 10 round 1px 2px 3px 4px)", ctx)
         assertEquals(1, delegate.messages.size)
         assertTrue(delegate.messages[0], delegate.messages[0].contains("round"))
@@ -152,14 +152,14 @@ class StylePropertyParsingTest {
 
     @Test
     fun testClipPathSingleRoundSilent() {
-        val (ctx, delegate) = wrappedRecording()
+        val [ctx, delegate] = wrappedRecording()
         processWith("clip-path", "xywh(0 0 10 10 round 5px)", ctx)
         assertTrue(delegate.messages.isEmpty())
     }
 
     @Test
     fun testClipPathMalformedRoundSilent() {
-        val (ctx, delegate) = wrappedRecording()
+        val [ctx, delegate] = wrappedRecording()
         processWith("clip-path", "xywh(0 0 10 10 round banana)", ctx)
         assertTrue(delegate.messages.isEmpty())
     }

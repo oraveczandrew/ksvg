@@ -32,11 +32,11 @@ import org.robolectric.annotation.Config
 /**
  * Phase 0 baseline (C1): `filter` currently drops `opacity` / `mask` / `mix-blend-mode`.
  *
- * When an element has a `filter`, [Renderer.renderWithFilter] composites the filtered
+ * When an element has a `filter`, [hu.oandras.ksvg.render.Renderer.renderWithFilter] composites the filtered
  * bitmap with a `null` paint (see Renderer.kt ~969), so the element's `opacity`,
  * `mask` and `mix-blend-mode` are silently ignored.
  *
- * These tests assert the CORRECT (post-fix) behaviour: the final composite
+ * These tests assert the CORRECT (post-fix) behavior: the final composite
  * `drawBitmap` must be drawn through a paint that honours `opacity` (alpha) and
  * `mix-blend-mode` (blend mode). Today they fail because the paint is `null`.
  */

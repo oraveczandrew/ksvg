@@ -24,10 +24,10 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Renders [svgFile] with `rsvg-convert` into a square [size]×[size] PNG that matches
- * how KSVG renders the SVG into an explicit square viewport (see [renderWithLibrary],
+ * how KSVG renders the SVG into an explicit square viewport (see [hu.oandras.ksvg.test.renderWithLibrary],
  * which always sets a `size`×`size` viewport via `RenderOptions`).
  *
- * To get `rsvg-convert` to honour the SVG's `preserveAspectRatio` into that square
+ * To get `rsvg-convert` to honor the SVG's `preserveAspectRatio` into that square
  * viewport we must override the root `<svg>` element's `width`/`height` to [size].
  * `rsvg-convert` otherwise maps the `viewBox` into the SVG's *intrinsic* size first
  * and only then scales that to the requested output, which both letter-boxes

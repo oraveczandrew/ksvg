@@ -290,14 +290,14 @@ class AnimationUtilsExtendedTest {
 
     @Test
     fun testNormalizeDashArraysEmpty() {
-        val (stride, list) = normalizeDashArrays(emptyList())
+        val [stride, list] = normalizeDashArrays(emptyList())
         assertEquals(0, stride)
         assertEquals(0, list.size)
     }
 
     @Test
     fun testNormalizeDashArraysSingle() {
-        val (stride, list) = normalizeDashArrays(listOf(floatArrayOf(5f, 10f)))
+        val [stride, list] = normalizeDashArrays(listOf(floatArrayOf(5f, 10f)))
         assertEquals(2, stride)
         assertEquals(2, list.size)
         assertEquals(5f, list[0], 0f)
@@ -306,7 +306,7 @@ class AnimationUtilsExtendedTest {
 
     @Test
     fun testNormalizeDashArraysDifferentLengths() {
-        val (stride, list) = normalizeDashArrays(listOf(floatArrayOf(1f), floatArrayOf(2f, 3f)))
+        val [stride, list] = normalizeDashArrays(listOf(floatArrayOf(1f), floatArrayOf(2f, 3f)))
         assertEquals(2, stride)
         assertEquals(4, list.size)
         // First keyframe: [1, 1] (repeated)

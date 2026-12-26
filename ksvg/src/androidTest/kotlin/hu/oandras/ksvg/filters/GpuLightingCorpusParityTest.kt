@@ -71,7 +71,7 @@ class GpuLightingCorpusParityTest(
         //   exponent 20 (10 scattered ±4 alpha pixels, RGB exact).
         // - point diffuse non-linear: 2 scattered ±3 pixels (fp normals).
         // - spot specular premult is excluded in data() below; rest strict.
-        val (maxAbsTol, maxOutlierRatio) = when (caseName) {
+        val [maxAbsTol, maxOutlierRatio] = when (caseName) {
             "point specular 32x8", "point specular linear 32x8" -> 5 to 0.05
             "point diffuse non-linear 24x16" -> 4 to 0.01
             else -> GPU_PARITY_MAX_ABS to GPU_PARITY_MAX_OUTLIER_RATIO

@@ -699,8 +699,8 @@ class NativeBenchmarkReport(
                     .filter { it.isNotBlank() }
                     .forEach { append("env,").append(it).append('\n') }
                 append("batch,iteration,ms\n")
-                for ((b, batch) in samples.withIndex()) {
-                    for ((i, ms) in batch.withIndex()) {
+                for ([b, batch] in samples.withIndex()) {
+                    for ([i, ms] in batch.withIndex()) {
                         append(b).append(',').append(i).append(',')
                             .append(String.format(Locale.US, "%.4f", ms)).append('\n')
                     }

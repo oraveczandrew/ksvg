@@ -115,7 +115,7 @@ class KSVGDrawablePlatformTest {
         val d = redSvg().toDrawable()
         d.setColorFilter(PorterDuffColorFilter(0xFF0000FF.toInt(), PorterDuff.Mode.SRC_IN))
         d.setTint(0xFF0000FF.toInt())
-        val copy = d.constantState!!.newDrawable() as KSVGDrawable
+        val copy = d.constantState.newDrawable() as KSVGDrawable
         assertNull(copy.colorFilter)
         val p = render(copy).getPixel(50, 50)
         assertTrue(p.red > 200)
@@ -124,7 +124,7 @@ class KSVGDrawablePlatformTest {
     @Test
     fun changingConfigurationsReportsDensity() {
         val d = redSvg().toDrawable()
-        val cfg = d.constantState!!.changingConfigurations
+        val cfg = d.constantState.changingConfigurations
         assertTrue(cfg and ActivityInfo.CONFIG_DENSITY != 0)
     }
 

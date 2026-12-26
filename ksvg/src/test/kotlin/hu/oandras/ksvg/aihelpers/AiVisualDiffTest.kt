@@ -93,7 +93,7 @@ class AiVisualDiffTest(private val svgFile: File) {
                             abs(c1.red - c2.red) +
                             abs(c1.green - c2.green) +
                             abs(c1.blue - c2.blue)
-                        if (corners.any { (cx, cy) -> abs(x - cx) <= 40 && abs(y - cy) <= 40 }) {
+                        if (corners.any { [cx, cy] -> abs(x - cx) <= 40 && abs(y - cy) <= 40 }) {
                             cornerDiff++
                         }
                     }

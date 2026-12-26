@@ -62,13 +62,13 @@ class UnsupportedAnimatedAttributeLogTest {
             "<circle r=\"5\">" +
             "<animate attributeName=\"foo\" values=\"1;2\" dur=\"1s\"/>" +
             "</circle></svg>"
-        val (_, logger) = parseWithRecording(doc)
+        val [_, logger] = parseWithRecording(doc)
         assertEquals(logger.messages.toString(), 1, messagesMatching(logger, "<foo>").size)
     }
 
     @Test
     fun testUnhandledAnimateTargetWarnsOnceAtRender() {
-        val (doc, logger) = parseWithRecording(animatedDoc("font-weight", "400;700"))
+        val [doc, logger] = parseWithRecording(animatedDoc("font-weight", "400;700"))
         assertTrue(
             "parse must stay silent, got: ${logger.messages}",
             logger.messages.isEmpty()
@@ -85,7 +85,7 @@ class UnsupportedAnimatedAttributeLogTest {
 
     @Test
     fun testHandledAnimateTargetStaysSilent() {
-        val (doc, logger) = parseWithRecording(animatedDoc("opacity", "0;1"))
+        val [doc, logger] = parseWithRecording(animatedDoc("opacity", "0;1"))
         render(doc)
         assertTrue(logger.messages.toString(), logger.messages.isEmpty())
     }

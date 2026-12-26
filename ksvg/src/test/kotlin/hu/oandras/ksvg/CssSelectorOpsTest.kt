@@ -52,7 +52,7 @@ class CssSelectorOpsTest {
 
     @Test
     fun prefixSelectorMatches() {
-        val (first, second) = pixels(
+        val [first, second] = pixels(
             """
                 <svg width="100" height="100" viewBox="0 0 100 100">
                   <style>rect[id^="pre"] { fill: blue; }</style>
@@ -67,7 +67,7 @@ class CssSelectorOpsTest {
 
     @Test
     fun suffixSelectorMatches() {
-        val (first, second) = pixels(
+        val [first, second] = pixels(
             """
                 <svg width="100" height="100" viewBox="0 0 100 100">
                   <style>rect[id$="suf"] { fill: blue; }</style>
@@ -82,7 +82,7 @@ class CssSelectorOpsTest {
 
     @Test
     fun substringSelectorMatches() {
-        val (first, second) = pixels(
+        val [first, second] = pixels(
             """
                 <svg width="100" height="100" viewBox="0 0 100 100">
                   <style>rect[id*="mid"] { fill: blue; }</style>
@@ -97,7 +97,7 @@ class CssSelectorOpsTest {
 
     @Test
     fun existsSelectorMatchesOnlyElementsWithId() {
-        val (first, second) = pixels(
+        val [first, second] = pixels(
             """
                 <svg width="100" height="100" viewBox="0 0 100 100">
                   <style>rect[id] { fill: blue; }</style>
@@ -112,7 +112,7 @@ class CssSelectorOpsTest {
 
     @Test
     fun generalSiblingCombinatorMatchesAllFollowing() {
-        val (first, second, third) = pixels(
+        val [first, second, third] = pixels(
             """
                 <svg width="100" height="100" viewBox="0 0 100 100">
                   <style>#a ~ rect { fill: blue; }</style>

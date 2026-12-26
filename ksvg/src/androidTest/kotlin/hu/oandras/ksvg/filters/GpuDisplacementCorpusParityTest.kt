@@ -98,7 +98,7 @@ class GpuDisplacementCorpusParityTest(
         //   scale coverage lives in the smaller cases. With
         //   translucentQuantK active the bound-exceeding pixels ARE the
         //   outliers, so maxOutlierRatio budgets them directly.
-        val (maxAbsTol, maxOutlierRatio) = when (caseName) {
+        val [maxAbsTol, maxOutlierRatio] = when (caseName) {
             "identity 16x16" -> GPU_PARITY_MAX_ABS to GPU_PARITY_MAX_OUTLIER_RATIO
             "negative scale 16x16" -> 4 to 0.05
             "match 16x16" -> 4 to 0.10

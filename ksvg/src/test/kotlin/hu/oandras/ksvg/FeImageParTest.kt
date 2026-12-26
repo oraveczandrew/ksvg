@@ -45,7 +45,7 @@ import org.robolectric.annotation.GraphicsMode
  * wings (e.g., x=12) stay transparent while the mapped core (x=30) is
  * opaque.
  *
- * `doFeImageFilter` is driven directly with a minimal [RenderContext]
+ * `doFeImageFilter` is driven directly with a minimal [hu.oandras.ksvg.render.RenderContext]
  * because PNG decoding (`BitmapFactory`) does not work under Robolectric,
  * so no render-level raster test can decode an `href` here (the existing
  * `FiltersTest.feImage` only asserts href passthrough for the same reason).

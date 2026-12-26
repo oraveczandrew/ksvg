@@ -87,7 +87,7 @@ class StrokeDashArrayAnimationTest {
             floatArrayOf(5f, 10f),
             floatArrayOf(20f, 5f)
         )
-        val (stride, normalized) = normalizeDashArrays(keyframes)
+        val [stride, normalized] = normalizeDashArrays(keyframes)
         assertEquals(2, stride)
         assertEquals(4, normalized.size)
         assertFloatListEquals(floatArrayOf(5f, 10f, 20f, 5f), normalized)
@@ -99,7 +99,7 @@ class StrokeDashArrayAnimationTest {
             floatArrayOf(5f),
             floatArrayOf(20f, 5f)
         )
-        val (stride, normalized) = normalizeDashArrays(keyframes)
+        val [stride, normalized] = normalizeDashArrays(keyframes)
         assertEquals(2, stride)
         assertEquals(4, normalized.size)
         // [5] cycled to [5, 5], then [20, 5]
@@ -113,7 +113,7 @@ class StrokeDashArrayAnimationTest {
             floatArrayOf(2f, 3f),
             floatArrayOf(4f, 5f, 6f)
         )
-        val (stride, normalized) = normalizeDashArrays(keyframes)
+        val [stride, normalized] = normalizeDashArrays(keyframes)
         assertEquals(3, stride)
         assertEquals(9, normalized.size)
         // [1] cycled to [1,1,1], [2,3] cycled to [2,3,2], [4,5,6]

@@ -91,7 +91,7 @@ class GaussianBlurEdgeModeNativeTest {
             Triple(64, 64, 5f),
             Triple(16, 9, 1f),
         )
-        for ((w, h, sigma) in configs) {
+        for ([w, h, sigma] in configs) {
             val rnd = Random(w * 1000 + h * 7 + (sigma * 100).toInt())
             val input = IntArray(w * h) {
                 (rnd.nextInt(256) shl 24) or (rnd.nextInt(256) shl 16) or

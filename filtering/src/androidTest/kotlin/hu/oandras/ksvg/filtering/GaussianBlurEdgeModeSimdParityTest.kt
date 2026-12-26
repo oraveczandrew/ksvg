@@ -50,7 +50,7 @@ class GaussianBlurEdgeModeSimdParityTest(
                     Triple(64, 64, 5f),
                     Triple(16, 9, 1f),
                 )
-                for ((w, h, sigma) in configs) {
+                for ([w, h, sigma] in configs) {
                     val backends = getBackendsFor(NativeGaussianBlur.nativeBackend(sigma, sigma))
                     for (edgeMode in intArrayOf(StackBlur.EDGE_DUPLICATE, StackBlur.EDGE_WRAP)) {
                         for (b in backends) {

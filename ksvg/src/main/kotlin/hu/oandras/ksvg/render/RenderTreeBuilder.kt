@@ -903,7 +903,7 @@ internal class RenderTreeBuilder(
                     when {
                         fromVal != null && toVal != null -> {
                             val keyframes = listOf(fromVal, toVal)
-                            val (s, normalized) = normalizeDashArrays(keyframes)
+                            val [s, normalized] = normalizeDashArrays(keyframes)
                             animationStride = s
                             normalized
                         }
@@ -914,7 +914,7 @@ internal class RenderTreeBuilder(
                                 result[i] = fromVal[i] + byVal[i]
                             }
                             val keyframes = listOf(fromVal, result)
-                            val (s, normalized) = normalizeDashArrays(keyframes)
+                            val [s, normalized] = normalizeDashArrays(keyframes)
                             animationStride = s
                             normalized
                         }
@@ -926,7 +926,7 @@ internal class RenderTreeBuilder(
                             baseRelative = true
                             baseRelativeIsBy = true
                             val keyframes = listOf(byVal, byVal)
-                            val (s, normalized) = normalizeDashArrays(keyframes)
+                            val [s, normalized] = normalizeDashArrays(keyframes)
                             animationStride = s
                             normalized
                         }
@@ -934,14 +934,14 @@ internal class RenderTreeBuilder(
                         toVal != null && !discrete -> {
                             baseRelative = true
                             val keyframes = listOf(toVal, toVal)
-                            val (s, normalized) = normalizeDashArrays(keyframes)
+                            val [s, normalized] = normalizeDashArrays(keyframes)
                             animationStride = s
                             normalized
                         }
 
                         toVal != null -> {
                             val keyframes = listOf(toVal, toVal)
-                            val (s, normalized) = normalizeDashArrays(keyframes)
+                            val [s, normalized] = normalizeDashArrays(keyframes)
                             animationStride = s
                             normalized
                         }

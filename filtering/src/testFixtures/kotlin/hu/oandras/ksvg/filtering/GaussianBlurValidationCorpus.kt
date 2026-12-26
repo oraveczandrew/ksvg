@@ -101,8 +101,8 @@ public object GaussianBlurValidationCorpus {
         sx: Float,
         sy: Float,
     ): Array<FloatArray> {
-        val (wx, rx) = computeWeights(sx)
-        val (wy, ry) = computeWeights(sy)
+        val [wx, rx] = computeWeights(sx)
+        val [wy, ry] = computeWeights(sy)
         val n = w * h
         val a = FloatArray(n); val r = FloatArray(n); val g = FloatArray(n); val b = FloatArray(n)
         for (i in 0 until n) {
@@ -225,7 +225,7 @@ public object GaussianBlurValidationCorpus {
         // Tie-sweep: near-tie-carrying impulse cases from the search above.
         // The require() inside fails loudly (instead of passing vacuously)
         // if float behavior ever stops producing near-ties.
-        for ((sx, sy, v) in findNearTieImpulses()) {
+        for ([sx, sy, v] in findNearTieImpulses()) {
             val input = IntArray(16 * 16)
             val px = (v shl 24) or (v shl 16) or (v shl 8) or v
             input[8 * 16 + 8] = px

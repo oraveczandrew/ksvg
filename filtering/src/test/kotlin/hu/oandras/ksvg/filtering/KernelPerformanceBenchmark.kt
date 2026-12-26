@@ -78,7 +78,7 @@ class KernelPerformanceBenchmark {
         }
 
         val target = (benchmarkArguments.kernels.orEmpty() + benchmarkArguments.configs.orEmpty()).joinToString("_")
-        val suffix = if (!target.isNullOrEmpty()) "_$target" else ""
+        val suffix = if (target.isNotEmpty()) "_$target" else ""
         val output = File(resolveTmpDir(), "benchmarks_host$suffix.csv")
         output.parentFile?.mkdirs()
         KernelBenchmarkRunner.report(output)

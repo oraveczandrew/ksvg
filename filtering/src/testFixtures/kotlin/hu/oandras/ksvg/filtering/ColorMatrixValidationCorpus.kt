@@ -116,7 +116,7 @@ public object ColorMatrixValidationCorpus {
         )
         for (useLinear in listOf(false, true)) {
             val space = if (useLinear) "linear" else "sRGB"
-            for ((name, matrix) in matrices) {
+            for ([name, matrix] in matrices) {
                 add(Case("$name $space 16x16", 16, 16, 0, 0, 16, 16, matrix, useLinear,
                     UnLinearizeValidationCorpus.fixedSeedRandom(16 * 16)))
                 add(Case("$name $space subclip 32x32", 32, 32, 4, 4, 28, 28, matrix, useLinear,

@@ -41,7 +41,7 @@ class IconsViewModel(application: Application) : AndroidViewModel(application) {
 
     val icons: StateFlow<List<SvgEntry>> = combine(currentCategory, highlightsOnly) { category, highlights ->
         category to highlights
-    }.flatMapLatest { (category, highlights) ->
+    }.flatMapLatest { [category, highlights] ->
         flow {
             val files = if (highlights) {
                 GalleryHighlights.filesFor(category)

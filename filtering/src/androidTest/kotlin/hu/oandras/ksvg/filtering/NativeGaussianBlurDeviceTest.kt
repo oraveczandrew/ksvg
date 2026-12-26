@@ -64,8 +64,8 @@ class NativeGaussianBlurDeviceTest {
     }
 
     private fun referenceGaussian(pixels: IntArray, w: Int, h: Int, sx: Float, sy: Float): IntArray {
-        val (wx, rx) = computeWeights(sx)
-        val (wy, ry) = computeWeights(sy)
+        val [wx, rx] = computeWeights(sx)
+        val [wy, ry] = computeWeights(sy)
         val n = w * h
         val a = FloatArray(n); val r = FloatArray(n); val g = FloatArray(n); val b = FloatArray(n)
         for (i in 0..<n) {

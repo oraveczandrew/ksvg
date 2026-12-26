@@ -61,7 +61,7 @@ class GpuGaussianBlurCorpusParityTest(
         // The GPU path (Skia blur) approximates the CPU kernel
         // (non-separable kernel, corner zones): per-case tolerances below
         // are Adreno-measured, never global.
-        val (maxAbsTol, maxOutlierRatio) = when {
+        val [maxAbsTol, maxOutlierRatio] = when {
             case.stdDeviationX >= 8f || case.stdDeviationY >= 8f ->
                 5 to 0.025
             case.stdDeviationX != case.stdDeviationY ->

@@ -100,7 +100,7 @@ internal class BenchmarkActivity : ComponentActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 combine(viewModel.formattedState, viewModel.progressPercent) { text, percent ->
                     text to percent
-                }.collect { (text, percent) ->
+                }.collect { [text, percent] ->
                     statusText.text = text
                     statusText.progressPercent = percent
                 }
