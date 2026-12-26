@@ -59,6 +59,7 @@ import hu.oandras.ksvg.dom.core.Container
 import hu.oandras.ksvg.dom.core.Element
 import hu.oandras.ksvg.dom.core.ElementBase
 import hu.oandras.ksvg.dom.core.MarkerOrient
+import hu.oandras.ksvg.dom.core.Pattern
 import hu.oandras.ksvg.dom.core.SolidColor
 import hu.oandras.ksvg.dom.core.Svg
 import hu.oandras.ksvg.dom.core.SvgObject
@@ -347,35 +348,47 @@ internal class Renderer internal constructor(
     }
 
     internal fun renderGroupNode(canvas: Canvas, node: GroupRenderNode<*>) {
-        withNewNodeState(canvas, node, saveCanvas = true) { canvas, _ ->
-            val sourceElement = node.sourceElement
-            // Viewport-establishing elements clip to their viewport unless the overflow
-            // is explicitly visible (SVG 1.1: initial overflow is hidden here).
-            // <symbol> was missing: oversized symbol content bled out.
-            if ((sourceElement is Svg || sourceElement is Symbol) && node.renderState.style.overflow == false) {
-                node.viewPort?.let { setClipRect(canvas, it) }
+        withNewNodeState(canvas, node, saveCanvas = true) { stateCanvas, _ ->
+            renderGroupNodeContent(stateCanvas, node)
+        }
+    }
+
+    private fun renderGroupNodeContent(canvas: Canvas, node: GroupRenderNode<*>) {
+        val sourceElement = node.sourceElement
+        // Viewport-establishing elements clip to their viewport unless the overflow
+        // is explicitly visible (SVG 1.1: initial overflow is hidden here).
+        // <symbol> was missing: oversized symbol content bled out.
+        if ((sourceElement is Svg || sourceElement is Symbol) && node.renderState.style.overflow == false) {
+            node.viewPort?.let { setClipRect(canvas, it) }
+        }
+
+        node.applyTransformTo(canvas)
+        node.viewBoxTransform?.let { canvas.concat(it) }
+
+        parentPush(sourceElement, canvas)
+
+        try {
+            if (checkForClipPath(node, canvas)) {
+                renderGroupNodeLayer(canvas, node)
             }
 
-            node.applyTransformTo(canvas)
-            node.viewBoxTransform?.let { canvas.concat(it) }
+            updateParentBoundingBox(canvas, sourceElement)
+        } finally {
+            parentPop()
+        }
+    }
 
-            parentPush(sourceElement, canvas)
-
-            try {
-                if (checkForClipPath(node, canvas)) {
-                    withNewRenderLayer(canvas, node) { canvas, _ ->
-                        // Static groups are captured whole: one replay per frame.
-                        node.withNodeDisplayList(canvas) { nodeCanvas ->
-                            node.children.forEachElement { it.render(this@Renderer, nodeCanvas) }
-                        }
-                    }
-                }
-
-                updateParentBoundingBox(canvas, sourceElement)
-            } finally {
-                parentPop()
+    private fun renderGroupNodeLayer(canvas: Canvas, node: GroupRenderNode<*>) {
+        withNewRenderLayer(canvas, node) { layerCanvas, _ ->
+            // Static groups are captured whole: one replay per frame.
+            node.withNodeDisplayList(layerCanvas) { nodeCanvas ->
+                renderGroupNodeChildren(nodeCanvas, node)
             }
         }
+    }
+
+    private fun renderGroupNodeChildren(canvas: Canvas, node: GroupRenderNode<*>) {
+        node.children.forEachElement { it.render(this, canvas) }
     }
 
     internal fun renderSwitchNode(canvas: Canvas, node: SwitchRenderNode) {
@@ -2854,143 +2867,228 @@ internal class Renderer internal constructor(
         // \"If attribute 'preserveAspectRatio' is not specified, then the effect is as if a value of xMidYMid meet were specified.\"
         val positioning: PreserveAspectRatio = pattern.preserveAspectRatio ?: PreserveAspectRatio.LETTERBOX
 
-        withNewState(canvas) {
-            // Set path as the clip region
-            canvas.clipPath(path)
+        withNewState(canvas) { _ ->
+            fillWithPatternState(
+                canvas = canvas,
+                path = path,
+                patternNode = patternNode,
+                pattern = pattern,
+                obj = obj,
+                objFillOpacity = objFillOpacity,
+                x = x,
+                y = y,
+                w = w,
+                h = h,
+                positioning = positioning
+            )
+        }
+    }
 
-            // Switch to pre-calculated pattern state
-            val oldState = state
-            val newState = renderStatePool.pull()
-            newState.apply(patternNode.renderState)
-            if (newState.contextStroke == null) newState.contextStroke = oldState.contextStroke
-            if (newState.contextFill == null) newState.contextFill = oldState.contextFill
-            state = newState
-            reapplyDynamicPaints(state)
-            stateStack.push(newSavedRendererState(oldState, -1))
+    private fun fillWithPatternState(
+        canvas: Canvas,
+        path: Path,
+        patternNode: PatternRenderNode,
+        pattern: Pattern,
+        obj: Element,
+        objFillOpacity: Float,
+        x: Float,
+        y: Float,
+        w: Float,
+        h: Float,
+        positioning: PreserveAspectRatio,
+    ) {
+        // Set path as the clip region
+        canvas.clipPath(path)
 
-            try {
-                // The bounds of the area we need to cover with pattern to ensure that our shape is filled
-                val bb = obj.boundingBox!!
-                var areaMinX = bb.minX
-                var areaMinY = bb.minY
-                var areaMaxX = bb.maxX()
-                var areaMaxY = bb.maxY()
+        // Switch to pre-calculated pattern state
+        val oldState = state
+        val newState = renderStatePool.pull()
+        newState.apply(patternNode.renderState)
+        if (newState.contextStroke == null) newState.contextStroke = oldState.contextStroke
+        if (newState.contextFill == null) newState.contextFill = oldState.contextFill
+        state = newState
+        reapplyDynamicPaints(state)
+        stateStack.push(newSavedRendererState(oldState, -1))
 
-                // Apply the patternTransform
-                val patternTransform = pattern.patternTransform
-                if (patternTransform != null) {
-                    canvas.concat(patternTransform)
+        try {
+            // The bounds of the area we need to cover with pattern to ensure that our shape is filled
+            val bb = obj.boundingBox!!
+            var areaMinX = bb.minX
+            var areaMinY = bb.minY
+            var areaMaxX = bb.maxX()
+            var areaMaxY = bb.maxY()
 
-                    // A pattern transform will affect the area we need to cover with the pattern.
-                    // So we need to alter the area bounding rectangle.
-                    matrixPool.withPooledObject { inverse ->
-                        if (patternTransform.invert(inverse)) {
-                            rectFPool.withPooledObject { srcRect ->
-                                rectFPool.withPooledObject { dstRect ->
-                                    srcRect.set(bb.minX, bb.minY, bb.maxX(), bb.maxY())
-                                    inverse.mapRect(dstRect, srcRect)
-                                    areaMinX = floor(dstRect.left)
-                                    areaMinY = floor(dstRect.top)
-                                    areaMaxX = ceil(dstRect.right)
-                                    areaMaxY = ceil(dstRect.bottom)
-                                }
+            // Apply the patternTransform
+            val patternTransform = pattern.patternTransform
+            if (patternTransform != null) {
+                canvas.concat(patternTransform)
+
+                // A pattern transform will affect the area we need to cover with the pattern.
+                // So we need to alter the area bounding rectangle.
+                matrixPool.withPooledObject { inverse ->
+                    if (patternTransform.invert(inverse)) {
+                        rectFPool.withPooledObject { srcRect ->
+                            rectFPool.withPooledObject { dstRect ->
+                                srcRect.set(bb.minX, bb.minY, bb.maxX(), bb.maxY())
+                                inverse.mapRect(dstRect, srcRect)
+                                areaMinX = floor(dstRect.left)
+                                areaMinY = floor(dstRect.top)
+                                areaMaxX = ceil(dstRect.right)
+                                areaMaxY = ceil(dstRect.bottom)
                             }
                         }
                     }
                 }
+            }
 
-                // Calculate the pattern origin
-                val originX = x + floor((areaMinX - x) / w) * w
-                val originY = y + floor((areaMinY - y) / h) * h
+            // Calculate the pattern origin
+            val originX = x + floor((areaMinX - x) / w) * w
+            val originY = y + floor((areaMinY - y) / h) * h
 
-                // For each Y step, then each X step
-                val right = areaMaxX
-                val bottom = areaMaxY
+            // For each Y step, then each X step
+            val right = areaMaxX
+            val bottom = areaMaxY
 
-                // Baked-path fast path (see patternBakeMatrix): without a viewBox and
-                // with bbox content units, the tile content scale is baked into pooled
-                // paths per draw instead of living on the canvas, so sub-1-unit
-                // content stays drawable on GPU canvases. The canvas keeps only the
-                // per-tile translation (+ seam overlap). Text-containing patterns keep
-                // the legacy canvas-scaled transform.
-                val usePathBake = pattern.viewBox == null &&
-                        pattern.patternContentUnitsAreUser == false &&
-                        !patternNode.hasTextContent
-                matrixPool.withPooledObject { bake ->
-                    if (usePathBake) {
-                        bake.reset()
-                        bake.preScale(bb.width, bb.height)
-                    }
-                    val prevBake = patternBakeMatrix
-                    patternBakeMatrix = if (usePathBake) bake else null
-                    try {
-                        withNewRenderLayer(
-                            canvas = canvas,
-                            node = patternNode,
-                            opacityAdjustment = objFillOpacity
-                        ) { canvas, _ ->
-                            var stepY = originY
-                            while (stepY < bottom) {
-                                var stepX = originX
-                                while (stepX < right) {
-                                    val minX = stepX
-                                    val minY = stepY
-
-                                    withNewState(canvas) { st6 ->
-                                        // Set pattern clip rectangle if appropriate
-                                        if (st6.style.overflow == false && patternNode.hasOverflow) {
-                                            setClipRect(canvas, minX, minY, w, h)
-                                        }
-                                        // Calculate and set the viewport for each instance of the pattern
-                                        val viewBox = pattern.viewBox
-                                        if (viewBox != null) {
-                                            matrixPool.withPooledObject { m ->
-                                                calculateViewBoxTransform(
-                                                    viewPortMinX = minX,
-                                                    viewPortMinY = minY,
-                                                    viewPortWidth = w,
-                                                    viewPortHeight = h,
-                                                    viewBox = viewBox,
-                                                    positioning = positioning,
-                                                    outMatrix = m
-                                                )
-                                                canvas.concat(m)
-                                            }
-                                        } else {
-                                            val patternContentUnitsAreUser =
-                                                pattern.patternContentUnitsAreUser != false
-                                            // Simple translate of pattern to step position
-                                            canvas.translate(stepX, stepY)
-                                            // Add a tiny overlap to avoid antialiasing seams between tiles
-                                            canvas.scale(1.01f, 1.01f, w / 2f, h / 2f)
-                                            if (!patternContentUnitsAreUser && !usePathBake) {
-                                                val boundingBox = obj.boundingBox!!
-                                                canvas.scale(boundingBox.width, boundingBox.height)
-                                            }
-                                            if (!patternContentUnitsAreUser) {
-                                                // Set the viewport to 1x1 so that percentages are resolved correctly
-                                                st6.viewPort = Box._1X1
-                                                st6.viewBox = null
-                                            }
-                                        }
-
-                                        // Render the pattern node content
-                                        patternNode.children.forEachElement { it.render(this@Renderer, canvas) }
-                                    }
-
-                                    stepX += w
-                                }
-                                stepY += h
-                            }
-                        }
-                    } finally {
-                        patternBakeMatrix = prevBake
-                    }
+            // Baked-path fast path (see patternBakeMatrix): without a viewBox and
+            // with bbox content units, the tile content scale is baked into pooled
+            // paths per draw instead of living on the canvas, so sub-1-unit
+            // content stays drawable on GPU canvases. The canvas keeps only the
+            // per-tile translation (+ seam overlap). Text-containing patterns keep
+            // the legacy canvas-scaled transform.
+            val usePathBake = pattern.viewBox == null &&
+                    pattern.patternContentUnitsAreUser == false &&
+                    !patternNode.hasTextContent
+            matrixPool.withPooledObject { bake ->
+                if (usePathBake) {
+                    bake.reset()
+                    bake.preScale(bb.width, bb.height)
                 }
-            } finally {
-                statePop(canvas)
+                val prevBake = patternBakeMatrix
+                patternBakeMatrix = if (usePathBake) bake else null
+                try {
+                    withNewRenderLayer(
+                        canvas = canvas,
+                        node = patternNode,
+                        opacityAdjustment = objFillOpacity
+                    ) { layerCanvas, _ ->
+                        fillWithPatternTiles(
+                            canvas = layerCanvas,
+                            patternNode = patternNode,
+                            pattern = pattern,
+                            obj = obj,
+                            w = w,
+                            h = h,
+                            positioning = positioning,
+                            originX = originX,
+                            originY = originY,
+                            right = right,
+                            bottom = bottom,
+                            usePathBake = usePathBake
+                        )
+                    }
+                } finally {
+                    patternBakeMatrix = prevBake
+                }
+            }
+        } finally {
+            statePop(canvas)
+        }
+    }
+
+    private fun fillWithPatternTiles(
+        canvas: Canvas,
+        patternNode: PatternRenderNode,
+        pattern: Pattern,
+        obj: Element,
+        w: Float,
+        h: Float,
+        positioning: PreserveAspectRatio,
+        originX: Float,
+        originY: Float,
+        right: Float,
+        bottom: Float,
+        usePathBake: Boolean,
+    ) {
+        var stepY = originY
+        while (stepY < bottom) {
+            var stepX = originX
+            while (stepX < right) {
+                withNewState(canvas) { tileState ->
+                    fillWithPatternTile(
+                        canvas = canvas,
+                        tileState = tileState,
+                        patternNode = patternNode,
+                        pattern = pattern,
+                        obj = obj,
+                        minX = stepX,
+                        minY = stepY,
+                        stepX = stepX,
+                        stepY = stepY,
+                        w = w,
+                        h = h,
+                        positioning = positioning,
+                        usePathBake = usePathBake
+                    )
+                }
+                stepX += w
+            }
+            stepY += h
+        }
+    }
+
+    private fun fillWithPatternTile(
+        canvas: Canvas,
+        tileState: RendererState,
+        patternNode: PatternRenderNode,
+        pattern: Pattern,
+        obj: Element,
+        minX: Float,
+        minY: Float,
+        stepX: Float,
+        stepY: Float,
+        w: Float,
+        h: Float,
+        positioning: PreserveAspectRatio,
+        usePathBake: Boolean,
+    ) {
+        // Set pattern clip rectangle if appropriate
+        if (tileState.style.overflow == false && patternNode.hasOverflow) {
+            setClipRect(canvas, minX, minY, w, h)
+        }
+        // Calculate and set the viewport for each instance of the pattern
+        val viewBox = pattern.viewBox
+        if (viewBox != null) {
+            matrixPool.withPooledObject { m ->
+                calculateViewBoxTransform(
+                    viewPortMinX = minX,
+                    viewPortMinY = minY,
+                    viewPortWidth = w,
+                    viewPortHeight = h,
+                    viewBox = viewBox,
+                    positioning = positioning,
+                    outMatrix = m
+                )
+                canvas.concat(m)
+            }
+        } else {
+            val patternContentUnitsAreUser = pattern.patternContentUnitsAreUser != false
+            // Simple translate of pattern to step position
+            canvas.translate(stepX, stepY)
+            // Add a tiny overlap to avoid antialiasing seams between tiles
+            canvas.scale(1.01f, 1.01f, w / 2f, h / 2f)
+            if (!patternContentUnitsAreUser && !usePathBake) {
+                val boundingBox = obj.boundingBox!!
+                canvas.scale(boundingBox.width, boundingBox.height)
+            }
+            if (!patternContentUnitsAreUser) {
+                // Set the viewport to 1x1 so that percentages are resolved correctly
+                tileState.viewPort = Box._1X1
+                tileState.viewBox = null
             }
         }
+
+        // Render the pattern node content
+        patternNode.children.forEachElement { it.render(this, canvas) }
     }
 
     private fun renderMask(canvas: Canvas, maskNode: MaskRenderNode, node: RenderNode<*>) {
