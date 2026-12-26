@@ -17,8 +17,7 @@
 package hu.oandras.ksvg.glide
 
 import com.bumptech.glide.load.Options
-import hu.oandras.ksvg.SVG
-import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -37,9 +36,9 @@ class KSVGSvgDecoderTest {
     @Test
     fun testDecodeValid() {
         resourceAsInputStream("example.svg").use {
-            val resource = decoder.decode(it, 192, 192, Options())
-            assertNotNull(resource)
-            assertTrue(resource.get() is SVG)
+            val svg = decoder.decode(it, 192, 192, Options()).get()
+            assertEquals(467f, svg.documentWidth, 0f)
+            assertEquals(462f, svg.documentHeight, 0f)
         }
     }
 
