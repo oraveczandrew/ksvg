@@ -47,7 +47,7 @@ class RenderAllActivity : AppCompatActivity() {
         status = TextView(this).apply {
             gravity = Gravity.CENTER
             textSize = 20f
-            text = "starting..."
+            text = getString(R.string.render_starting)
         }
         setContentView(FrameLayout(this).apply { addView(status) })
         worker.execute(::renderAll)
@@ -79,9 +79,9 @@ class RenderAllActivity : AppCompatActivity() {
                 Log.w(TAG, "render failed: $path", e)
             }
             val done = index + 1
-            runOnUiThread { status.text = "compiling... $done/${files.size}" }
+            runOnUiThread { status.text = getString(R.string.render_compiling, done, files.size) }
         }
-        runOnUiThread { status.text = "DONE ($ok/${files.size})" }
+        runOnUiThread { status.text = getString(R.string.render_done, ok, files.size) }
     }
 
     companion {

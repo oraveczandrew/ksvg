@@ -36,11 +36,11 @@ internal fun Context.homeLayout(): HomeActivityBinding {
     val dp16 = dpInPixels(this, 16f)
     val classicButton = Button(this).apply {
         id = R.id.homeButtonClassic
-        text = "Views"
+        text = getString(R.string.home_button_views)
     }
     val composeButton = Button(this).apply {
         id = R.id.homeButtonCompose
-        text = "Compose"
+        text = getString(R.string.home_button_compose)
     }
     val root = LinearLayout(this).apply {
         layoutParams = ViewGroup.LayoutParams(

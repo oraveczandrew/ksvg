@@ -63,7 +63,7 @@ class LargeMapViewerActivity : AppCompatActivity() {
     }
 
     private fun loadSvg(url: String) {
-        statusView.text = "Loading…"
+        statusView.text = getString(R.string.map_loading)
         progress.visibility = View.VISIBLE
         lifecycleScope.launch {
             try {
@@ -76,8 +76,8 @@ class LargeMapViewerActivity : AppCompatActivity() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                statusView.text = "Failed to load map:\n${e.message}"
-                loadButton.text = "Retry"
+                statusView.text = getString(R.string.map_load_failed, e.message)
+                loadButton.text = getString(R.string.map_retry)
                 loadButton.visibility = View.VISIBLE
             } finally {
                 progress.visibility = View.GONE

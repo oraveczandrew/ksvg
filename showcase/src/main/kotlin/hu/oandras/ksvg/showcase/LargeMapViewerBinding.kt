@@ -61,7 +61,7 @@ internal fun Context.largeMapViewerLayout(): LargeMapViewerBinding {
         gravity = Gravity.CENTER
         setTextColor(Color.DKGRAY)
         textSize = 14f
-        text = "Tap Load to fetch the map"
+        text = getString(R.string.map_tap_load)
     }
     val progress = ProgressBar(this).apply {
         id = R.id.mapProgress
@@ -83,7 +83,7 @@ internal fun Context.largeMapViewerLayout(): LargeMapViewerBinding {
         ).apply {
             gravity = Gravity.CENTER_HORIZONTAL
         }
-        text = "Load map"
+        text = getString(R.string.map_load)
     }
     // Spinner on top, status text under it, button last — one centered block.
     val overlay = LinearLayout(this).apply {
