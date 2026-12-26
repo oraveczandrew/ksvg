@@ -33,7 +33,7 @@ import androidx.annotation.IntDef
     LineJoin.UNSPECIFIED,
 )
 internal annotation class LineJoin {
-    public companion object {
+    companion object {
         internal const val UNSPECIFIED: Int = -1
 
         internal const val MITER: Int = 0

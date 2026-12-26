@@ -32,7 +32,7 @@ import androidx.annotation.IntDef
     FillRule.UNSPECIFIED,
 )
 internal annotation class FillRule {
-    public companion object {
+    companion object {
         internal const val UNSPECIFIED: Int = -1
 
         internal const val NON_ZERO: Int = 0

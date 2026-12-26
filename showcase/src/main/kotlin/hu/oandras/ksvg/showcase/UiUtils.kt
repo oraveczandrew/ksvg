@@ -16,6 +16,7 @@
 
 package hu.oandras.ksvg.showcase
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.drawable.Drawable
 import android.util.TypedValue
@@ -31,6 +32,7 @@ internal fun dpInPixels(context: Context, dp: Float): Int {
     ).toInt()
 }
 
+@SuppressLint("UseCompatLoadingForDrawables")
 internal fun Context.ksvgMenuIcon(svg: String, fallbackRes: Int): Drawable {
     try {
         return SVG.getFromString(svg).toDrawable()

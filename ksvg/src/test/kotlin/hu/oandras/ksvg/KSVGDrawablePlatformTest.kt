@@ -164,6 +164,7 @@ class KSVGDrawablePlatformTest {
         assertEquals("left", d.hitTest(90f, 50f))
     }
 
+    @Suppress("DEPRECATION")
     @Test
     fun paddingStaysEmptyAndOpacityTranslucent() {
         val d = redSvg().toDrawable()

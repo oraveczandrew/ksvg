@@ -44,7 +44,7 @@ import java.util.*
     PaintOrder.UNSPECIFIED,
 )
 internal annotation class PaintOrder {
-    public companion object {
+    companion object {
         internal const val UNSPECIFIED: Int = 0
 
         internal const val FILL: Int = 1

@@ -111,10 +111,10 @@ class FeImageParTest {
         val par = parseFeImage("preserveAspectRatio=\"xMinYMin slice\"").preserveAspectRatio
             ?: throw AssertionError("PAR not parsed")
         assertEquals(
-            hu.oandras.ksvg.PreserveAspectRatio.Alignment.xMinYMin,
+            PreserveAspectRatio.Alignment.xMinYMin,
             par.alignment,
         )
-        assertEquals(hu.oandras.ksvg.PreserveAspectRatio.Scale.slice, par.scale)
+        assertEquals(PreserveAspectRatio.Scale.slice, par.scale)
     }
 
     @Test
