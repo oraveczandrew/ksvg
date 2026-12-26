@@ -14,9 +14,11 @@
  *    limitations under the License.
  */
 
+@file:Suppress("NOTHING_TO_INLINE")
+
 package hu.oandras.ksvg.render
 
-internal inline fun <T> ArrayDeque<T>.push(element: T): Unit {
+internal inline fun <T> ArrayDeque<T>.push(element: T) {
     addLast(element)
 }
 
