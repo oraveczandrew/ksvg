@@ -36,7 +36,7 @@ internal const val BENCHMARKS_DIR_NAME = "benchmarks"
  * Clears one benchmark suite's previous result files (`benchmarks/<suite>/` in the
  * device's external cache directory), so a fresh run is not mixed with
  * stale files on pull. Each benchmark class calls this in its setup with its own
- * [SUITE]-style name: per-suite subdirectories make cross-class deletion
+ * `SUITE`-style name: per-suite subdirectories make cross-class deletion
  * structurally impossible within a shared instrumentation run.
  */
 fun clearSuiteResults(suite: String) {
