@@ -28,10 +28,8 @@ import hu.oandras.ksvg.dom.style.CurrentColor
 import hu.oandras.ksvg.dom.style.FontStyle
 import hu.oandras.ksvg.dom.style.LineCap
 import hu.oandras.ksvg.dom.style.LineJoin
-import hu.oandras.ksvg.dom.style.ShapeRendering
 import hu.oandras.ksvg.dom.style.Style
 import hu.oandras.ksvg.dom.style.SvgPaint
-import hu.oandras.ksvg.dom.style.TextRendering
 import hu.oandras.ksvg.dom.text.TextContainer
 import hu.oandras.ksvg.utils.colorWithOpacity
 import hu.oandras.ksvg.utils.forEachElement

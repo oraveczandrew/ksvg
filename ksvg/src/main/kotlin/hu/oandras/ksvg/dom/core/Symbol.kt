@@ -20,7 +20,6 @@ package hu.oandras.ksvg.dom.core
 import android.graphics.Matrix
 import hu.oandras.ksvg.PreserveAspectRatio
 import hu.oandras.ksvg.css.CSSLength
-import hu.oandras.ksvg.css.CssUnit
 import hu.oandras.ksvg.dom.SVGImpl
 import hu.oandras.ksvg.parser.parseLength
 import org.xml.sax.Attributes

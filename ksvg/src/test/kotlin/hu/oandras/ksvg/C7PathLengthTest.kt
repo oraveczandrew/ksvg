@@ -19,7 +19,6 @@ package hu.oandras.ksvg
 import android.graphics.Canvas
 import hu.oandras.ksvg.render.createBitmap
 import hu.oandras.ksvg.utils.alpha
-import hu.oandras.ksvg.utils.alpha
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith

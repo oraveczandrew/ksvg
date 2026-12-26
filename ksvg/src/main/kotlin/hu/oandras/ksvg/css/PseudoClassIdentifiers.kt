@@ -19,7 +19,6 @@ package hu.oandras.ksvg.css
 
 import android.util.ArrayMap
 import java.util.Locale
-import kotlin.jvm.JvmStatic
 import kotlin.jvm.JvmSynthetic
 
 // Supported pseudo-classes

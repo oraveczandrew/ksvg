@@ -187,8 +187,8 @@ class KSVGDrawablePlatformTest {
         val midAlpha = render(d).getPixel(50, 50).alpha
         assertTrue("mid-animation frame is translucent (a=$midAlpha)", midAlpha < initialAlpha)
         // restart=false continues the clock.
-        d.setVisible(false, false)
-        d.setVisible(true, false)
+        d.setVisible(visible = false, restart = false)
+        d.setVisible(visible = true, restart = false)
         ShadowSystemClock.advanceBy(200, TimeUnit.MILLISECONDS)
         val continuedAlpha = render(d).getPixel(50, 50).alpha
         assertTrue(
@@ -196,8 +196,8 @@ class KSVGDrawablePlatformTest {
             continuedAlpha < midAlpha
         )
         // restart=true jumps back to the initial frame.
-        d.setVisible(false, false)
-        d.setVisible(true, true)
+        d.setVisible(visible = false, restart = false)
+        d.setVisible(visible = true, restart = true)
         assertTrue(d.isRunning)
         val restartedAlpha = render(d).getPixel(50, 50).alpha
         assertTrue(

@@ -16,7 +16,6 @@
 
 package hu.oandras.ksvg.filters
 
-import android.graphics.Bitmap
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import hu.oandras.ksvg.render.filters.pipeline.FilterBackendFactoryImpl31

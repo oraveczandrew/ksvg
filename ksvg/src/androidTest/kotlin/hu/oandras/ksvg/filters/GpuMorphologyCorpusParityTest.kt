@@ -20,7 +20,6 @@ import android.os.Build
 import androidx.test.platform.app.InstrumentationRegistry
 import hu.oandras.ksvg.filtering.MorphologyValidationCorpus
 import hu.oandras.ksvg.filtering.parity.MorphologyParitySvg
-import hu.oandras.ksvg.filters.GpuMorphologyCorpusParityTest.CURATED
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
