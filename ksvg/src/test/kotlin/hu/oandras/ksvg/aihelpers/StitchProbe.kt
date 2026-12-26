@@ -54,7 +54,6 @@ class StitchProbe {
         // Let's assume intrinsic size: 1 pixel = 1 unit.
         
         val freq = 0.07
-        val tileW = 140.0 // The rect width is 140.
         // Wait, stitch adjustment uses the FILTER REGION width.
         // Default filter region is -5%..105% of element.
         // x=10, w=140. Region: [10 - 7, 10 + 140 + 7] = [3, 157]. Width = 154? 

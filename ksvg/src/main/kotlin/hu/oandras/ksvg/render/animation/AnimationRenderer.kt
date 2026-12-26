@@ -179,18 +179,14 @@ internal fun RenderNode<*>.updateAnimations(animationTimeMs: Long): Boolean {
         }
     }
 
-    if (this is GroupRenderNode) {
-        children.forEachElement {
-            if (it.updateAnimations(animationTimeMs)) contentChanged = true
-        }
-    } else if (this is ClipPathRenderNode) {
-        children.forEachElement {
-            if (it.updateAnimations(animationTimeMs)) contentChanged = true
-        }
-    } else if (this is PatternRenderNode) {
-        children.forEachElement {
-            if (it.updateAnimations(animationTimeMs)) contentChanged = true
-        }
+    val animatedChildren = when (this) {
+        is GroupRenderNode -> children
+        is ClipPathRenderNode -> children
+        is PatternRenderNode -> children
+        else -> null
+    }
+    animatedChildren?.forEachElement {
+        if (it.updateAnimations(animationTimeMs)) contentChanged = true
     }
 
     if (contentChanged) {

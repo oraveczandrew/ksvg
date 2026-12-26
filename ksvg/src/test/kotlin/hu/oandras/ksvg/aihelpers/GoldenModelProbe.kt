@@ -131,7 +131,6 @@ class GoldenModelProbe {
         val c2 = m2num / m2den
         // re-eval model2 residual
         var m2e = 0.0
-        var m3e = 0.0 // gamma fit via mean-ratio golden^(1/g)
         var m4e = 0.0
         val Amean = s1 / pts.size
         // also sqrt-mean for A

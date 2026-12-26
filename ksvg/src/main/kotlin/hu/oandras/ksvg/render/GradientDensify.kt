@@ -83,8 +83,8 @@ internal fun densifyStops(
         val g1 = c1.green
         val b1 = c1.blue
         for (j in 0 until k) {
-            val w1 = j
-            val w0 = k - j
+            val w0: Int = k - j
+            val w1: Int = j
             dstColors[d] = ((((a0 * w0 + a1 * w1 + k / 2) / k) shl 24) or
                 ((((r0 * w0 + r1 * w1 + k / 2) / k) shl 16) or
                     ((((g0 * w0 + g1 * w1 + k / 2) / k) shl 8) or

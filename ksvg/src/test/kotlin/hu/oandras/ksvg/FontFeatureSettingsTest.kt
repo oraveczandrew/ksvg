@@ -52,8 +52,6 @@ class FontFeatureSettingsTest {
 
         val mock: MockCanvas = canvas.asShadow()
 
-        val ops: List<String> = mock.getOperations()
-        //println("DEBUG OPS: " + ops.joinToString(", "))
         assertEquals(
             sortVariations("'onum' 0,'subs' 0,'unic' 0,'calt' 1,'dlig' 0,'c2pc' 0,'mkmk' 1,'swsh' 42,'zero' 0,'hlig' 0,'c2sc' 0,'sups' 0,'pcap' 0,'jp78' 0,'pwid' 0,'trad' 0,'ordn' 0,'titl' 0,'fwid' 0,'frac' 0,'locl' 1,'pnum' 1,'smpl' 0,'kern' 1,'tnum' 0,'liga' 0,'lnum' 0,'clig' 1,'jp90' 0,'rlig' 1,'ccmp' 1,'ruby' 0,'jp83' 0,'smcp' 0,'afrc' 0,'jp04' 0,'mark' 1"),
             sortVariations(mock.paintProp(4, "ff"))
@@ -81,8 +79,6 @@ class FontFeatureSettingsTest {
 
         val mock: MockCanvas = canvas.asShadow()
 
-        val ops: List<String> = mock.getOperations()
-        //println("DEBUG OPS: " + ops.joinToString(", "))
         assertEquals(sortVariations("'wdth' 50,'wght' 400"), sortVariations(mock.paintProp(4, "fv")))
         assertEquals(sortVariations("'wdth' 100,'wght' 400"), sortVariations(mock.paintProp(5, "fv")))
         assertEquals(sortVariations("'wdth' 200,'wght' 400"), sortVariations(mock.paintProp(8, "fv")))

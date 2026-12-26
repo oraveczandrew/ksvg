@@ -49,7 +49,6 @@ class Phase5PaintTests {
         val b = render(svg)
 
         // Pattern becomes on[0,20) off[20,40): sample mid-dash and mid-gap.
-        val on = isBlack(b, 65, 60)   // 5..25 within segment -> ON region (x=65 is 55 from start: off)
         // Compute explicitly: dashes start at x=10: on [10,30), off [30,50), on [50,70), off [70,90), on [90,110).
         assertTrue("x=20 must be a dash", isBlack(b, 20, 60))
         assertTrue("x=40 must be a gap", !isBlack(b, 40, 60))
