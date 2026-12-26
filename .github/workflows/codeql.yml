@@ -1,4 +1,6 @@
-# CodeQL code scanning for java-kotlin + cpp (Advanced setup, manual build).
+# CodeQL code scanning for cpp (Advanced setup, manual build).
+# Java/Kotlin analysis is temporarily disabled until CodeQL supports Kotlin 2.5
+# (see github/codeql#23167); restore "java-kotlin" in the languages list below.
 # The GitHub Default setup (autobuild) cannot build this Android project:
 # it provides neither the workspace SDK nor the pinned JDK, so extraction
 # fails. This workflow reuses the CI SDK setup (full, incl. NDK/CMake: the
@@ -81,7 +83,9 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
-          languages: java-kotlin,cpp
+          # Temporarily cpp-only: CodeQL does not support Kotlin 2.5 yet
+          # (github/codeql#23167). Restore to "java-kotlin,cpp" afterward.
+          languages: cpp
           build-mode: manual
           queries: security-extended
 
