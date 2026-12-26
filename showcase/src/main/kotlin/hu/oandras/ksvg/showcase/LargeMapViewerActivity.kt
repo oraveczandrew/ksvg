@@ -24,6 +24,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import hu.oandras.ksvg.SVG
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -72,6 +73,8 @@ class LargeMapViewerActivity : AppCompatActivity() {
                 val drawable = withContext(Dispatchers.IO) { loadCachedDrawable(url) }
                 zoomView.setSvgDrawable(drawable)
                 statusView.text = ""
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 statusView.text = "Failed to load map:\n${e.message}"
                 loadButton.text = "Retry"
