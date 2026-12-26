@@ -21,7 +21,7 @@ import android.graphics.Canvas
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.RectF
-import androidx.tracing.Trace
+import androidx.tracing.trace
 import hu.oandras.ksvg.compat.setBlendModeCompat
 import hu.oandras.ksvg.compat.toBlendModeCompat
 import hu.oandras.ksvg.dom.core.Box
@@ -427,9 +427,7 @@ internal class SoftwareFilterBackend internal constructor(
                     // children). Zero-cost when tracing is off: a single
                     // isEnabled check, no label allocation; the label comes
                     // from a constant table (primitiveTraceName).
-                    val tracing = Trace.isEnabled()
-                    if (tracing) Trace.beginSection(primitiveTraceName(primitiveNode))
-                    try {
+                    trace(primitiveTraceName(primitiveNode)) {
                         // Compute the union of the referenced input node(s)' subregions in user
                         // space. When a primitive omits x/y/width/height and its input is a
                         // referenced node's result, its subregion defaults to this union (per the
@@ -535,8 +533,6 @@ internal class SoftwareFilterBackend internal constructor(
                             results.set(child.result, res)
                             lastResult = res
                         }
-                    } finally {
-                        if (tracing) Trace.endSection()
                     }
                 }
 
