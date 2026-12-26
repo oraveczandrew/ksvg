@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Example SVG inputs are test fixtures, not Android resources. -->
+    <issue id="all">
+        <ignore path="src/test/resources/**/*.svg" />
+        <ignore path="**/tmp" />
+        <ignore path="**/tmp/**" />
+    </issue>
+</lint>

@@ -79,6 +79,10 @@ android {
         )
     }
 
+    lint {
+        lintConfig = file("lint.xml")
+    }
+
     publishing {
         singleVariant("release") {
             withSourcesJar()

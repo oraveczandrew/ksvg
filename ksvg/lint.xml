@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Example and golden SVG inputs are test fixtures, not Android resources. -->
+    <issue id="all">
+        <ignore path="test-data/**" />
+        <ignore path="src/test/resources/**/*.svg" />
+        <ignore path="src/androidTest/assets/**/*.svg" />
+        <ignore path="**/tmp" />
+        <ignore path="**/tmp/**" />
+    </issue>
+</lint>

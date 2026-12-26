@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- CMake build output; generated, not source. -->
+    <issue id="all">
+        <ignore path=".cxx" />
+        <ignore path=".cxx/**" />
+        <ignore path="host-native/build/**" />
+        <ignore path="**/tmp" />
+        <ignore path="**/tmp/**" />
+    </issue>
+</lint>

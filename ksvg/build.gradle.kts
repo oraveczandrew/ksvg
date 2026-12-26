@@ -100,6 +100,10 @@ android.apply {
         }
     }
 
+    lint {
+        lintConfig = file("lint.xml")
+    }
+
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.all {
