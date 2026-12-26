@@ -427,7 +427,7 @@ internal class CSSParser internal constructor(
             scan.consume(';')
             // 'inherit', 'unset' and 'initial' are handled in Style.processStyleProperty.
             styleBuilder.lastTouchedFlag = 0L
-            with(loggerContext) {
+            context(loggerContext) {
                 Style.processStyleProperty(styleBuilder, propertyName, propertyValue, false)
             }
             if (important && styleBuilder.lastTouchedFlag != 0L) {

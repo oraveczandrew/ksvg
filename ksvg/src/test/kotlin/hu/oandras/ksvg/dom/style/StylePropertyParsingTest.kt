@@ -38,7 +38,7 @@ class StylePropertyParsingTest {
     private fun process(attr: String, value: String, isFromAttribute: Boolean = false): Style.Builder {
         val builder = Style.Builder()
         builder.reset(Style())
-        with(NoopLoggerContext) {
+        context(NoopLoggerContext) {
             Style.processStyleProperty(builder, attr, value, isFromAttribute)
         }
         return builder
@@ -56,7 +56,7 @@ class StylePropertyParsingTest {
     ): Style.Builder {
         val builder = Style.Builder()
         builder.reset(Style())
-        with(ctx) {
+        context(ctx) {
             Style.processStyleProperty(builder, attr, value, isFromAttribute)
         }
         return builder

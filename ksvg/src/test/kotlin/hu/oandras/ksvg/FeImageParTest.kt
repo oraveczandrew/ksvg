@@ -88,7 +88,7 @@ class FeImageParTest {
         val node = FeImageRenderNode(sourceElement = element, image = src, referencedNode = null)
         val input = createBitmap(100, 100, Bitmap.Config.ARGB_8888)
         val ctx = TestRenderContext()
-        return with(ctx) {
+        return context(ctx) {
             doFeImageFilter(
                 primitiveNode = node,
                 inputBitmap = input,

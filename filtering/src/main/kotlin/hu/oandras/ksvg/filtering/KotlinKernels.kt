@@ -376,7 +376,7 @@ public object KotlinKernels {
         width: Int,
         height: Int,
     ) {
-        with(ColorLuts.LINEAR_TO_SRGB) {
+        context(ColorLuts.LINEAR_TO_SRGB) {
             unLinearizeImpl(src, dst, width, height)
         }
     }
@@ -670,8 +670,8 @@ public object KotlinKernels {
         premultipliedOutput: Boolean,
         useLinear: Boolean,
     ) {
-        with(ColorLuts.LINEAR_TO_SRGB) {
-            with(ColorLuts.SRGB_TO_LINEAR) {
+        context(ColorLuts.LINEAR_TO_SRGB) {
+            context(ColorLuts.SRGB_TO_LINEAR) {
                 lightingImpl(
                     pix, out, width, height, clipLeft, clipTop, clipRight, clipBottom,
                     surfaceScaleNormalized, invCanvasScaleX, invCanvasScaleY,
@@ -807,8 +807,8 @@ public object KotlinKernels {
         k4: Float,
         useLinear: Boolean,
     ) {
-        with(ColorLuts.LINEAR_TO_SRGB) {
-            with(ColorLuts.SRGB_TO_LINEAR) {
+        context(ColorLuts.LINEAR_TO_SRGB) {
+            context(ColorLuts.SRGB_TO_LINEAR) {
                 arithmeticCompositeImpl(
                     inputPixels, in2Pixels, outPixels, width,
                     clipLeft, clipTop, clipRight, clipBottom,
@@ -1073,8 +1073,8 @@ public object KotlinKernels {
         useLinear: Boolean,
     ) {
         if (useLinear) {
-            with(ColorLuts.LINEAR_TO_SRGB) {
-                with(ColorLuts.SRGB_TO_LINEAR) {
+            context(ColorLuts.LINEAR_TO_SRGB) {
+                context(ColorLuts.SRGB_TO_LINEAR) {
                     feBlendLinearImpl(
                         inputPixels, in2Pixels, outPixels, width,
                         clipLeft, clipTop, clipRight, clipBottom,
@@ -1182,8 +1182,8 @@ public object KotlinKernels {
     ) {
         require(matrix.size == 20) { "colorMatrix requires exactly 20 values" }
         if (useLinear) {
-            with(ColorLuts.LINEAR_TO_SRGB) {
-                with(ColorLuts.SRGB_TO_LINEAR) {
+            context(ColorLuts.LINEAR_TO_SRGB) {
+                context(ColorLuts.SRGB_TO_LINEAR) {
                     colorMatrixLinearImpl(
                         srcPixels, outPixels, width,
                         clipLeft, clipTop, clipRight, clipBottom,

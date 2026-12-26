@@ -269,7 +269,7 @@ class P1AuditReproTest {
     fun strayCoordsAfterZTerminate() {
         val path: PathDefinition
         val clean: PathDefinition
-        with(NoopLoggerContext) {
+        context(NoopLoggerContext) {
             path = parsePath("M0 0Z10 10")
             clean = parsePath("M0 0Z")
         }
@@ -333,7 +333,7 @@ class P1AuditReproTest {
     fun negativeArcRadiiTreatedAsAbs() {
         val positive: PathDefinition
         val negative: PathDefinition
-        with(NoopLoggerContext) {
+        context(NoopLoggerContext) {
             positive = parsePath("M0 0 A30 50 0 0 1 60 0 L100 100")
             negative = parsePath("M0 0 A-30 50 0 0 1 60 0 L100 100")
         }

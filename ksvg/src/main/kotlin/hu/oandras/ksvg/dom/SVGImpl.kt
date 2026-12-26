@@ -991,7 +991,7 @@ internal class SVGImpl internal constructor(
          * @return an Android `Path`
          */
         fun parsePath(pathDefinition: String, logger: LoggerContext): Path {
-            val pathDef = with(logger) {
+            val pathDef = context(logger) {
                 hu.oandras.ksvg.parser.parsePath(pathDefinition)
             }
             val pathConv = PathConverter()

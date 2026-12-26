@@ -368,7 +368,7 @@ internal class SoftwareFilterBackend internal constructor(
         filterNode: FilterRenderNode,
         originalObjBBox: Box,
         state: RendererState,
-    ): Bitmap? = with(renderContext) {
+    ): Bitmap? = context(renderContext) {
         val filter = filterNode.sourceElement
 
         val results = filterNode.filterSourceMap ?: FilterSourceMap(renderContext).also {
@@ -619,7 +619,7 @@ internal class SoftwareFilterBackend internal constructor(
 
         return when (primitiveNode) {
 
-            is FeTurbulenceRenderNode -> with(renderContext) {
+            is FeTurbulenceRenderNode -> context(renderContext) {
                 doFeTurbulenceFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -637,7 +637,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeOffsetRenderNode -> with(renderContext) {
+            is FeOffsetRenderNode -> context(renderContext) {
                 doFeOffsetFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -651,7 +651,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeConvolveMatrixRenderNode -> with(renderContext) {
+            is FeConvolveMatrixRenderNode -> context(renderContext) {
                 doFeConvolveMatrixFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -660,7 +660,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeMorphologyRenderNode -> with(renderContext) {
+            is FeMorphologyRenderNode -> context(renderContext) {
                 doFeMorphologyFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -671,7 +671,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeComponentTransferRenderNode -> with(renderContext) {
+            is FeComponentTransferRenderNode -> context(renderContext) {
                 doFeComponentTransferFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -680,7 +680,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeCompositeRenderNode -> with(renderContext) {
+            is FeCompositeRenderNode -> context(renderContext) {
                 doFeCompositeFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -691,7 +691,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeDisplacementMapRenderNode -> with(renderContext) {
+            is FeDisplacementMapRenderNode -> context(renderContext) {
                 doFeDisplacementMapFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -700,7 +700,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeDiffuseLightingRenderNode -> with(renderContext) {
+            is FeDiffuseLightingRenderNode -> context(renderContext) {
                 doFeDiffuseLightingFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -717,7 +717,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeSpecularLightingRenderNode -> with(renderContext) {
+            is FeSpecularLightingRenderNode -> context(renderContext) {
                 doFeSpecularLightingFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -735,7 +735,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeColorMatrixRenderNode -> with(renderContext) {
+            is FeColorMatrixRenderNode -> context(renderContext) {
                 doFeColorMatrixFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -744,7 +744,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeGaussianBlurRenderNode -> with(renderContext) {
+            is FeGaussianBlurRenderNode -> context(renderContext) {
                 doFeGaussianBlurFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -755,7 +755,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeImageRenderNode -> with(renderContext) {
+            is FeImageRenderNode -> context(renderContext) {
                 doFeImageFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -767,7 +767,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeFloodRenderNode -> with(renderContext) {
+            is FeFloodRenderNode -> context(renderContext) {
                 doFeFloodFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -777,7 +777,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeBlendRenderNode -> with(renderContext) {
+            is FeBlendRenderNode -> context(renderContext) {
                 doFeBlendFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,
@@ -788,7 +788,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeTileRenderNode -> with(renderContext) {
+            is FeTileRenderNode -> context(renderContext) {
                 doFeTileFilter(
                     inputBitmap = inputBitmap,
                     primitiveRegion = primitiveRegion,
@@ -796,7 +796,7 @@ internal class SoftwareFilterBackend internal constructor(
                 )
             }
 
-            is FeDropShadowRenderNode -> with(renderContext) {
+            is FeDropShadowRenderNode -> context(renderContext) {
                 doFeDropShadowFilter(
                     primitiveNode = primitiveNode,
                     inputBitmap = inputBitmap,

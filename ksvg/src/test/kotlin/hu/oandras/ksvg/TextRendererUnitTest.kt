@@ -69,7 +69,7 @@ class TextRendererUnitTest {
     }
 
     @Test
-    fun baselineOffsetFollowsMetrics() = with(TestDisplayContext) {
+    fun baselineOffsetFollowsMetrics() = context(TestDisplayContext) {
         val paint = Paint()
         paint.textSize = 20f
         val fm = paint.fontMetrics
@@ -88,7 +88,7 @@ class TextRendererUnitTest {
     }
 
     @Test
-    fun baselineShiftOffsets() = with(TestDisplayContext) {
+    fun baselineShiftOffsets() = context(TestDisplayContext) {
         val paint = Paint()
         paint.textSize = 20f
         fun styleWith(type: BaselineShift.Type) =

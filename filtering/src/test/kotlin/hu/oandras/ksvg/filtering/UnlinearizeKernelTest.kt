@@ -71,7 +71,7 @@ class UnlinearizeKernelTest {
     @Test
     fun unLinearizeArgb_opaqueRed() {
         // Fully opaque linear red = 0xFF_FF0000. LUT[255]=255, LUT[0]=0.
-        val result = with(ColorLuts.LINEAR_TO_SRGB) {
+        val result = context(ColorLuts.LINEAR_TO_SRGB) {
             KotlinKernels.unLinearizeArgb(0xFFFF0000.toInt())
         }
         assertEquals(0xFFFF0000.toInt(), result)
@@ -80,7 +80,7 @@ class UnlinearizeKernelTest {
     @Test
     fun unLinearizeArgb_zeroLinear() {
         // Linear value 0 maps to 0.
-        val result = with(ColorLuts.LINEAR_TO_SRGB) {
+        val result = context(ColorLuts.LINEAR_TO_SRGB) {
             KotlinKernels.unLinearizeArgb(0xFF000000.toInt())
         }
         assertEquals(0xFF000000.toInt(), result)
@@ -88,7 +88,7 @@ class UnlinearizeKernelTest {
 
     @Test
     fun unLinearizeArgb_opaqueWhite() {
-        val result = with(ColorLuts.LINEAR_TO_SRGB) {
+        val result = context(ColorLuts.LINEAR_TO_SRGB) {
             KotlinKernels.unLinearizeArgb(0xFFFFFFFF.toInt())
         }
         assertEquals(0xFFFFFFFF.toInt(), result)
@@ -98,7 +98,7 @@ class UnlinearizeKernelTest {
     fun unLinearizeArgb_preservesAlpha() {
         // Straight channels: 71,24,143 with alpha 130 → LUT per channel.
         val pixel = (130 shl 24) or (71 shl 16) or (24 shl 8) or 143
-        val result = with(ColorLuts.LINEAR_TO_SRGB) {
+        val result = context(ColorLuts.LINEAR_TO_SRGB) {
             KotlinKernels.unLinearizeArgb(pixel)
         }
         assertEquals("Alpha must be preserved", 130, (result ushr 24) and 0xff)
@@ -113,7 +113,7 @@ class UnlinearizeKernelTest {
         // Straight source-over over white: out = LUT[c]*A + 255*(1-A).
         // Golden (198,169,225). Verify the LUT application reproduces it.
         val pixel = (130 shl 24) or (71 shl 16) or (24 shl 8) or 143
-        val result = with(ColorLuts.LINEAR_TO_SRGB) {
+        val result = context(ColorLuts.LINEAR_TO_SRGB) {
             KotlinKernels.unLinearizeArgb(pixel)
         }
         val rSrgb = (result ushr 16) and 0xff
@@ -143,7 +143,7 @@ class UnlinearizeKernelTest {
     @Test
     fun unLinearize_matchesSingle() {
         val pixel = (130 shl 24) or (71 shl 16) or (24 shl 8) or 143
-        val expected = with(ColorLuts.LINEAR_TO_SRGB) {
+        val expected = context(ColorLuts.LINEAR_TO_SRGB) {
             KotlinKernels.unLinearizeArgb(pixel)
         }
         val pixels = intArrayOf(pixel)
@@ -187,7 +187,7 @@ class UnlinearizeKernelTest {
 
     @Test
     fun unLinearize_all256Indices_eachChannel() {
-        // Guaranteed full-coverage input: every 8-bit index appears in every colour
+        // Guaranteed full-coverage input: every 8-bit index appears in every color
         // channel and alpha spans 0..255, so any single-byte lookup error (e.g., a
         // 64-entry table silently zeroing channels >= 64) is caught for all 256.
         val width = 16

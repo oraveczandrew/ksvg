@@ -468,7 +468,7 @@ internal class Renderer internal constructor(
                     val savedTextScale = processor.glyphScale
                     val textLength = node.textLength
                     if (!textLength.isNaN()) {
-                        with(this@Renderer) {
+                        context(this@Renderer) {
                             processor.applyTextLength(
                                 textLength = textLength,
                                 scaleGlyphs = node.scaleGlyphs,
@@ -512,7 +512,7 @@ internal class Renderer internal constructor(
                 processor.pushPositioning(node.x, node.y, node.dx, node.dy, node.rotate)
                 // textLength (spacing mode): measure the natural run width
                 // once, distribute the difference per character.
-                with(this@Renderer) {
+                context(this@Renderer) {
                     processor.applyTextLength(
                         textLength = node.textLength,
                         scaleGlyphs = node.scaleGlyphs,
@@ -907,7 +907,7 @@ internal class Renderer internal constructor(
         val bb = node.boundingBox ?: return false
         val strokeWidth = node.renderState.style.strokeWidth
         val pad = (if (strokeWidth != null && !strokeWidth.isZero) {
-            with(this@Renderer) { strokeWidth.floatValueInContext() }
+            context(this@Renderer) { strokeWidth.floatValueInContext() }
         } else 0f) * 0.5f + 1f
         return rectFPool.withPooledObject { r ->
             r.set(bb.minX - pad, bb.minY - pad, bb.maxX() + pad, bb.maxY() + pad)
@@ -1442,7 +1442,7 @@ internal class Renderer internal constructor(
             if (bbox != null && !node.hasMarkers() && !node.hasFilters()) {
                 val strokeWidth = nodeStyle.strokeWidth
                 val strokeWidthPx = if (strokeWidth != null && !strokeWidth.isZero) {
-                    with(this@Renderer) { strokeWidth.floatValueInContext() }
+                    context(this@Renderer) { strokeWidth.floatValueInContext() }
                 } else 0f
 
                 matrixPool.withPooledObject { matrix ->

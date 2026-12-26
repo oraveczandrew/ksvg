@@ -549,7 +549,7 @@ internal open class GpuFilterBackend internal constructor(
         deviceRegion: RectF,
         boundingBox: Box,
     ): Chain? =
-        with(renderContext) {
+        context(renderContext) {
             val primitiveUnitsAreUser = filterNode.sourceElement.primitiveUnitsAreUser != false
             val pScaleX = if (primitiveUnitsAreUser) sx else boundingBox.width * sx
             val pScaleY = if (primitiveUnitsAreUser) sy else boundingBox.height * sy

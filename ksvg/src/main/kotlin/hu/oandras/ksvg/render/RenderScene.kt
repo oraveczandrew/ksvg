@@ -129,7 +129,7 @@ internal class RenderScene private constructor(
                 bounds.width().toFloat(),
                 bounds.height().toFloat()
             )
-            with(ctx) {
+            context(ctx) {
                 rootSvg.width?.let {
                     if (it.unit == CssUnit.percent) vp = vp.copy(width = it.floatValueInContext(vp.width))
                 }
@@ -221,7 +221,7 @@ internal class RenderScene private constructor(
             is TextRenderNode -> {
                 val obj = node.sourceElement
                 if (!obj.hasViewportDependentLengths()) return
-                with(ctx) {
+                context(ctx) {
                     val x = obj.x?.firstOrNull()?.floatValueXInContext() ?: 0f
                     val y = obj.y?.firstOrNull()?.floatValueYInContext() ?: 0f
                     val dx = obj.dx?.firstOrNull()?.floatValueXInContext() ?: 0f
@@ -236,7 +236,7 @@ internal class RenderScene private constructor(
             is TSpanRenderNode -> {
                 val obj = node.sourceElement
                 if (!obj.hasViewportDependentLengths()) return
-                with(ctx) {
+                context(ctx) {
                     val x = obj.x?.mapToFloatArray { it.floatValueXInContext() }
                     val y = obj.y?.mapToFloatArray { it.floatValueYInContext() }
                     val dx = obj.dx?.mapToFloatArray { it.floatValueXInContext() }
@@ -252,7 +252,7 @@ internal class RenderScene private constructor(
             is TextPathRenderNode -> {
                 val obj = node.sourceElement
                 if (!obj.hasViewportDependentLengths()) return
-                with(ctx) {
+                context(ctx) {
                     val startOffset = obj.startOffset?.floatValueInContext(PathMeasure(node.path, false).length) ?: 0f
                     if (startOffset != node.startOffset) {
                         node.startOffset = startOffset
@@ -264,7 +264,7 @@ internal class RenderScene private constructor(
             is TRefRenderNode -> {
                 val obj = node.sourceElement
                 if (!obj.hasViewportDependentLengths()) return
-                with(ctx) {
+                context(ctx) {
                     val x = obj.x?.mapToFloatArray { it.floatValueXInContext() }
                     val y = obj.y?.mapToFloatArray { it.floatValueYInContext() }
                     val dx = obj.dx?.mapToFloatArray { it.floatValueXInContext() }
@@ -291,7 +291,7 @@ internal class RenderScene private constructor(
         val shape = node.sourceElement
         if (!shapeUsesPercentUnits(shape, node.renderState.style)) return
 
-        with(ctx) {
+        context(ctx) {
             val regenerated = when (shape) {
                 is RectShape -> updatePathAndBoundingBox(shape, node.path, node, node.renderState.style)
                 is CircleShape -> updatePathAndBoundingBox(shape, node.path, node, node.renderState.style)
@@ -349,7 +349,7 @@ internal class RenderScene private constructor(
     private fun hasPercent(lengths: List<CSSLength>?): Boolean = lengths.anyElement { it.unit == CssUnit.percent }
 
     private fun resolveViewport(spec: ViewportSpec, ctx: SceneUpdateContext): Box {
-        return with(ctx) { makeViewportInContext(spec.x, spec.y, spec.width, spec.height) }
+        return context(ctx) { makeViewportInContext(spec.x, spec.y, spec.width, spec.height) }
     }
 
     companion {

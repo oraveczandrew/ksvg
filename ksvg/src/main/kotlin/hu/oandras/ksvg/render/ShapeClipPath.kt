@@ -216,7 +216,7 @@ private fun CSSLength.resolveWithBase(base: Float): Float {
         CssUnit.percent -> value * base / 100f
         CssUnit.em -> value * renderContext.currentFontSize
         CssUnit.ex -> value * renderContext.currentFontXHeight
-        else -> with(renderContext) { floatValueXInContext() }
+        else -> context(renderContext) { floatValueXInContext() }
     }
 }
 

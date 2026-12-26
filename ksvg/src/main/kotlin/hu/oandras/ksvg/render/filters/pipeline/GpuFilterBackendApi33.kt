@@ -923,7 +923,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
         var chain = slot.gpuChain ?: return
         if (chain.deviceLeft != deviceRegion.left || chain.deviceTop != deviceRegion.top) {
             // Screen position changed (e.g., scroll): re-create chain to update absolute uniforms.
-            with(renderContext) {
+            context(renderContext) {
                 chain = tryBuildChain(
                     element = node,
                     filterNode = filterNode,
@@ -953,6 +953,7 @@ internal class GpuFilterBackendApi33(renderContext: RenderContext) : GpuFilterBa
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.Q)
 @JvmSynthetic
 internal fun FeBlendMode.toBlendMode(): BlendMode? = when (this) {
     FeBlendMode.normal -> BlendMode.SRC_OVER
@@ -973,6 +974,7 @@ internal fun FeBlendMode.toBlendMode(): BlendMode? = when (this) {
     FeBlendMode.luminosity -> BlendMode.LUMINOSITY
 }
 
+@RequiresApi(Build.VERSION_CODES.Q)
 @JvmSynthetic
 internal fun FeCompositeOperator.toBlendMode(): BlendMode? = when (this) {
     FeCompositeOperator.over -> BlendMode.SRC_OVER

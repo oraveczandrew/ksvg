@@ -27,7 +27,7 @@ class MarkerShorthandCssWideTest {
     fun markerInheritMarksAllThreeLonghands() {
         val builder = Style.Builder()
         builder.reset(Style())
-        with(NoopLoggerContext) {
+        context(NoopLoggerContext) {
             Style.processStyleProperty(builder, "marker", "inherit", false)
         }
         val style = builder.build()
