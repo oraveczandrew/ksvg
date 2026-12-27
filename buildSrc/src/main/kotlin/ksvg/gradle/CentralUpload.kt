@@ -20,6 +20,7 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.Project
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.tasks.Delete
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.PathSensitive
@@ -57,13 +58,24 @@ private fun centralCredentialHelp(name: String): String =
 
 /**
  * Zips the `centralStaging` repo (minus inter-module-only test-fixtures) and
- * uploads it as a Central Publisher Portal deployment bundle, then polls the
- * deployment status until it leaves the validating/uploading states.
+ * uploads it as a Central Publisher Portal deployment bundle with automatic
+ * publishing, then polls the deployment status until it is published.
  *
  * Run after the module publishes, e.g.:
  * `./gradlew :ksvg:publishReleasePublicationToCentralStagingRepository ... uploadCentralBundle`
  */
 public fun Project.registerCentralUpload(): Unit {
+    val cleanCentralStaging = tasks.register<Delete>("cleanCentralStaging") {
+        group = "publishing"
+        description = "Deletes the local Maven Central staging repository before publishing."
+        delete(layout.buildDirectory.dir("central-staging"))
+    }
+    allprojects {
+        tasks.matching { it.name == "publishReleasePublicationToCentralStagingRepository" }.configureEach {
+            dependsOn(cleanCentralStaging)
+        }
+    }
+
     tasks.register<UploadCentralBundle>("uploadCentralBundle") {
         group = "publishing"
         description = "Uploads the centralStaging bundle to the Maven Central Publisher Portal."
@@ -135,21 +147,23 @@ public abstract class UploadCentralBundle : DefaultTask() {
         }
     }
 
-    private fun basicAuth(): String {
+    private fun bearerAuth(): String {
         val user = project.centralUsername()
         val pass = project.centralPassword()
-        return "Basic " + Base64.getEncoder().encodeToString("$user:$pass".toByteArray())
+        return "Bearer " + Base64.getEncoder().encodeToString("$user:$pass".toByteArray())
     }
 
     private fun postBundle(bundle: File): String {
         val boundary = "----ksvg${UUID.randomUUID().toString().replace("-", "")}"
-        val connection = java.net.URI(UPLOAD_URL).toURL().openConnection() as HttpURLConnection
+        // Automatic publishing avoids leaving a validated deployment waiting
+        // for a manual Portal click.
+        val connection = java.net.URI("$UPLOAD_URL?publishingType=AUTOMATIC").toURL().openConnection() as HttpURLConnection
         try {
             connection.requestMethod = "POST"
             connection.doOutput = true
             connection.connectTimeout = 30_000
             connection.readTimeout = 300_000
-            connection.setRequestProperty("Authorization", basicAuth())
+            connection.setRequestProperty("Authorization", bearerAuth())
             connection.setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
             connection.outputStream.bufferedWriter(Charsets.UTF_8).use { writer ->
                 writer.write("--$boundary\r\n")
@@ -177,18 +191,22 @@ public abstract class UploadCentralBundle : DefaultTask() {
             Thread.sleep(30_000)
             val connection = java.net.URI("$STATUS_URL?id=$deploymentId").toURL().openConnection() as HttpURLConnection
             try {
+                connection.requestMethod = "POST"
                 connection.connectTimeout = 30_000
                 connection.readTimeout = 60_000
-                connection.setRequestProperty("Authorization", basicAuth())
+                connection.setRequestProperty("Authorization", bearerAuth())
                 val code = connection.responseCode
                 val body = (if (code in 200..299) connection.inputStream else connection.errorStream)
                     ?.bufferedReader()?.readText().orEmpty()
+                if (code !in 200..299) {
+                    throw IllegalStateException("Central status check failed (HTTP $code): $body")
+                }
                 // The status payload carries a deploymentState field; match it
                 // textually to stay independent of its JSON shape.
                 val state = Regex("\"deploymentState\"\\s*:\\s*\"([A-Z_]+)\"").find(body)?.groupValues?.get(1)
-                    ?: "HTTP_$code"
+                    ?: error("Central status response had no deploymentState: $body")
                 logger.lifecycle("Central deployment $deploymentId: $state")
-                if (state == "PUBLISHED" || state == "PUBLISHING") return
+                if (state == "PUBLISHED") return
                 if (state == "FAILED" || state == "ERROR") {
                     throw IllegalStateException("Central deployment $deploymentId failed: $body")
                 }

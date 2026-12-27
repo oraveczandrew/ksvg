@@ -172,7 +172,9 @@ public fun Project.configureKsvgSigning(publicationName: String = "release"): Un
         val leaf = task.substringAfterLast(":")
         // `publishReleasePublicationToMavenLocal` is a local upload too, so
         // test the destination suffix, not a `publishToMavenLocal` prefix.
-        leaf.startsWith("publish") && !leaf.endsWith("ToMavenLocal")
+        // The root `uploadCentralBundle` task publishes to the remote staging
+        // repo too, so it needs the same signed publications.
+        leaf == "uploadCentralBundle" || (leaf.startsWith("publish") && !leaf.endsWith("ToMavenLocal"))
     }
     extensions.configure<SigningExtension> {
         isRequired = wantsRemotePublish
